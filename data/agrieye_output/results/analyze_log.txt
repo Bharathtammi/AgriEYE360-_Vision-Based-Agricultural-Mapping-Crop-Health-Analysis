@@ -1,24 +1,14 @@
-﻿Objects: SAM 3 labels (no trained detector yet)
-python.exe : Traceback (most recent call last):
-At line:1 char:302
-+ ... tch {} } }; & "C:\Users\bhara\Downloads\.venv\Scripts\python.exe" "F: ...
-+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
-  File "F:\Project and completed courses\Agri EYE 360\agrieye.py", line 911, in <module>
-    main()
-  File "F:\Project and completed courses\Agri EYE 360\agrieye.py", line 907, in main
-    args.fn(Cfg(args.config), args)
-  File "F:\Project and completed courses\Agri EYE 360\agrieye.py", line 564, in cmd_analyze
-    from ultralytics import YOLO
-  File "C:\Users\bhara\Downloads\.venv\Lib\site-packages\ultralytics\__init__.py", line 14, in <module>
-    from ultralytics.utils import ASSETS, SETTINGS
-  File "C:\Users\bhara\Downloads\.venv\Lib\site-packages\ultralytics\utils\__init__.py", line 30, in <module>
-    import torch
-  File "C:\Users\bhara\Downloads\.venv\Lib\site-packages\torch\__init__.py", line 319, in <module>
-    _load_dll_libraries()
-  File "C:\Users\bhara\Downloads\.venv\Lib\site-packages\torch\__init__.py", line 302, in _load_dll_libraries
-    raise err
-OSError: [WinError 4551] An Application Control policy has blocked this file. Error loading 
-"C:\Users\bhara\Downloads\.venv\Lib\site-packages\torch\lib\torch.dll" or one of its dependencies.
+Bolls: active boll detector F:\Project and completed courses\Agri EYE 360\agrieye_output\boll_detector\boll_det\weights\best.pt (cut-off 0.25; 0.25-0.5 = to check; only near bolls >= 90 px of the 1440 view are counted)
+Leaves/health: best.pt + best.pt
+Bolls: label = your hand sorting (2970) > boll model (3067) > SAM 3's own label
+  20/120 POVs
+  40/120 POVs
+  60/120 POVs
+  80/120 POVs
+  100/120 POVs
+  120/120 POVs
+Boll labels used: {'boll detector': 441}
+
+Per-POV results: F:\Project and completed courses\Agri EYE 360\agrieye_output\results\detections.csv
+Growth table   : F:\Project and completed courses\Agri EYE 360\agrieye_output\results\growth.csv
+Growth plots   : F:\Project and completed courses\Agri EYE 360\agrieye_output\results\plots

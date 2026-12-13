@@ -1,0 +1,56 @@
+===== FAIR 12 pictures: 201 CLEAR bolls (>= 24 px, hidden ones left out) - found right 147 (73%), missed 54, wrong boxes 180
+
+  open    26/48 found (54%)
+  closed  121/153 found (79%)
+  by size:
+    24-40 px   60/89 found (67%)
+    40-80 px   53/70 found (76%)
+    >80 px     34/42 found (81%)
+  by date:
+    2026-08-04  46/63 found (73%)
+    2026-08-06  57/80 found (71%)
+    2026-08-20  44/58 found (76%)
+  WHY MISSED:
+      22  not found at all   (open 13, closed 9)
+      19  found, but confidence too low (0.05-0.25)   (open 7, closed 12)
+      13  found, but box badly sized (overlap 0.3-0.5)   (open 2, closed 11)
+  WRONG BOXES:
+      95  on a hidden or tiny boll (not counted)
+      48  loose / second box on a real boll
+      32  on background (leaf, sky, stem...)
+       5  tiny box on background
+
+===== ALL 16 pictures: 305 CLEAR bolls (>= 24 px, hidden ones left out) - found right 226 (74%), missed 79, wrong boxes 245
+
+  open    26/48 found (54%)
+  closed  200/257 found (78%)
+  by size:
+    24-40 px   88/131 found (67%)
+    40-80 px   87/115 found (76%)
+    >80 px     51/59 found (86%)
+  by date:
+    2026-07-31  79/104 found (76%)
+    2026-08-04  46/63 found (73%)
+    2026-08-06  57/80 found (71%)
+    2026-08-20  44/58 found (76%)
+  WHY MISSED:
+      30  not found at all   (open 13, closed 17)
+      29  found, but confidence too low (0.05-0.25)   (open 7, closed 22)
+      20  found, but box badly sized (overlap 0.3-0.5)   (open 2, closed 18)
+  WRONG BOXES:
+     121  on a hidden or tiny boll (not counted)
+      77  loose / second box on a real boll
+      42  on background (leaf, sky, stem...)
+       5  tiny box on background
+
+===== COUNTING RULE (box centre inside the boll, same class; box size ignored) vs STRICT (overlap 0.5)
+
+  FAIR 12 pictures
+    strict  found 147/201 (73%)   open 26/48 (54%)   closed 121/153 (79%)
+    centre  found 159/201 (79%)   open 28/48 (58%)   closed 131/153 (86%)
+    boxes on background (centre not on any boll, hidden or tiny one): 39
+
+  ALL 16 pictures
+    strict  found 226/305 (74%)   open 26/48 (54%)   closed 200/257 (78%)
+    centre  found 244/305 (80%)   open 28/48 (58%)   closed 216/257 (84%)
+    boxes on background (centre not on any boll, hidden or tiny one): 50

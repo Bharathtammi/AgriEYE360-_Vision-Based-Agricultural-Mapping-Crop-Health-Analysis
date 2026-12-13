@@ -1,0 +1,29 @@
+NEAR-BOLL SCORES: bolls >= 90 px (1440 view), cut-off 0.25, box centre inside the boll, same class.
+found = share of near hand-labelled bolls the model counts; boxes right = share of counted boxes that are a real near boll.
+
+== TEST fair 12
+model             found            open            closed         boxes right
+tile80_active       66%     57% (8/14)     72% (13/18)      84% (4 wrong)
+y26                 84%     79% (11/14)     89% (16/18)      69% (12 wrong)
+y11                 84%     86% (12/14)     83% (15/18)      84% (5 wrong)
+y26p2               59%     36% (5/14)     78% (14/18)      76% (6 wrong)
+y11_lightA          69%     71% (10/14)     67% (12/18)      81% (5 wrong)
+y11_more_open       66%     64% (9/14)     67% (12/18)      84% (4 wrong)
+
+== TEST all 16
+model             found            open            closed         boxes right
+tile80_active       77%     57% (8/14)     85% (28/33)      90% (4 wrong)
+y26                 87%     79% (11/14)     91% (30/33)      73% (15 wrong)
+y11                 89%     86% (12/14)     91% (30/33)      88% (6 wrong)
+y26p2               72%     36% (5/14)     88% (29/33)      85% (6 wrong)
+y11_lightA          79%     71% (10/14)     82% (27/33)      86% (6 wrong)
+y11_more_open       77%     64% (9/14)     82% (27/33)      90% (4 wrong)
+
+== VALID 28
+model             found            open            closed         boxes right
+tile80_active       95%     83% (10/12)     97% (66/68)      99% (1 wrong)
+y26                 89%     67% (8/12)     93% (63/68)      82% (16 wrong)
+y11                 99%    100% (12/12)     99% (67/68)      98% (2 wrong)
+y26p2               81%     42% (5/12)     88% (60/68)      87% (10 wrong)
+y11_lightA          84%     75% (9/12)     85% (58/68)      91% (7 wrong)
+y11_more_open       85%     75% (9/12)     87% (59/68)      84% (13 wrong)

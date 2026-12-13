@@ -1,0 +1,18 @@
+id,view,answer
+0,test/P02_2026-08-06_20260806_124634_E.jpg,skip
+1,test/P02_2026-08-06_20260806_124634_N.jpg,skip
+2,test/P02_2026-08-20_20260820_141335_N.jpg,clear
+3,test/P02_2026-08-20_20260820_141335_W.jpg,clear
+4,test/P10_2026-08-04_20260804_171702_N.jpg,unclear
+5,test/P10_2026-08-04_20260804_171702_S.jpg,clear
+6,test/P10_2026-08-04_20260804_171702_S.jpg,not_boll
+7,valid/image_20260722_154955 - Copy_S.jpg,unclear
+8,valid/image_20260722_154955 - Copy_W.jpg,unclear
+9,valid/P01_2026-08-06_20260806_123246_N.jpg,clear
+10,valid/P01_2026-08-06_20260806_123246_S.jpg,unclear
+11,valid/P03_2026-08-20_20260820_140049_E.jpg,unclear
+12,valid/P10_2026-08-06_20260806_124422_N.jpg,unclear
+13,valid/P10_2026-08-06_20260806_124422_N.jpg,unclear
+14,valid/P10_2026-08-06_20260806_124422_N.jpg,unclear
+15,valid/P10_2026-08-06_20260806_124422_N.jpg,unclear
+16,valid/P13_2026-08-06_20260806_124336_E.jpg,unclear

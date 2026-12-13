@@ -521,6 +521,11 @@ def boll_hand_labels(cfg):
 
 
 BOLL_CHECK_CONF = 0.6     # boll model answers below this confidence are counted as "bolls to check"
+BOLL_DET_CONF = 0.25      # active boll detector cut-off: best F1 on the valid pictures (rescore_all_models.py, 12 Dec 2026)
+BOLL_DET_SURE = 0.5       # detector boxes between BOLL_DET_CONF and this are counted as "bolls to check"
+COUNT_FLOWERS = False     # flowers come from old SAM 3 labels that often sit on bolls (12 Dec 2026): left blank
+BOLL_MIN_PX = 90          # only NEAR-PLANT bolls are counted: longer box side >= this in the 1440 px view
+                          # (12 Dec 2026: on bolls >= 90 px the detector finds closed 93%, open 85%; far bolls are unreliable)
 
 
 def boll_model_labels(cfg):
@@ -567,6 +572,16 @@ def cmd_analyze(cfg, args):
         from ultralytics import YOLO
         det = YOLO(str(cfg.det_model))
         print(f"Objects: trained detector {cfg.det_model}")
+    bdet = None   # the ACTIVE boll detector (agrieye_output/boll_detector/boll_det) counts the bolls; flowers stay SAM 3
+    bdet_w = cfg.out / "boll_detector" / "boll_det" / "weights" / "best.pt"
+    if det is None and bdet_w.exists() and not args.use_sam3_labels:
+        from ultralytics import YOLO
+        import train_visit as TV
+        bdet = YOLO(str(bdet_w))
+        print(f"Bolls: active boll detector {bdet_w} (cut-off {BOLL_DET_CONF}; {BOLL_DET_CONF}-{BOLL_DET_SURE} = to check; "
+              f"only near bolls >= {BOLL_MIN_PX} px of the 1440 view are counted)")
+    if det is not None or bdet is not None:
+        pass
     elif labs:
         print("Objects: SAM 3 labels (no trained detector yet)")
     else:
@@ -587,6 +602,7 @@ def cmd_analyze(cfg, args):
     src = defaultdict(int)
     leaf_dir = cfg.results / "leaf_health"
     rows = []
+    boxes = {}    # pov -> the boxes that were counted (report draws exactly these)
     povs = all_povs(cfg)
     for k, (r, d, p) in enumerate(povs, 1):
         img = Image.open(p).convert("RGB")
@@ -597,6 +613,18 @@ def cmd_analyze(cfg, args):
                               for b, s, c in zip(res.boxes.xyxy.cpu().numpy(), res.boxes.conf.cpu().numpy(),
                                                  res.boxes.cls.cpu().numpy().astype(int)))
             dets = tiled_detect(img, int(cfg.obj["tile"]), fn, names)
+        elif bdet is not None:
+            k1440 = img.width / 1440           # detect() answers in the 1440 px frame
+            found = TV.drop_weak(TV.detect(bdet, bdet_w, p, BOLL_DET_CONF))   # weak 2nd boxes on one boll out
+            near = [x for x in found if max(x[2][2] - x[2][0], x[2][3] - x[2][1]) >= BOLL_MIN_PX]
+            row["far_bolls_skipped"] = len(found) - len(near)
+            found = near
+            dets = [dict(box=[v * k1440 for v in b], score=s, cls=names.index("open_boll" if c == 0 else "closed_boll"))
+                    for c, s, b in found]
+            row["check_bolls"] = sum(s < BOLL_DET_SURE for _, s, _ in found)
+            src["boll detector"] += len(dets)
+            if COUNT_FLOWERS and "flower" in names and str(p) in labs:     # flowers: SAM 3 (unreliable)
+                dets += [x for x in labs[str(p)]["dets"] if names[x["cls"]] == "flower"]
         elif str(p) in labs:
             dets, row["check_bolls"] = [], 0
             for i_, x in enumerate(labs[str(p)]["dets"]):
@@ -616,8 +644,13 @@ def cmd_analyze(cfg, args):
                 if lab in ("open", "closed"):
                     x = dict(x, cls=names.index(f"{lab}_boll"))
                 dets.append(x)
+        if dets is not None:
+            boxes[str(p)] = [dict(box=[round(float(v), 1) for v in x["box"]], cls=int(x["cls"]),
+                                  score=round(float(x.get("score", 1.0)), 3)) for x in dets]
         for i, n in enumerate(names):
             row[n] = sum(x["cls"] == i for x in dets) if dets is not None else ""
+        if bdet is not None and not COUNT_FLOWERS and "flower" in names:
+            row["flower"] = ""                        # not counted (no reliable flower detector yet)
         if have_leaf:
             leaves = P.find_leaves(img, leaf_run)
             crops, polys, area, on_boll = [], [], 0.0, 0
@@ -646,9 +679,11 @@ def cmd_analyze(cfg, args):
         if k % 20 == 0 or k == len(povs):
             print(f"  {k}/{len(povs)} POVs")
 
+    (cfg.results / "boxes.json").write_text(json.dumps(boxes), encoding="utf-8")
     if src:
         print(f"Boll labels used: {dict(src)}")
-    metrics = names + (["check_bolls"] if bmodel else []) + \
+    metrics = names + (["check_bolls"] if bmodel or bdet is not None else []) + \
+        (["far_bolls_skipped"] if bdet is not None else []) + \
         (["leaves", "diseased_leaves", "check_leaves", "pct_diseased", "canopy_pct"] if have_leaf else [])
     write_csv(cfg.results / "detections.csv", rows, ["station", "date", "photo_id", "direction"] + metrics +
               (["dropped_on_boll"] if have_leaf else []) + ["pov"])
@@ -757,6 +792,8 @@ def cmd_report(cfg, args):
     if not det_csv.exists():
         raise SystemExit("Run 'analyze' first.")
     rows = read_csv(det_csv)
+    bf = cfg.results / "boxes.json"           # the boxes 'analyze' counted (boll detector); SAM 3 boxes if missing
+    counted = json.loads(bf.read_text(encoding="utf-8")) if bf.exists() else {}
     out_pov = cfg.results / "povs"
     out_sheet = cfg.results / "station_sheets"
     shutil.rmtree(out_pov, ignore_errors=True)
@@ -765,7 +802,7 @@ def cmd_report(cfg, args):
     for k, r in enumerate(rows, 1):
         p = Path(r["pov"])
         img = Image.open(p).convert("RGB")
-        dets = labs.get(str(p), {}).get("dets", [])
+        dets = counted[str(p)] if str(p) in counted else labs.get(str(p), {}).get("dets", [])
         counts = {n: r.get(n, "") for n in names}
         title = f"{r['station']}   {r['date']}   facing {r['direction']}"
         im = annotate_pov(img, dets, names, title, counts)
@@ -815,7 +852,7 @@ def bearing(lat1, lon1, lat2, lon2):
     return (math.degrees(math.atan2(y, x)) + 360) % 360
 
 
-def scene_bolls(cfg, r, labs, hand, bmodel):
+def scene_bolls(cfg, r, labs, hand, bmodel, counted=None):
     """Every open / closed boll of one panorama as a viewer position (yaw, pitch in radians, 0 = camera forward).
     Same labels as 'analyze': your hand label > boll model (R1) > SAM 3's own label; 'not a boll' is dropped.
     Inverse of equirect_to_perspective: a POV pixel -> longitude/latitude in the panorama."""
@@ -824,10 +861,21 @@ def scene_bolls(cfg, r, labs, hand, bmodel):
     heading = float(r["heading"]) if r["heading"] else 0.0
     out = []
     for d, compass in cfg.pov["directions"].items():
+        view_yaw = math.radians(((compass - heading + 180) % 360) - 180)
+        if counted is not None:          # the boxes 'analyze' counted (active boll detector, near bolls only)
+            for x in counted.get(str(pov_path(cfg, r, d)), []):
+                if names[x["cls"]] not in ("open_boll", "closed_boll"):
+                    continue
+                b = x["box"]
+                cx, cy = (b[0] + b[2]) / 2 - size / 2, (b[1] + b[3]) / 2 - size / 2
+                lon = view_yaw + math.atan2(cx, f)
+                lat = math.atan2(-cy, math.hypot(cx, f))
+                out.append(dict(yaw=round((lon + math.pi) % (2 * math.pi) - math.pi, 4), pitch=round(-lat, 4),
+                                open=names[x["cls"]] == "open_boll", dir=d, src="detector"))
+            continue
         j = labs.get(str(pov_path(cfg, r, d)))
         if not j:
             continue
-        view_yaw = math.radians(((compass - heading + 180) % 360) - 180)
         for i_, x in enumerate(j["dets"]):
             name = f"{r['photo_id']}_{d}_{i_:03d}.jpg"
             lab = hand.get(name) or (bmodel[name][0] if name in bmodel else None)
@@ -849,6 +897,8 @@ def scene_bolls(cfg, r, labs, hand, bmodel):
 def cmd_streetview(cfg, args):
     rows = [r for r in stations(cfg) if r["lat"]]
     labs, hand, bmodel = sam3_labels(cfg), boll_hand_labels(cfg), boll_model_labels(cfg)
+    bf = cfg.results / "boxes.json"      # same boxes as the report (active detector); old SAM 3 labels if missing
+    counted = json.loads(bf.read_text(encoding="utf-8")) if bf.exists() else None
     growth = {}
     if (cfg.results / "growth.csv").exists():
         growth = {(g["station"], g["date"]): g for g in read_csv(cfg.results / "growth.csv")}
@@ -887,7 +937,7 @@ def cmd_streetview(cfg, args):
                 heading=float(r["heading"] or 0), description=" | ".join(parts),
                 station=r["station"], date=r["date"],
                 analysis={k_: g[k_] for k_ in g if k_ not in ("station", "date")},
-                bolls=scene_bolls(cfg, r, labs, hand, bmodel),
+                bolls=scene_bolls(cfg, r, labs, hand, bmodel, counted),
                 links=[]))
         # links to nearest neighbours; yaw = compass bearing relative to the camera heading
         for a in scenes:

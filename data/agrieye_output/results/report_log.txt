@@ -1,0 +1,6 @@
+  40/120 POVs
+  80/120 POVs
+  120/120 POVs
+
+Annotated POVs : F:\Project and completed courses\Agri EYE 360\agrieye_output\results\povs  (station \ date \ photo_direction.jpg)
+Station sheets : F:\Project and completed courses\Agri EYE 360\agrieye_output\results\station_sheets  (one image per station: dates x N E S W)

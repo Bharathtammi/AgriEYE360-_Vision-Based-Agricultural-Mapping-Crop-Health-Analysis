@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Missed-boll review (test)</title>
+<style>body{font-family:Arial,sans-serif;margin:16px;background:#f4f4f4}h1{font-size:20px}
+.top{position:sticky;top:0;background:#f4f4f4;padding:8px 0;z-index:2}
+.grid{display:flex;flex-wrap:wrap;gap:12px}.card{background:#fff;border-radius:8px;padding:8px;width:440px;box-shadow:0 1px 3px #0003}
+.card img{width:420px;height:auto;display:block;margin:auto}.why{font-size:13px;color:#444;margin:6px 0}
+button{margin:2px;padding:6px 10px;border:1px solid #999;border-radius:5px;background:#fff;cursor:pointer}
+button.on{background:#2a6fdb;color:#fff;border-color:#2a6fdb}.done{opacity:.55}</style></head><body>
+<div class="top"><h1>Missed bolls (test): judge the BOLL in the YELLOW box, not the model</h1>
+<div><b>clear</b> = you can clearly see it is a boll (stays, counts as a model miss) &nbsp;|&nbsp;
+<b>unclear</b> = hidden, blurred, cut off, can't tell (moved to ignore zones) &nbsp;|&nbsp; <b>not a boll</b> = wrong label (deleted).
+Keys: click a card, then 1 clear, 2 unclear, 3 not a boll, 4 skip. Nothing pre-selected (unanswered = skip).</div>
+<div><button onclick="dl()"><b>Download answers</b></button> <span id="cnt"></span></div></div>
+<div class="grid" id="g"></div>
+<script>
+const ITEMS=[{"view": "test/P02_2026-08-06_20260806_124634_E.jpg", "why": "CLOSED boll - model's best guess here 5%"}, {"view": "test/P02_2026-08-06_20260806_124634_N.jpg", "why": "OPEN boll - model sees nothing here"}, {"view": "test/P02_2026-08-20_20260820_141335_N.jpg", "why": "OPEN boll - model's best guess here 37%"}, {"view": "test/P02_2026-08-20_20260820_141335_W.jpg", "why": "CLOSED boll - model's best guess here 44%"}, {"view": "test/P10_2026-08-04_20260804_171702_N.jpg", "why": "CLOSED boll - model's best guess here 73%"}, {"view": "test/P10_2026-08-04_20260804_171702_S.jpg", "why": "CLOSED boll - model's best guess here 16%"}, {"view": "test/P10_2026-08-04_20260804_171702_S.jpg", "why": "CLOSED boll - model's best guess here 16%"}, {"view": "valid/image_20260722_154955 - Copy_S.jpg", "why": "CLOSED boll - model's best guess here 25%"}, {"view": "valid/image_20260722_154955 - Copy_W.jpg", "why": "CLOSED boll - model's best guess here 2%"}, {"view": "valid/P01_2026-08-06_20260806_123246_N.jpg", "why": "CLOSED boll - model sees nothing here"}, {"view": "valid/P01_2026-08-06_20260806_123246_S.jpg", "why": "CLOSED boll - model's best guess here 61%"}, {"view": "valid/P03_2026-08-20_20260820_140049_E.jpg", "why": "OPEN boll - model's best guess here 9%"}, {"view": "valid/P10_2026-08-06_20260806_124422_N.jpg", "why": "OPEN boll - model's best guess here 61%"}, {"view": "valid/P10_2026-08-06_20260806_124422_N.jpg", "why": "CLOSED boll - model's best guess here 33%"}, {"view": "valid/P10_2026-08-06_20260806_124422_N.jpg", "why": "CLOSED boll - model sees nothing here"}, {"view": "valid/P10_2026-08-06_20260806_124422_N.jpg", "why": "CLOSED boll - model's best guess here 23%"}, {"view": "valid/P13_2026-08-06_20260806_124336_E.jpg", "why": "OPEN boll - model sees nothing here"}], KEY="missed_near_review_v1", OPTS=[["clear","clear"],["unclear","unclear"],["not_boll","not a boll"],["skip","skip"]];
+let A={};try{A=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){};document.getElementById("cnt").textContent=Object.keys(A).length+" / "+ITEMS.length+" answered"}
+function set(i,v){A[i]=v;save();draw(i)}
+function draw(i){const c=document.getElementById("c"+i);c.querySelectorAll("button").forEach(b=>b.className=(A[i]&&b.dataset.v==A[i])?"on":"");c.className="card"+(A[i]?" done":"")}
+let cur=0;
+ITEMS.forEach((x,i)=>{const d=document.createElement("div");d.id="c"+i;d.className="card";d.onclick=()=>cur=i;
+d.innerHTML=`<div><b>#${i+1}</b> ${x.view}</div><img loading="lazy" src="crops/${i}.jpg"><div class="why">${x.why}</div>`+
+OPTS.map(o=>`<button data-v="${o[0]}" onclick="set(${i},'${o[0]}')">${o[1]}</button>`).join("");
+document.getElementById("g").appendChild(d);draw(i)});
+document.addEventListener("keydown",e=>{const k="1234".indexOf(e.key);if(k>=0){set(cur,OPTS[k][0]);cur=Math.min(cur+1,ITEMS.length-1);document.getElementById("c"+cur).scrollIntoView({block:"center"})}});
+function dl(){const rows=[["id","view","answer"]].concat(ITEMS.map((x,i)=>[i,x.view,A[i]||"skip"]));
+const b=new Blob([rows.map(r=>r.join(",")).join("\n")],{type:"text/csv"});const a=document.createElement("a");
+a.href=URL.createObjectURL(b);a.download="boll_missed_near_answers.csv";a.click()}
+save();
+</script></body></html>

@@ -1,23 +1,23 @@
 task: detect
 mode: train
-model: yolo11n.pt
-data: F:\Project and completed courses\Agri EYE 360\agrieye_output\boll_detector\data.yaml
-epochs: 25
+model: F:\Project and completed courses\Agri EYE 360\agrieye_output\boll_detector\data_native\runs\y11\weights\last.pt
+data: F:\Project and completed courses\Agri EYE 360\agrieye_output\boll_detector\data_native\variants\grid3\data.yaml
+epochs: 80
 time: null
-patience: 25
+patience: 80
 batch: 4
-imgsz: 1280
+imgsz: 800
 save: true
 save_period: -1
 cache: false
 device: cpu
-workers: 2
-project: F:\Project and completed courses\Agri EYE 360\agrieye_output\boll_detector
-name: boll_det_new
+workers: 0
+project: F:\Project and completed courses\Agri EYE 360\agrieye_output\boll_detector\data_native\runs
+name: y11
 exist_ok: true
 pretrained: true
 cls_remap: true
-optimizer: auto
+optimizer: AdamW
 verbose: false
 seed: 0
 deterministic: true
@@ -25,7 +25,7 @@ single_cls: false
 rect: false
 cos_lr: false
 close_mosaic: 10
-resume: false
+resume: F:\Project and completed courses\Agri EYE 360\agrieye_output\boll_detector\data_native\runs\y11\weights\last.pt
 amp: true
 fraction: 1.0
 profile: false
@@ -70,13 +70,13 @@ dynamic: false
 simplify: true
 opset: null
 workspace: null
-lr0: 0.01
+lr0: 0.001667
 lrf: 0.01
 momentum: 0.937
 weight_decay: 0.0005
 warmup_epochs: 3.0
 warmup_momentum: 0.8
-warmup_bias_lr: 0.1
+warmup_bias_lr: 0.0
 distill_model: null
 dis: 6.0
 box: 7.5
@@ -111,4 +111,4 @@ auto_augment: randaugment
 erasing: 0.4
 cfg: null
 tracker: tracktrack.yaml
-save_dir: F:\Project and completed courses\Agri EYE 360\agrieye_output\boll_detector\boll_det_new
+save_dir: F:\Project and completed courses\Agri EYE 360\agrieye_output\boll_detector\data_native\runs\y11

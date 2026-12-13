@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Wrong-box review (near bolls)</title>
+<style>body{font-family:Arial,sans-serif;margin:16px;background:#f4f4f4}h1{font-size:20px}
+.top{position:sticky;top:0;background:#f4f4f4;padding:8px 0;z-index:2}
+.grid{display:flex;flex-wrap:wrap;gap:12px}.card{background:#fff;border-radius:8px;padding:8px;width:440px;box-shadow:0 1px 3px #0003}
+.card img{width:420px;height:auto;display:block;margin:auto}.why{font-size:13px;color:#444;margin:6px 0}
+button{margin:2px;padding:6px 10px;border:1px solid #999;border-radius:5px;background:#fff;cursor:pointer}
+button.on{background:#2a6fdb;color:#fff;border-color:#2a6fdb}.done{opacity:.55}</style></head><body>
+<div class="top"><h1>Model boxes that did not match a hand label: what is in the RED box? (blue = hand labels, grey = ignore zones)</h1>
+<div><b>open</b> / <b>closed</b> = a real boll of that kind (label added, or the BLUE hand label's class corrected) &nbsp;|&nbsp;
+<b>unclear</b> = can't tell (ignore zone) &nbsp;|&nbsp; <b>not a boll</b> = leaf, flower, nothing, or a 2nd box on one boll (model mistake, no change).
+Keys: click a card, then 1 open, 2 closed, 3 unclear, 4 not a boll, 5 skip. Nothing pre-selected (unanswered = skip).</div>
+<div><button onclick="dl()"><b>Download answers</b></button> <span id="cnt"></span></div></div>
+<div class="grid" id="g"></div>
+<script>
+const ITEMS=[{"view": "test/P01_2026-07-31_20260731_080101_W.jpg", "why": "model: CLOSED 40% - no hand label here"}, {"view": "test/P02_2026-08-06_20260806_124634_W.jpg", "why": "model: CLOSED 59% - hand label (blue) says OPEN"}, {"view": "test/P02_2026-08-06_20260806_124634_W.jpg", "why": "model: CLOSED 53% - hand label (blue) says OPEN"}, {"view": "test/P02_2026-08-20_20260820_141335_E.jpg", "why": "model: OPEN 30% - a second box on a open boll already counted"}, {"view": "test/P02_2026-08-20_20260820_141335_S.jpg", "why": "model: CLOSED 81% - no hand label here"}, {"view": "test/P10_2026-08-04_20260804_171702_N.jpg", "why": "model: CLOSED 44% - no hand label here"}, {"view": "test/P10_2026-08-04_20260804_171702_W.jpg", "why": "model: CLOSED 61% - no hand label here"}, {"view": "valid/image_20260722_154955 - Copy_N.jpg", "why": "model: CLOSED 31% - no hand label here"}, {"view": "valid/P12_2026-07-31_20260731_080555_S.jpg", "why": "model: CLOSED 59% - no hand label here"}], KEY="wrong_near_2_review_v1", OPTS=[["open","open boll"],["closed","closed boll"],["unclear","unclear"],["not_boll","not a boll"],["skip","skip"]];
+let A={};try{A=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){};document.getElementById("cnt").textContent=Object.keys(A).length+" / "+ITEMS.length+" answered"}
+function set(i,v){A[i]=v;save();draw(i)}
+function draw(i){const c=document.getElementById("c"+i);c.querySelectorAll("button").forEach(b=>b.className=(A[i]&&b.dataset.v==A[i])?"on":"");c.className="card"+(A[i]?" done":"")}
+let cur=0;
+ITEMS.forEach((x,i)=>{const d=document.createElement("div");d.id="c"+i;d.className="card";d.onclick=()=>cur=i;
+d.innerHTML=`<div><b>#${i+1}</b> ${x.view}</div><img loading="lazy" src="crops/${i}.jpg"><div class="why">${x.why}</div>`+
+OPTS.map(o=>`<button data-v="${o[0]}" onclick="set(${i},'${o[0]}')">${o[1]}</button>`).join("");
+document.getElementById("g").appendChild(d);draw(i)});
+document.addEventListener("keydown",e=>{const k="12345".indexOf(e.key);if(k>=0){set(cur,OPTS[k][0]);cur=Math.min(cur+1,ITEMS.length-1);document.getElementById("c"+cur).scrollIntoView({block:"center"})}});
+function dl(){const rows=[["id","view","answer"]].concat(ITEMS.map((x,i)=>[i,x.view,A[i]||"skip"]));
+const b=new Blob([rows.map(r=>r.join(",")).join("\n")],{type:"text/csv"});const a=document.createElement("a");
+a.href=URL.createObjectURL(b);a.download="boll_wrong_near_2_answers.csv";a.click()}
+save();
+</script></body></html>

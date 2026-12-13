@@ -93,9 +93,10 @@ def main():
                 if l.strip():
                     _, x, y, w, h = map(float, l.split())
                     labels.append(((x - w / 2) * W, (y - h / 2) * H, (x + w / 2) * W, (y + h / 2) * H))
-            res = det.predict(str(img_path), imgsz=a.imgsz, conf=a.conf, iou=0.5, max_det=1000, device="cpu", verbose=False)[0]
+            import train_visit as TV
+            res = TV.detect(det, DET, img_path, a.conf, a.imgsz)          # tiles if the model was trained on tiles
             k = sum(1 for x in old if x["photo_id"] == r["photo_id"] and x["direction"] == r["direction"])
-            for b, s, c in zip(res.boxes.xyxy.tolist(), res.boxes.conf.tolist(), res.boxes.cls.tolist()):
+            for c, s, b in res:
                 x1, y1, x2, y2 = b
                 if x2 - x1 < 6 or y2 - y1 < 6:
                     continue

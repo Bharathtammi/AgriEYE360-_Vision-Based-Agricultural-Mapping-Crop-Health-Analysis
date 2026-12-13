@@ -78,11 +78,9 @@ def main():
         if c.get("stamp") != stamp or set(c.get("preds", {})) != set(imgs):
             from ultralytics import YOLO
             m = YOLO(str(w))
-            c = {"stamp": stamp, "preds": {k: [(int(cl), float(s), list(map(float, b))) for b, s, cl in
-                                               zip(r.boxes.xyxy.tolist(), r.boxes.conf.tolist(), r.boxes.cls.tolist())]
-                                           for k, f in imgs.items()
-                                           for r in [m.predict(str(f), imgsz=a.imgsz, conf=0.01, iou=0.5,
-                                                               max_det=1000, device="cpu", verbose=False)[0]]}}
+            import train_visit as TV                     # tiles if the model was trained on tiles
+            c = {"stamp": stamp, "preds": {k: [(int(cl), float(s), list(map(float, b))) for cl, s, b in
+                                               TV.detect(m, w, f, 0.01, a.imgsz)] for k, f in imgs.items()}}
             OUT.mkdir(parents=True, exist_ok=True)
             cf.write_text(json.dumps(c))
         preds[f"local {name}"] = {k: [(cl, s, tuple(b)) for cl, s, b in v] for k, v in c["preds"].items()}

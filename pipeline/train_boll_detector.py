@@ -80,9 +80,8 @@ def test(imgsz=1280, run=None, active=True):
     for f in sorted((DATA / "test" / "images").glob("*.jpg")):
         W, H = Image.open(f).size
         gts[f.stem] = E.ground_truth(DATA / "test" / "labels" / f"{f.stem}.txt", W, H)
-        r = model.predict(str(f), imgsz=imgsz, conf=0.01, iou=0.5, max_det=1000, device="cpu", verbose=False)[0]
-        preds[f.stem] = [(int(c), float(s), tuple(float(v) for v in b))
-                         for b, s, c in zip(r.boxes.xyxy.tolist(), r.boxes.conf.tolist(), r.boxes.cls.tolist())]
+        import train_visit as TV                         # tiles if the model was trained on tiles
+        preds[f.stem] = TV.detect(model, w, f, 0.01, imgsz)
     rows, s = E.evaluate(preds, gts)
     a = {}
     argf = run / "args.yaml"

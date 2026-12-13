@@ -1,0 +1,43 @@
+RE-SCORED (ignore zones now count for open AND closed)
+
+ALL test pictures (16)
+                      -- 2 classes (open/closed) --       ---- 1 class (boll) ----
+experiment              mAP50 >=24px    open  closed    mAP50 >=24px       P       R
+tile80 (active)         53.0%   55.5%   34.0%   71.9%    67.1%   69.1%   82.6%   31.4%
+YOLO26n                 51.4%   53.7%   39.1%   63.6%    61.8%   63.3%   85.5%   17.5%
+YOLO11n                 54.2%   56.5%   36.7%   71.7%    67.4%   69.2%   83.2%   36.0%
+YOLO26n-P2              50.9%   54.2%   31.6%   70.3%    65.2%   68.4%   89.0%   24.1%
+YOLO11n light A         47.2%   49.8%   25.2%   69.2%    61.7%   63.9%   86.2%   24.8%
+
+FAIR: pictures no model saw (12)
+                      -- 2 classes (open/closed) --       ---- 1 class (boll) ----
+experiment              mAP50 >=24px    open  closed    mAP50 >=24px       P       R
+tile80 (active)         48.0%   50.4%   34.1%   61.9%    57.7%   58.9%   75.3%   29.1%
+YOLO26n                 50.2%   52.3%   39.1%   61.2%    59.0%   59.6%   80.4%   18.6%
+YOLO11n                 53.2%   55.4%   36.7%   69.7%    64.1%   65.1%   77.2%   35.7%
+YOLO26n-P2              49.2%   52.1%   31.7%   66.6%    60.1%   62.2%   83.3%   22.6%
+YOLO11n light A         46.2%   48.8%   25.3%   67.0%    56.9%   58.3%   81.0%   23.6%
+
+CONFIDENCE SWEEP - YOLO11n on VALID pictures (open + closed together, IoU 0.5)
+  conf       P       R      F1   open found/wrong/hand   closed found/wrong/hand
+  0.05   39.9%   78.8%   52.9%      53/122 /97               501/714 /606
+  0.10   48.0%   74.8%   58.5%      49/77  /97               477/492 /606
+  0.15   54.4%   72.4%   62.1%      47/57  /97               462/370 /606
+  0.20   58.2%   68.8%   63.1%      46/47  /97               438/301 /606
+  0.25   63.9%   66.9%   65.4%      44/31  /97               426/234 /606
+  0.30   67.6%   62.9%   65.1%      38/27  /97               404/185 /606
+  0.35   73.7%   58.5%   65.2%      31/21  /97               380/126 /606
+  0.40   78.1%   53.2%   63.3%      30/15  /97               344/90  /606
+  0.45   82.1%   43.7%   57.0%      24/14  /97               283/53  /606
+  0.50   85.3%   34.6%   49.2%      20/14  /97               223/28  /606
+  0.55   90.5%   28.6%   43.5%      13/7   /97               188/14  /606
+  0.60   92.3%   22.0%   35.6%      12/4   /97               143/9   /606
+  0.65   95.1%   19.3%   32.2%       9/2   /97               127/5   /606
+  0.70   97.1%   14.5%   25.2%       7/1   /97                95/2   /606
+-> best threshold on VALID: 0.25 (F1 65.4%)
+
+FAIR TEST pictures (12) - YOLO11n at 0.5 vs the threshold picked on VALID (0.25)
+  conf 0.50:  2 classes P 76.5%  R 32.2%  F1 45.3%  (open 11/9/49, closed 64/14/184)  |  any boll P 76.5%  R 32.2%  F1 45.3%
+  conf 0.25:  2 classes P 58.0%  R 71.2%  F1 64.0%  (open 24/32/49, closed 142/88/184)  |  any boll P 58.4%  R 71.7%  F1 64.4%
+
+found/wrong/hand = right boxes / wrong boxes / hand-labelled bolls

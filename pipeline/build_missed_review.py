@@ -43,10 +43,9 @@ def predict(vs):
         m = YOLO(str(MODEL))
         OUT.mkdir(parents=True, exist_ok=True)
         for i, v in enumerate(todo, 1):
-            r = m.predict(str(DATA / "train" / "images" / v["view"]), imgsz=IMGSZ, conf=CONF, iou=0.5, max_det=300,
-                          device="cpu", verbose=False)[0]
-            cache[v["view"]] = [(int(c), round(float(s), 3), [round(x, 1) for x in b]) for b, s, c in
-                                zip(r.boxes.xyxy.tolist(), r.boxes.conf.tolist(), r.boxes.cls.tolist())]
+            import train_visit as TV                     # tiles if the model was trained on tiles
+            cache[v["view"]] = [(int(c), round(float(s), 3), [round(x, 1) for x in b]) for c, s, b in
+                                TV.detect(m, MODEL, DATA / "train" / "images" / v["view"], CONF, IMGSZ)]
             if i % 25 == 0 or i == len(todo):
                 f.write_text(json.dumps(cache))
                 print(f"  predicted {len(cache)}/{len(vs)} views", flush=True)

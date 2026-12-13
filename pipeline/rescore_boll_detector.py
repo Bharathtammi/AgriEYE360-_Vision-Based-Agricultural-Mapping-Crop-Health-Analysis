@@ -39,7 +39,10 @@ def side(b):
 def match(preds, gts, c, t, min_px):
     rows, n = [], 0
     for img, g_all in gts.items():
-        g = [(x[1], side(x[1]) < min_px or (len(x) > 2 and bool(x[2]))) for x in g_all if x[0] == c]   # x[2] = ignore zone
+        # x[2] = ignore zone (hidden/unclear boll). Ignore zones apply to EVERY class: they were all written as class 1,
+        # so an open prediction on a hidden boll used to count as a wrong box (fixed 12 Dec 2026).
+        g = [(x[1], side(x[1]) < min_px or (len(x) > 2 and bool(x[2]))) for x in g_all
+             if x[0] == c or (len(x) > 2 and x[2])]
         n += sum(not ig for _, ig in g)
         used = [False] * len(g)
         for _, conf, box in sorted([p for p in preds.get(img, []) if p[0] == c], key=lambda p: -p[1]):

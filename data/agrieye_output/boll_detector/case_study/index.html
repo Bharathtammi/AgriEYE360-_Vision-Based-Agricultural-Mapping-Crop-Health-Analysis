@@ -1,0 +1,75 @@
+<!doctype html><html><head><meta charset='utf-8'><title>Case study: near-boll mistakes</title><style>body{font-family:Arial,sans-serif;margin:16px;background:#f4f4f4;max-width:1400px}table{border-collapse:collapse;background:#fff}td,th{border:1px solid #ccc;padding:5px 9px;vertical-align:top}.g{display:flex;flex-wrap:wrap;gap:8px}.c{background:#fff;padding:6px;border-radius:6px;width:320px;font-size:12px}h2{margin-top:26px}</style></head><body>
+<h1>Case study: every near-boll mistake of the current model (y11)</h1>
+<p>Test (16 pictures) + valid (28). Rule: bolls &ge; 90 px, cut-off 25 %. <b style='color:#e22'>red</b> = model boxes, <b style='color:#0a0'>green</b> = hand OPEN, <b style='color:#07f'>blue</b> = hand CLOSED, <b style='color:#cb0'>yellow lines</b> = edges of the 3x3 tiles the model looks at.</p>
+<table><tr><th>mistake</th><th>cause</th><th>test</th><th>valid</th><th>what to change</th></tr>
+<tr><td>missed</td><td><a href='#missed_wrong_class'>wrong_class</a></td><td>1</td><td>0</td><td>Label check + more training examples of this class at this distance (retrain).</td></tr>
+<tr><td>missed</td><td><a href='#missed_small_box'>small_box</a></td><td>1</td><td>2</td><td>Model finds it but draws a box on PART of the boll -&gt; whole-boll labels (done today) + retrain; or count boxes 60-90 px whose centre is in a near boll.</td></tr>
+<tr><td>missed</td><td><a href='#missed_shared_box'>shared_box</a></td><td>0</td><td>3</td><td>One model box spans two touching bolls -&gt; whole-boll labels on touching bolls + retrain.</td></tr>
+<tr><td>missed</td><td><a href='#missed_weak'>weak</a></td><td>5</td><td>1</td><td>Model is unsure -&gt; retrain on the cleaned labels (most likely to fix); lowering the cut-off would add wrong boxes.</td></tr>
+<tr><td>missed</td><td><a href='#missed_unseen'>unseen</a></td><td>1</td><td>1</td><td>Model does not know this look (very close / dark / backlit) -&gt; more close-up training photos.</td></tr>
+<tr><td>wrong</td><td><a href='#wrong_second_box'>second_box</a></td><td>3</td><td>0</td><td>Model boxes part of a boll -&gt; whole-boll labels + retrain.</td></tr>
+<tr><td>wrong</td><td><a href='#wrong_wrong_class'>wrong_class</a></td><td>1</td><td>0</td><td>Open/closed confusion (half-open bolls) -&gt; label rule for half-open bolls + retrain.</td></tr>
+<tr><td>wrong</td><td><a href='#wrong_small_boll'>small_boll</a></td><td>2</td><td>2</td><td>Hand box much smaller than the boll the model sees -&gt; check the hand box size.</td></tr>
+<tr><td>wrong</td><td><a href='#wrong_borderline'>borderline</a></td><td>1</td><td>10</td><td>NOT a mistake: the boll is ~90 px (hand 80-89, model 90-99). Not counted wrong in the score; counted in the field (correct).</td></tr>
+<tr><td>wrong</td><td><a href='#wrong_not_boll'>not_boll</a></td><td>4</td><td>2</td><td>Leaf/sky called a boll -&gt; more &#x27;background&#x27; in training (retrain).</td></tr>
+</table><p>Missed bolls that are cut by a tile edge in every tile: <b>0</b> of 15.</p>
+<h2 id='missed_wrong_class'>MISSED - wrong_class (1)</h2><div class='g'>
+<div class='c'><img src='img/4.jpg'><br><b>#5</b> test / P02_2026-08-06_20260806_124634_N.jpg<br>open boll, 171 px<br>model says CLOSED 58% (as open 0%)</div>
+</div>
+<h2 id='missed_small_box'>MISSED - small_box (3)</h2><div class='g'>
+<div class='c'><img src='img/9.jpg'><br><b>#10</b> test / P02_2026-08-20_20260820_141335_W.jpg<br>closed boll, 91 px<br>found 44% but its box is only 54 px (&lt; 90)</div>
+<div class='c'><img src='img/29.jpg'><br><b>#30</b> valid / P03_2026-08-20_20260820_140049_S.jpg<br>open boll, 128 px<br>found 25% but its box is only 54 px (&lt; 90)</div>
+<div class='c'><img src='img/30.jpg'><br><b>#31</b> valid / P03_2026-08-20_20260820_140049_W.jpg<br>open boll, 97 px<br>found 60% but its box is only 57 px (&lt; 90)</div>
+</div>
+<h2 id='missed_shared_box'>MISSED - shared_box (3)</h2><div class='g'>
+<div class='c'><img src='img/31.jpg'><br><b>#32</b> valid / P03_2026-08-20_20260820_140049_W.jpg<br>open boll, 199 px<br>model is sure (60%) but that box covers a neighbouring boll too / is counted for it</div>
+<div class='c'><img src='img/34.jpg'><br><b>#35</b> valid / P10_2026-08-06_20260806_124422_W.jpg<br>closed boll, 102 px<br>model is sure (37%) but that box covers a neighbouring boll too / is counted for it</div>
+<div class='c'><img src='img/36.jpg'><br><b>#37</b> valid / P12_2026-08-04_20260804_171324_N.jpg<br>closed boll, 295 px<br>model is sure (29%) but that box covers a neighbouring boll too / is counted for it</div>
+</div>
+<h2 id='missed_weak'>MISSED - weak (6)</h2><div class='g'>
+<div class='c'><img src='img/6.jpg'><br><b>#7</b> test / P02_2026-08-20_20260820_141335_E.jpg<br>closed boll, 166 px<br>best box only 10% (cut-off 25%)</div>
+<div class='c'><img src='img/14.jpg'><br><b>#15</b> test / P10_2026-08-04_20260804_171702_S.jpg<br>closed boll, 200 px<br>best box only 16% (cut-off 25%)</div>
+<div class='c'><img src='img/15.jpg'><br><b>#16</b> test / P10_2026-08-04_20260804_171702_S.jpg<br>closed boll, 282 px<br>best box only 16% (cut-off 25%)</div>
+<div class='c'><img src='img/16.jpg'><br><b>#17</b> test / P10_2026-08-04_20260804_171702_S.jpg<br>closed boll, 300 px<br>best box only 16% (cut-off 25%)</div>
+<div class='c'><img src='img/17.jpg'><br><b>#18</b> test / P10_2026-08-04_20260804_171702_S.jpg<br>closed boll, 307 px<br>best box only 16% (cut-off 25%)</div>
+<div class='c'><img src='img/27.jpg'><br><b>#28</b> valid / P03_2026-08-20_20260820_140049_N.jpg<br>open boll, 119 px<br>best box only 21% (cut-off 25%)</div>
+</div>
+<h2 id='missed_unseen'>MISSED - unseen (2)</h2><div class='g'>
+<div class='c'><img src='img/2.jpg'><br><b>#3</b> test / P02_2026-08-06_20260806_124634_E.jpg<br>closed boll, 186 px<br>model sees nothing (best 5%)</div>
+<div class='c'><img src='img/21.jpg'><br><b>#22</b> valid / P01_2026-08-06_20260806_123246_N.jpg<br>closed boll, 172 px<br>model sees nothing (best 0%)</div>
+</div>
+<h2 id='wrong_second_box'>WRONG - second_box (3)</h2><div class='g'>
+<div class='c'><img src='img/7.jpg'><br><b>#8</b> test / P02_2026-08-20_20260820_141335_E.jpg<br>open boll, 140 px<br>model open 30%: 2nd box on a open boll already counted</div>
+<div class='c'><img src='img/10.jpg'><br><b>#11</b> test / P02_2026-08-20_20260820_141335_W.jpg<br>open boll, 127 px<br>model open 53%: 2nd box on a open boll already counted</div>
+<div class='c'><img src='img/11.jpg'><br><b>#12</b> test / P02_2026-08-20_20260820_141335_W.jpg<br>open boll, 173 px<br>model open 49%: 2nd box on a open boll already counted</div>
+</div>
+<h2 id='wrong_wrong_class'>WRONG - wrong_class (1)</h2><div class='g'>
+<div class='c'><img src='img/5.jpg'><br><b>#6</b> test / P02_2026-08-06_20260806_124634_W.jpg<br>closed boll, 122 px<br>model closed 59%: model closed on a hand open boll</div>
+</div>
+<h2 id='wrong_small_boll'>WRONG - small_boll (4)</h2><div class='g'>
+<div class='c'><img src='img/0.jpg'><br><b>#1</b> test / P01_2026-07-31_20260731_080101_N.jpg<br>closed boll, 97 px<br>model closed 46%: on a hand closed boll of 76 px; model box 97 px</div>
+<div class='c'><img src='img/3.jpg'><br><b>#4</b> test / P02_2026-08-06_20260806_124634_E.jpg<br>closed boll, 103 px<br>model closed 62%: on a hand closed boll of 68 px; model box 103 px</div>
+<div class='c'><img src='img/25.jpg'><br><b>#26</b> valid / P03_2026-08-20_20260820_140049_E.jpg<br>open boll, 140 px<br>model open 65%: on a hand open boll of 47 px; model box 140 px</div>
+<div class='c'><img src='img/39.jpg'><br><b>#40</b> valid / P13_2026-08-06_20260806_124336_E.jpg<br>open boll, 126 px<br>model open 67%: on a hand open boll of 70 px; model box 126 px</div>
+</div>
+<h2 id='wrong_borderline'>WRONG - borderline (11)</h2><div class='g'>
+<div class='c'><img src='img/12.jpg'><br><b>#13</b> test / P10_2026-08-04_20260804_171702_N.jpg<br>closed boll, 107 px<br>model closed 69%: on a hand closed boll of 88 px; model box 107 px</div>
+<div class='c'><img src='img/20.jpg'><br><b>#21</b> valid / image_20260722_154955 - Copy_W.jpg<br>closed boll, 93 px<br>model closed 57%: on a hand closed boll of 87 px; model box 93 px</div>
+<div class='c'><img src='img/22.jpg'><br><b>#23</b> valid / P01_2026-08-06_20260806_123246_N.jpg<br>open boll, 91 px<br>model open 62%: on a hand open boll of 88 px; model box 91 px</div>
+<div class='c'><img src='img/23.jpg'><br><b>#24</b> valid / P01_2026-08-06_20260806_123246_S.jpg<br>closed boll, 94 px<br>model closed 80%: on a hand closed boll of 88 px; model box 94 px</div>
+<div class='c'><img src='img/24.jpg'><br><b>#25</b> valid / P01_2026-08-06_20260806_123246_S.jpg<br>closed boll, 97 px<br>model closed 78%: on a hand closed boll of 85 px; model box 97 px</div>
+<div class='c'><img src='img/26.jpg'><br><b>#27</b> valid / P03_2026-08-20_20260820_140049_E.jpg<br>open boll, 100 px<br>model open 52%: on a hand open boll of 84 px; model box 100 px</div>
+<div class='c'><img src='img/28.jpg'><br><b>#29</b> valid / P03_2026-08-20_20260820_140049_N.jpg<br>closed boll, 98 px<br>model closed 82%: on a hand closed boll of 88 px; model box 98 px</div>
+<div class='c'><img src='img/32.jpg'><br><b>#33</b> valid / P03_2026-08-20_20260820_140049_W.jpg<br>closed boll, 99 px<br>model closed 81%: on a hand closed boll of 90 px; model box 99 px</div>
+<div class='c'><img src='img/33.jpg'><br><b>#34</b> valid / P03_2026-08-20_20260820_140049_W.jpg<br>closed boll, 93 px<br>model closed 80%: on a hand closed boll of 85 px; model box 93 px</div>
+<div class='c'><img src='img/37.jpg'><br><b>#38</b> valid / P12_2026-08-04_20260804_171324_N.jpg<br>closed boll, 94 px<br>model closed 82%: on a hand closed boll of 90 px; model box 94 px</div>
+<div class='c'><img src='img/38.jpg'><br><b>#39</b> valid / P12_2026-08-04_20260804_171324_N.jpg<br>closed boll, 95 px<br>model closed 79%: on a hand closed boll of 89 px; model box 95 px</div>
+</div>
+<h2 id='wrong_not_boll'>WRONG - not_boll (6)</h2><div class='g'>
+<div class='c'><img src='img/1.jpg'><br><b>#2</b> test / P01_2026-07-31_20260731_080101_W.jpg<br>closed boll, 171 px<br>model closed 40%: no hand label here</div>
+<div class='c'><img src='img/8.jpg'><br><b>#9</b> test / P02_2026-08-20_20260820_141335_S.jpg<br>closed boll, 96 px<br>model closed 81%: no hand label here</div>
+<div class='c'><img src='img/13.jpg'><br><b>#14</b> test / P10_2026-08-04_20260804_171702_N.jpg<br>closed boll, 118 px<br>model closed 44%: no hand label here</div>
+<div class='c'><img src='img/18.jpg'><br><b>#19</b> test / P10_2026-08-04_20260804_171702_W.jpg<br>closed boll, 94 px<br>model closed 61%: no hand label here</div>
+<div class='c'><img src='img/19.jpg'><br><b>#20</b> valid / image_20260722_154955 - Copy_N.jpg<br>closed boll, 103 px<br>model closed 31%: no hand label here</div>
+<div class='c'><img src='img/35.jpg'><br><b>#36</b> valid / P12_2026-07-31_20260731_080555_S.jpg<br>closed boll, 171 px<br>model closed 59%: no hand label here</div>
+</div></body></html>

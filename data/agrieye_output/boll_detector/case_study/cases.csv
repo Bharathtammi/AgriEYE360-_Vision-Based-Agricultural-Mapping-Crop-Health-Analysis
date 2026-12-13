@@ -1,0 +1,41 @@
+id,kind,split,fair12,view,class,px,cause,tile_edge,why
+1,wrong,test,False,P01_2026-07-31_20260731_080101_N.jpg,closed,97,small_boll,False,model closed 46%: on a hand closed boll of 76 px; model box 97 px
+2,wrong,test,False,P01_2026-07-31_20260731_080101_W.jpg,closed,171,not_boll,False,model closed 40%: no hand label here
+3,missed,test,True,P02_2026-08-06_20260806_124634_E.jpg,closed,186,unseen,False,model sees nothing (best 5%)
+4,wrong,test,True,P02_2026-08-06_20260806_124634_E.jpg,closed,103,small_boll,False,model closed 62%: on a hand closed boll of 68 px; model box 103 px
+5,missed,test,True,P02_2026-08-06_20260806_124634_N.jpg,open,171,wrong_class,False,model says CLOSED 58% (as open 0%)
+6,wrong,test,True,P02_2026-08-06_20260806_124634_W.jpg,closed,122,wrong_class,False,model closed 59%: model closed on a hand open boll
+7,missed,test,True,P02_2026-08-20_20260820_141335_E.jpg,closed,166,weak,False,best box only 10% (cut-off 25%)
+8,wrong,test,True,P02_2026-08-20_20260820_141335_E.jpg,open,140,second_box,False,model open 30%: 2nd box on a open boll already counted
+9,wrong,test,True,P02_2026-08-20_20260820_141335_S.jpg,closed,96,not_boll,False,model closed 81%: no hand label here
+10,missed,test,True,P02_2026-08-20_20260820_141335_W.jpg,closed,91,small_box,False,found 44% but its box is only 54 px (< 90)
+11,wrong,test,True,P02_2026-08-20_20260820_141335_W.jpg,open,127,second_box,False,model open 53%: 2nd box on a open boll already counted
+12,wrong,test,True,P02_2026-08-20_20260820_141335_W.jpg,open,173,second_box,False,model open 49%: 2nd box on a open boll already counted
+13,wrong,test,True,P10_2026-08-04_20260804_171702_N.jpg,closed,107,borderline,False,model closed 69%: on a hand closed boll of 88 px; model box 107 px
+14,wrong,test,True,P10_2026-08-04_20260804_171702_N.jpg,closed,118,not_boll,False,model closed 44%: no hand label here
+15,missed,test,True,P10_2026-08-04_20260804_171702_S.jpg,closed,200,weak,False,best box only 16% (cut-off 25%)
+16,missed,test,True,P10_2026-08-04_20260804_171702_S.jpg,closed,282,weak,False,best box only 16% (cut-off 25%)
+17,missed,test,True,P10_2026-08-04_20260804_171702_S.jpg,closed,300,weak,False,best box only 16% (cut-off 25%)
+18,missed,test,True,P10_2026-08-04_20260804_171702_S.jpg,closed,307,weak,False,best box only 16% (cut-off 25%)
+19,wrong,test,True,P10_2026-08-04_20260804_171702_W.jpg,closed,94,not_boll,False,model closed 61%: no hand label here
+20,wrong,valid,True,image_20260722_154955 - Copy_N.jpg,closed,103,not_boll,False,model closed 31%: no hand label here
+21,wrong,valid,True,image_20260722_154955 - Copy_W.jpg,closed,93,borderline,False,model closed 57%: on a hand closed boll of 87 px; model box 93 px
+22,missed,valid,True,P01_2026-08-06_20260806_123246_N.jpg,closed,172,unseen,False,model sees nothing (best 0%)
+23,wrong,valid,True,P01_2026-08-06_20260806_123246_N.jpg,open,91,borderline,False,model open 62%: on a hand open boll of 88 px; model box 91 px
+24,wrong,valid,True,P01_2026-08-06_20260806_123246_S.jpg,closed,94,borderline,False,model closed 80%: on a hand closed boll of 88 px; model box 94 px
+25,wrong,valid,True,P01_2026-08-06_20260806_123246_S.jpg,closed,97,borderline,False,model closed 78%: on a hand closed boll of 85 px; model box 97 px
+26,wrong,valid,True,P03_2026-08-20_20260820_140049_E.jpg,open,140,small_boll,False,model open 65%: on a hand open boll of 47 px; model box 140 px
+27,wrong,valid,True,P03_2026-08-20_20260820_140049_E.jpg,open,100,borderline,False,model open 52%: on a hand open boll of 84 px; model box 100 px
+28,missed,valid,True,P03_2026-08-20_20260820_140049_N.jpg,open,119,weak,False,best box only 21% (cut-off 25%)
+29,wrong,valid,True,P03_2026-08-20_20260820_140049_N.jpg,closed,98,borderline,False,model closed 82%: on a hand closed boll of 88 px; model box 98 px
+30,missed,valid,True,P03_2026-08-20_20260820_140049_S.jpg,open,128,small_box,False,found 25% but its box is only 54 px (< 90)
+31,missed,valid,True,P03_2026-08-20_20260820_140049_W.jpg,open,97,small_box,False,found 60% but its box is only 57 px (< 90)
+32,missed,valid,True,P03_2026-08-20_20260820_140049_W.jpg,open,199,shared_box,False,model is sure (60%) but that box covers a neighbouring boll too / is counted for it
+33,wrong,valid,True,P03_2026-08-20_20260820_140049_W.jpg,closed,99,borderline,False,model closed 81%: on a hand closed boll of 90 px; model box 99 px
+34,wrong,valid,True,P03_2026-08-20_20260820_140049_W.jpg,closed,93,borderline,False,model closed 80%: on a hand closed boll of 85 px; model box 93 px
+35,missed,valid,True,P10_2026-08-06_20260806_124422_W.jpg,closed,102,shared_box,False,model is sure (37%) but that box covers a neighbouring boll too / is counted for it
+36,wrong,valid,True,P12_2026-07-31_20260731_080555_S.jpg,closed,171,not_boll,False,model closed 59%: no hand label here
+37,missed,valid,True,P12_2026-08-04_20260804_171324_N.jpg,closed,295,shared_box,False,model is sure (29%) but that box covers a neighbouring boll too / is counted for it
+38,wrong,valid,True,P12_2026-08-04_20260804_171324_N.jpg,closed,94,borderline,False,model closed 82%: on a hand closed boll of 90 px; model box 94 px
+39,wrong,valid,True,P12_2026-08-04_20260804_171324_N.jpg,closed,95,borderline,False,model closed 79%: on a hand closed boll of 89 px; model box 95 px
+40,wrong,valid,True,P13_2026-08-06_20260806_124336_E.jpg,open,126,small_boll,False,model open 67%: on a hand open boll of 70 px; model box 126 px

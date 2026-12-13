@@ -11,6 +11,8 @@ Each card shows NOW (green, the hand boxes) and SUGGESTED (orange). You pick: or
 
   python build_open_rule_review.py          # predictions (cached) + review page
   python build_open_rule_review.py write    # apply answers (labels backed up first)
+  --round 2 : OPEN and CLOSED bolls, fresh page boll_review/open_rule_2, answers boll_open_rule_2_answers.csv;
+              cards answered "green is right" in round 1 are left out, skipped ones come back
 
 Page   : agrieye_output/boll_review/open_rule/review.html
 Answers: 'Download answers' saves boll_open_rule_answers.csv in Downloads (write reads it from there).
@@ -35,6 +37,10 @@ OUT = ROOT / "agrieye_output" / "boll_review" / "open_rule"
 SPLITS = ("train", "valid", "test")
 CONF = 0.3           # model open boxes used as evidence
 MIN_PX = 16
+ROUND = 1
+CLASSES = (0,)
+CSV_NAME = "boll_open_rule_answers.csv"
+NAMES = {0: "open", 1: "closed"}
 
 
 def predictions():
@@ -137,12 +143,28 @@ def build():
     for s in SPLITS:
         for img in sorted((V / s / "images").glob("*.jpg")):
             g = E.ground_truth(V / s / "labels" / f"{img.stem}.txt", 1440, 1440)
-            op = [(j, b) for j, (c, b) in enumerate(g) if c == 0]
-            if not op:
-                continue
-            pr = [(sc, b) for c, sc, b in P.get(f"{s}/{img.name}", []) if c == 0 and sc >= CONF and side(b) >= MIN_PX]
-            for x in cards_for(op, pr):
-                items.append(dict(split=s, view=img.name, **x))
+            for cl in CLASSES:
+                op = [(j, b) for j, (c, b) in enumerate(g) if c == cl]
+                if not op:
+                    continue
+                pr = [(sc, b) for c, sc, b in P.get(f"{s}/{img.name}", []) if c == cl and sc >= CONF and side(b) >= MIN_PX]
+                for x in cards_for(op, pr):
+                    x["why"] = f"{NAMES[cl].upper()}: " + x["why"]
+                    items.append(dict(split=s, view=img.name, cls=cl, **x))
+    if ROUND > 1:                                        # drop cards answered "green is right" in round 1
+        r1 = OUT.parent / "open_rule"
+        old = json.loads((r1 / "items.json").read_text(encoding="utf-8"))
+        a1 = {int(r["id"]): r["answer"] for r in csv.DictReader(open(r1 / "answers.csv", encoding="utf-8"))}
+        green = [(x["split"], x["view"], x["old"]) for i, x in enumerate(old) if a1.get(i) == "green"]
+        def same(x, y):
+            return x[0] == y[0] and x[1] == y[1] and len(x[2]) == len(y[2]) and all(
+                max(E.iou(a, b) for b in y[2]) > 0.95 for a in x[2])
+        n0 = len(items)
+        items = [x for x in items if not any(same((x["split"], x["view"], x["old"]), g) for g in green)]
+        print(f"{n0 - len(items)} cards left out (answered 'green is right' in round 1)")
+        n0 = len(items)                                  # far bolls (< 40 px) and touching closed bolls without model hint out
+        items = [x for x in items if side(union(x["old"] + x["new"])) >= 40 and not (x["cls"] == 1 and "touching" in x["why"])]
+        print(f"{n0 - len(items)} cards left out (bolls under 40 px, or touching closed bolls the model gives no hint on)")
     (OUT / "crops").mkdir(exist_ok=True)
     for i, x in enumerate(items):
         im = Image.open(V / x["split"] / "images" / x["view"]).convert("RGB"); k = im.width / 1440
@@ -153,7 +175,11 @@ def build():
         S = Image.new("RGB", (a.width + b.width + 8, a.height), "white"); S.paste(a, (0, 0)); S.paste(b, (a.width + 8, 0))
         S.save(OUT / "crops" / f"{i}.jpg", quality=88)
     (OUT / "items.json").write_text(json.dumps(items), encoding="utf-8")
-    (OUT / "review.html").write_text(PAGE.replace("__ITEMS__", json.dumps(
+    page = PAGE.replace("open_rule_review_v1", f"{OUT.name}_review_v1").replace("boll_open_rule_answers.csv", CSV_NAME)
+    if ROUND > 1:
+        page = page.replace("Open-boll box rule: ONE box around the WHOLE open boll (all its locks), nothing more",
+                            "Box rule (round 2, open AND closed): ONE box around the WHOLE boll, nothing more")
+    (OUT / "review.html").write_text(page.replace("__ITEMS__", json.dumps(
         [dict(view=x["view"], split=x["split"], why=x["why"]) for x in items])), encoding="utf-8")
     for s in SPLITS:
         n = [x["kind"] for x in items if x["split"] == s]
@@ -163,7 +189,7 @@ def build():
 
 def write():
     f = OUT / "answers.csv"
-    src = Path.home() / "Downloads" / "boll_open_rule_answers.csv"
+    src = Path.home() / "Downloads" / CSV_NAME
     if src.exists() and (not f.exists() or src.stat().st_mtime > f.stat().st_mtime):
         shutil.copy2(src, f)
     if not f.exists():
@@ -185,7 +211,7 @@ def write():
         lines = [l for j, l in enumerate(lines) if j not in drop]
         for x in xs:
             for x1, y1, x2, y2 in x["new"]:
-                lines.append(f"0 {(x1 + x2) / 2880:.5f} {(y1 + y2) / 2880:.5f} {(x2 - x1) / 1440:.5f} {(y2 - y1) / 1440:.5f}")
+                lines.append(f"{x.get('cls', 0)} {(x1 + x2) / 2880:.5f} {(y1 + y2) / 2880:.5f} {(x2 - x1) / 1440:.5f} {(y2 - y1) / 1440:.5f}")
                 n["added"] += 1
         n["cards"] += len(xs); n["removed"] += len(drop)
         lf.write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -228,5 +254,13 @@ save();
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", nargs="?", default="build", choices=["build", "write"])
+    ap.add_argument("--round", type=int, default=1)
     a = ap.parse_args()
+    if a.round > 1:
+        ROUND, CLASSES = a.round, (0, 1)
+        OUT = OUT.parent / f"open_rule_{a.round}"; CSV_NAME = f"boll_open_rule_{a.round}_answers.csv"
+        OUT.mkdir(parents=True, exist_ok=True)
+        r1p = OUT.parent / "open_rule" / "predictions.json"      # same model: reuse its predictions
+        if r1p.exists() and not (OUT / "predictions.json").exists():
+            shutil.copy2(r1p, OUT / "predictions.json")
     write() if a.cmd == "write" else build()

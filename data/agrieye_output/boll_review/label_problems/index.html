@@ -1,0 +1,147 @@
+<!doctype html><html><head><meta charset='utf-8'><title>Labelling problems</title><style>body{font-family:Arial,sans-serif;margin:16px;background:#f4f4f4}table{border-collapse:collapse;background:#fff}td,th{border:1px solid #ccc;padding:4px 10px;text-align:right}td:first-child{text-align:left}.g{display:flex;flex-wrap:wrap;gap:8px}.c{background:#fff;padding:6px;border-radius:6px;width:300px;font-size:12px}h2{margin-top:28px}</style></head><body><h1>What is going wrong in the boll labels</h1><p>Boxes: <b style='color:#0a0'>green = hand label OPEN</b>, <b style='color:#07f'>blue = hand label CLOSED</b> (thick = the label this card is about, thin = other labels), <b style='color:#e22'>red = model (y11)</b>. Only bolls &ge; 40 px. View only - nothing is changed.</p><p>Note: the model was trained on the TRAIN labels, so it copies their mistakes - train shows fewer problems than it really has.</p><table><tr><th>problem</th><th>train</th><th>valid</th><th>test</th><th>total</th></tr>
+<tr><td><a href='#pieces'>A. One boll boxed in pieces? (2+ touching hand boxes, same class)</a></td><td>245</td><td>62</td><td>23</td><td><b>330</b></td></tr>
+<tr><td><a href='#too_small'>B. Hand box covers only part of the boll? (model sees a much bigger boll)</a></td><td>33</td><td>8</td><td>1</td><td><b>42</b></td></tr>
+<tr><td><a href='#missing'>C. Boll with no label? (model is sure, nobody labelled it)</a></td><td>1</td><td>3</td><td>5</td><td><b>9</b></td></tr>
+<tr><td><a href='#class'>D. Open / closed mixed up? (model is sure it is the other class)</a></td><td>1</td><td>1</td><td>0</td><td><b>2</b></td></tr>
+<tr><td><a href='#unseen'>E. Label the model does not see at all (wrong label, or a very hard boll?)</a></td><td>20</td><td>15</td><td>12</td><td><b>47</b></td></tr>
+<tr><td><a href='#grey'>F. Label on a GREY patch (the hidden boll was painted out but its label kept - teaches 'grey = boll')</a></td><td>26</td><td>0</td><td>0</td><td><b>26</b></td></tr>
+</table>
+<h2 id='pieces'>A. One boll boxed in pieces? (2+ touching hand boxes, same class): 330 (biggest 30 shown)</h2><div class='g'>
+<div class='c'><img src='img/0.jpg'><br>valid / P12_2026-08-04_20260804_171324_N.jpg<br>4 touching closed hand boxes</div>
+<div class='c'><img src='img/1.jpg'><br>train / P10_2026-08-06_20260806_124039_E.jpg<br>2 touching closed hand boxes</div>
+<div class='c'><img src='img/2.jpg'><br>train / P13_2026-08-20_20260820_140906_SE.jpg<br>4 touching open hand boxes</div>
+<div class='c'><img src='img/3.jpg'><br>train / P06_2026-08-20_20260820_141137_N.jpg<br>4 touching open hand boxes</div>
+<div class='c'><img src='img/4.jpg'><br>train / P13_2026-08-20_20260820_140906_SE.jpg<br>5 touching open hand boxes</div>
+<div class='c'><img src='img/5.jpg'><br>train / P13_2026-08-20_20260820_140906_S.jpg<br>8 touching open hand boxes</div>
+<div class='c'><img src='img/6.jpg'><br>valid / P01_2026-08-06_20260806_123246_N.jpg<br>2 touching closed hand boxes</div>
+<div class='c'><img src='img/7.jpg'><br>train / P06_2026-07-31_20260731_080344_E.jpg<br>5 touching closed hand boxes</div>
+<div class='c'><img src='img/8.jpg'><br>valid / P01_2026-08-06_20260806_123246_N.jpg<br>3 touching closed hand boxes</div>
+<div class='c'><img src='img/9.jpg'><br>train / P01_2026-08-04_20260804_170758_N.jpg<br>4 touching closed hand boxes</div>
+<div class='c'><img src='img/10.jpg'><br>valid / P12_2026-07-31_20260731_080555_W.jpg<br>4 touching closed hand boxes</div>
+<div class='c'><img src='img/11.jpg'><br>train / P10_2026-08-20_20260820_140648_W.jpg<br>10 touching open hand boxes</div>
+<div class='c'><img src='img/12.jpg'><br>test / P01_2026-07-31_20260731_080101_N.jpg<br>3 touching closed hand boxes</div>
+<div class='c'><img src='img/13.jpg'><br>train / P06_2026-07-31_20260731_080344_S.jpg<br>3 touching closed hand boxes</div>
+<div class='c'><img src='img/14.jpg'><br>valid / P01_2026-08-06_20260806_123246_W.jpg<br>3 touching closed hand boxes</div>
+<div class='c'><img src='img/15.jpg'><br>train / P13_2026-08-20_20260820_140906_SW.jpg<br>2 touching open hand boxes</div>
+<div class='c'><img src='img/16.jpg'><br>train / P13_2026-08-20_20260820_140906_SW.jpg<br>6 touching open hand boxes</div>
+<div class='c'><img src='img/17.jpg'><br>train / P09_2026-07-31_20260731_080450_W.jpg<br>3 touching closed hand boxes</div>
+<div class='c'><img src='img/18.jpg'><br>valid / P10_2026-08-06_20260806_124422_W.jpg<br>2 touching closed hand boxes</div>
+<div class='c'><img src='img/19.jpg'><br>valid / P12_2026-07-31_20260731_080555_E.jpg<br>2 touching closed hand boxes</div>
+<div class='c'><img src='img/20.jpg'><br>train / P04_2026-07-31_20260731_080929_N.jpg<br>2 touching closed hand boxes</div>
+<div class='c'><img src='img/21.jpg'><br>train / P06_2026-07-31_20260731_080344_N.jpg<br>3 touching closed hand boxes</div>
+<div class='c'><img src='img/22.jpg'><br>train / P10_2026-08-20_20260820_140648_SE.jpg<br>3 touching closed hand boxes</div>
+<div class='c'><img src='img/23.jpg'><br>valid / P12_2026-08-04_20260804_171324_N.jpg<br>2 touching closed hand boxes</div>
+<div class='c'><img src='img/24.jpg'><br>train / P10_2026-08-20_20260820_140648_NW.jpg<br>9 touching open hand boxes</div>
+<div class='c'><img src='img/25.jpg'><br>valid / P03_2026-08-20_20260820_140049_N.jpg<br>4 touching open hand boxes</div>
+<div class='c'><img src='img/26.jpg'><br>train / P06_2026-08-04_20260804_171918_N.jpg<br>2 touching closed hand boxes</div>
+<div class='c'><img src='img/27.jpg'><br>train / P06_2026-08-20_20260820_141137_E.jpg<br>2 touching open hand boxes</div>
+<div class='c'><img src='img/28.jpg'><br>train / P09_2026-08-20_20260820_140400_SW.jpg<br>3 touching open hand boxes</div>
+<div class='c'><img src='img/29.jpg'><br>train / P10_2026-08-20_20260820_140648_S.jpg<br>4 touching open hand boxes</div>
+</div>
+<h2 id='too_small'>B. Hand box covers only part of the boll? (model sees a much bigger boll): 42 (biggest 30 shown)</h2><div class='g'>
+<div class='c'><img src='img/30.jpg'><br>train / P06_2026-08-20_20260820_141137_SE.jpg<br>open hand box is 3.2x smaller than the model's box (53%)</div>
+<div class='c'><img src='img/31.jpg'><br>train / P09_2026-08-20_20260820_140400_SE.jpg<br>open hand box is 10.6x smaller than the model's box (80%)</div>
+<div class='c'><img src='img/32.jpg'><br>train / P09_2026-08-20_20260820_140400_SE.jpg<br>open hand box is 9.0x smaller than the model's box (80%)</div>
+<div class='c'><img src='img/33.jpg'><br>train / P13_2026-08-20_20260820_140906_N.jpg<br>open hand box is 5.0x smaller than the model's box (62%)</div>
+<div class='c'><img src='img/34.jpg'><br>train / P13_2026-08-20_20260820_140906_N.jpg<br>open hand box is 6.6x smaller than the model's box (62%)</div>
+<div class='c'><img src='img/35.jpg'><br>train / P10_2026-08-20_20260820_140648_W.jpg<br>open hand box is 8.2x smaller than the model's box (48%)</div>
+<div class='c'><img src='img/36.jpg'><br>train / P10_2026-08-20_20260820_140648_W.jpg<br>open hand box is 2.9x smaller than the model's box (48%)</div>
+<div class='c'><img src='img/37.jpg'><br>train / P09_2026-08-20_20260820_140400_SW.jpg<br>open hand box is 4.3x smaller than the model's box (46%)</div>
+<div class='c'><img src='img/38.jpg'><br>test / P02_2026-08-06_20260806_124634_N.jpg<br>open hand box is 7.0x smaller than the model's box (84%)</div>
+<div class='c'><img src='img/39.jpg'><br>train / P09_2026-08-20_20260820_140400_SW.jpg<br>open hand box is 6.5x smaller than the model's box (84%)</div>
+<div class='c'><img src='img/40.jpg'><br>valid / P03_2026-08-20_20260820_140049_E.jpg<br>open hand box is 8.1x smaller than the model's box (65%)</div>
+<div class='c'><img src='img/41.jpg'><br>valid / P03_2026-08-20_20260820_140049_E.jpg<br>open hand box is 6.6x smaller than the model's box (65%)</div>
+<div class='c'><img src='img/42.jpg'><br>valid / P03_2026-08-20_20260820_140049_E.jpg<br>open hand box is 7.6x smaller than the model's box (65%)</div>
+<div class='c'><img src='img/43.jpg'><br>valid / P03_2026-08-20_20260820_140049_E.jpg<br>open hand box is 6.8x smaller than the model's box (65%)</div>
+<div class='c'><img src='img/44.jpg'><br>train / P09_2026-08-20_20260820_140400_S.jpg<br>open hand box is 8.5x smaller than the model's box (64%)</div>
+<div class='c'><img src='img/45.jpg'><br>valid / P13_2026-08-06_20260806_124336_E.jpg<br>open hand box is 7.9x smaller than the model's box (67%)</div>
+<div class='c'><img src='img/46.jpg'><br>valid / P13_2026-08-06_20260806_124336_E.jpg<br>open hand box is 3.5x smaller than the model's box (67%)</div>
+<div class='c'><img src='img/47.jpg'><br>train / P03_2026-08-04_20260804_171140_N.jpg<br>open hand box is 8.5x smaller than the model's box (77%)</div>
+<div class='c'><img src='img/48.jpg'><br>train / P13_2026-08-20_20260820_140906_NW.jpg<br>open hand box is 5.2x smaller than the model's box (50%)</div>
+<div class='c'><img src='img/49.jpg'><br>train / P13_2026-08-20_20260820_140906_NW.jpg<br>open hand box is 5.9x smaller than the model's box (50%)</div>
+<div class='c'><img src='img/50.jpg'><br>train / P10_2026-08-20_20260820_140648_NW.jpg<br>open hand box is 5.9x smaller than the model's box (44%)</div>
+<div class='c'><img src='img/51.jpg'><br>train / P10_2026-08-20_20260820_140648_NW.jpg<br>open hand box is 8.5x smaller than the model's box (44%)</div>
+<div class='c'><img src='img/52.jpg'><br>train / P10_2026-08-20_20260820_140648_NW.jpg<br>open hand box is 12.6x smaller than the model's box (44%)</div>
+<div class='c'><img src='img/53.jpg'><br>train / P09_2026-08-20_20260820_140400_SW.jpg<br>open hand box is 3.2x smaller than the model's box (48%)</div>
+<div class='c'><img src='img/54.jpg'><br>train / P13_2026-08-20_20260820_140906_SW.jpg<br>open hand box is 3.4x smaller than the model's box (44%)</div>
+<div class='c'><img src='img/55.jpg'><br>train / P09_2026-08-20_20260820_140400_SW.jpg<br>open hand box is 2.9x smaller than the model's box (48%)</div>
+<div class='c'><img src='img/56.jpg'><br>train / P09_2026-08-20_20260820_140400_NW.jpg<br>open hand box is 2.7x smaller than the model's box (51%)</div>
+<div class='c'><img src='img/57.jpg'><br>train / P09_2026-08-20_20260820_140400_NW.jpg<br>open hand box is 2.9x smaller than the model's box (46%)</div>
+<div class='c'><img src='img/58.jpg'><br>train / P09_2026-08-20_20260820_140400_NW.jpg<br>open hand box is 6.4x smaller than the model's box (46%)</div>
+<div class='c'><img src='img/59.jpg'><br>train / P10_2026-08-20_20260820_140648_W.jpg<br>open hand box is 10.3x smaller than the model's box (48%)</div>
+</div>
+<h2 id='missing'>C. Boll with no label? (model is sure, nobody labelled it): 9 (biggest 9 shown)</h2><div class='g'>
+<div class='c'><img src='img/60.jpg'><br>test / P02_2026-08-20_20260820_141335_S.jpg<br>model sure: CLOSED (81%), no hand label</div>
+<div class='c'><img src='img/61.jpg'><br>test / P10_2026-08-04_20260804_171702_W.jpg<br>model sure: CLOSED (61%), no hand label</div>
+<div class='c'><img src='img/62.jpg'><br>train / P06_2026-08-20_20260820_141137_NW.jpg<br>model sure: OPEN (64%), no hand label</div>
+<div class='c'><img src='img/63.jpg'><br>test / P10_2026-08-04_20260804_171702_S.jpg<br>model sure: CLOSED (62%), no hand label</div>
+<div class='c'><img src='img/64.jpg'><br>valid / P03_2026-08-20_20260820_140049_S.jpg<br>model sure: CLOSED (74%), no hand label</div>
+<div class='c'><img src='img/65.jpg'><br>valid / P12_2026-07-31_20260731_080555_E.jpg<br>model sure: CLOSED (68%), no hand label</div>
+<div class='c'><img src='img/66.jpg'><br>test / P02_2026-08-06_20260806_124634_N.jpg<br>model sure: CLOSED (64%), no hand label</div>
+<div class='c'><img src='img/67.jpg'><br>valid / image_20260722_154955 - Copy_W.jpg<br>model sure: CLOSED (66%), no hand label</div>
+<div class='c'><img src='img/68.jpg'><br>test / P02_2026-08-06_20260806_124634_E.jpg<br>model sure: CLOSED (78%), no hand label</div>
+</div>
+<h2 id='class'>D. Open / closed mixed up? (model is sure it is the other class): 2 (biggest 2 shown)</h2><div class='g'>
+<div class='c'><img src='img/69.jpg'><br>valid / P12_2026-07-31_20260731_080555_E.jpg<br>hand label OPEN, model sure it is CLOSED (81%)</div>
+<div class='c'><img src='img/70.jpg'><br>train / unassigned_2026-07-22_20260722_153906_N.jpg<br>hand label OPEN, model sure it is CLOSED (67%)</div>
+</div>
+<h2 id='unseen'>E. Label the model does not see at all (wrong label, or a very hard boll?): 47 (biggest 30 shown)</h2><div class='g'>
+<div class='c'><img src='img/71.jpg'><br>train / P04_2026-07-31_20260731_080929_S.jpg<br>closed hand box, the model sees nothing here</div>
+<div class='c'><img src='img/72.jpg'><br>train / P09_2026-08-06_20260806_123819_W.jpg<br>closed hand box, the model sees nothing here</div>
+<div class='c'><img src='img/73.jpg'><br>test / P02_2026-08-06_20260806_124634_E.jpg<br>closed hand box, the model sees nothing here</div>
+<div class='c'><img src='img/74.jpg'><br>valid / P01_2026-08-06_20260806_123246_N.jpg<br>closed hand box, the model sees nothing here</div>
+<div class='c'><img src='img/75.jpg'><br>train / P04_2026-07-31_20260731_080929_E.jpg<br>closed hand box, the model sees nothing here</div>
+<div class='c'><img src='img/76.jpg'><br>train / P01_2026-08-04_20260804_170758_W.jpg<br>closed hand box, the model sees nothing here</div>
+<div class='c'><img src='img/77.jpg'><br>train / P06_2026-08-20_20260820_141137_SW.jpg<br>closed hand box, the model sees nothing here</div>
+<div class='c'><img src='img/78.jpg'><br>train / P06_2026-08-20_20260820_141137_NE.jpg<br>closed hand box, the model sees nothing here</div>
+<div class='c'><img src='img/79.jpg'><br>train / P13_2026-08-20_20260820_140906_SW.jpg<br>closed hand box, the model sees nothing here</div>
+<div class='c'><img src='img/80.jpg'><br>train / P09_2026-08-20_20260820_140400_SE.jpg<br>closed hand box, the model sees nothing here</div>
+<div class='c'><img src='img/81.jpg'><br>valid / P03_2026-08-20_20260820_140049_S.jpg<br>closed hand box, the model sees nothing here</div>
+<div class='c'><img src='img/82.jpg'><br>train / P09_2026-08-04_20260804_171515_S.jpg<br>open hand box, the model sees nothing here</div>
+<div class='c'><img src='img/83.jpg'><br>valid / P13_2026-08-06_20260806_124336_E.jpg<br>closed hand box, the model sees nothing here</div>
+<div class='c'><img src='img/84.jpg'><br>test / P01_2026-07-31_20260731_080101_S.jpg<br>closed hand box, the model sees nothing here</div>
+<div class='c'><img src='img/85.jpg'><br>test / P01_2026-07-31_20260731_080101_E.jpg<br>closed hand box, the model sees nothing here</div>
+<div class='c'><img src='img/86.jpg'><br>valid / image_20260722_154955 - Copy_N.jpg<br>closed hand box, the model sees nothing here</div>
+<div class='c'><img src='img/87.jpg'><br>train / P06_2026-08-20_20260820_141137_N.jpg<br>open hand box, the model sees nothing here</div>
+<div class='c'><img src='img/88.jpg'><br>valid / P13_2026-08-06_20260806_124336_S.jpg<br>open hand box, the model sees nothing here</div>
+<div class='c'><img src='img/89.jpg'><br>train / P10_2026-08-20_20260820_140648_SE.jpg<br>open hand box, the model sees nothing here</div>
+<div class='c'><img src='img/90.jpg'><br>test / P10_2026-08-04_20260804_171702_S.jpg<br>closed hand box, the model sees nothing here</div>
+<div class='c'><img src='img/91.jpg'><br>valid / P12_2026-08-04_20260804_171324_S.jpg<br>closed hand box, the model sees nothing here</div>
+<div class='c'><img src='img/92.jpg'><br>test / P02_2026-08-06_20260806_124634_N.jpg<br>open hand box, the model sees nothing here</div>
+<div class='c'><img src='img/93.jpg'><br>valid / P03_2026-08-20_20260820_140049_S.jpg<br>open hand box, the model sees nothing here</div>
+<div class='c'><img src='img/94.jpg'><br>train / P06_2026-08-20_20260820_141137_N.jpg<br>open hand box, the model sees nothing here</div>
+<div class='c'><img src='img/95.jpg'><br>valid / P12_2026-08-04_20260804_171324_S.jpg<br>closed hand box, the model sees nothing here</div>
+<div class='c'><img src='img/96.jpg'><br>test / P02_2026-08-06_20260806_124634_N.jpg<br>open hand box, the model sees nothing here</div>
+<div class='c'><img src='img/97.jpg'><br>valid / P01_2026-08-06_20260806_123246_S.jpg<br>closed hand box, the model sees nothing here</div>
+<div class='c'><img src='img/98.jpg'><br>train / P07_2026-08-04_20260804_172530_N.jpg<br>closed hand box, the model sees nothing here</div>
+<div class='c'><img src='img/99.jpg'><br>test / P02_2026-08-06_20260806_124634_N.jpg<br>open hand box, the model sees nothing here</div>
+<div class='c'><img src='img/100.jpg'><br>test / P02_2026-08-20_20260820_141335_E.jpg<br>closed hand box, the model sees nothing here</div>
+</div>
+<h2 id='grey'>F. Label on a GREY patch (the hidden boll was painted out but its label kept - teaches 'grey = boll'): 26 (biggest 26 shown)</h2><div class='g'>
+<div class='c'><img src='img/101.jpg'><br>train / P06_2026-08-20_20260820_141137_NE.jpg<br>closed hand box on a grey patch (108 px)</div>
+<div class='c'><img src='img/102.jpg'><br>train / P13_2026-08-20_20260820_140906_SW.jpg<br>closed hand box on a grey patch (102 px)</div>
+<div class='c'><img src='img/103.jpg'><br>train / P06_2026-08-20_20260820_141137_S.jpg<br>open hand box on a grey patch (83 px)</div>
+<div class='c'><img src='img/104.jpg'><br>train / P09_2026-08-20_20260820_140400_SE.jpg<br>closed hand box on a grey patch (80 px)</div>
+<div class='c'><img src='img/105.jpg'><br>train / P06_2026-08-20_20260820_141137_S.jpg<br>open hand box on a grey patch (66 px)</div>
+<div class='c'><img src='img/106.jpg'><br>train / P10_2026-08-20_20260820_140648_SE.jpg<br>open hand box on a grey patch (59 px)</div>
+<div class='c'><img src='img/107.jpg'><br>train / P07_2026-08-04_20260804_172530_N.jpg<br>closed hand box on a grey patch (48 px)</div>
+<div class='c'><img src='img/108.jpg'><br>train / P09_2026-08-20_20260820_140400_S.jpg<br>open hand box on a grey patch (45 px)</div>
+<div class='c'><img src='img/109.jpg'><br>train / P08_2026-07-31_20260731_081249_E.jpg<br>closed hand box on a grey patch (39 px)</div>
+<div class='c'><img src='img/110.jpg'><br>train / P09_2026-08-20_20260820_140400_NE.jpg<br>open hand box on a grey patch (38 px)</div>
+<div class='c'><img src='img/111.jpg'><br>train / P06_2026-08-20_20260820_141137_W.jpg<br>closed hand box on a grey patch (35 px)</div>
+<div class='c'><img src='img/112.jpg'><br>train / P06_2026-08-20_20260820_141137_SE.jpg<br>open hand box on a grey patch (35 px)</div>
+<div class='c'><img src='img/113.jpg'><br>train / P06_2026-08-20_20260820_141137_W.jpg<br>open hand box on a grey patch (32 px)</div>
+<div class='c'><img src='img/114.jpg'><br>train / unassigned_2026-07-22_20260722_153906_W.jpg<br>closed hand box on a grey patch (30 px)</div>
+<div class='c'><img src='img/115.jpg'><br>train / P03_2026-07-31_20260731_080244_E.jpg<br>closed hand box on a grey patch (30 px)</div>
+<div class='c'><img src='img/116.jpg'><br>train / unassigned_2026-07-22_20260722_153906_S.jpg<br>closed hand box on a grey patch (30 px)</div>
+<div class='c'><img src='img/117.jpg'><br>train / P09_2026-08-04_20260804_171515_N.jpg<br>closed hand box on a grey patch (29 px)</div>
+<div class='c'><img src='img/118.jpg'><br>train / P10_2026-08-20_20260820_140648_SW.jpg<br>open hand box on a grey patch (29 px)</div>
+<div class='c'><img src='img/119.jpg'><br>train / P09_2026-08-04_20260804_171515_W.jpg<br>closed hand box on a grey patch (26 px)</div>
+<div class='c'><img src='img/120.jpg'><br>train / unassigned_2026-07-22_20260722_153906_W.jpg<br>closed hand box on a grey patch (25 px)</div>
+<div class='c'><img src='img/121.jpg'><br>train / P06_2026-08-20_20260820_141137_SW.jpg<br>open hand box on a grey patch (24 px)</div>
+<div class='c'><img src='img/122.jpg'><br>train / P06_2026-08-04_20260804_171918_W.jpg<br>closed hand box on a grey patch (24 px)</div>
+<div class='c'><img src='img/123.jpg'><br>train / P06_2026-08-20_20260820_141137_SE.jpg<br>closed hand box on a grey patch (24 px)</div>
+<div class='c'><img src='img/124.jpg'><br>train / P02_2026-07-31_20260731_080717_S.jpg<br>closed hand box on a grey patch (20 px)</div>
+<div class='c'><img src='img/125.jpg'><br>train / image_20260721_183409_E.jpg<br>closed hand box on a grey patch (19 px)</div>
+<div class='c'><img src='img/126.jpg'><br>train / P01_2026-08-04_20260804_170758_S.jpg<br>closed hand box on a grey patch (17 px)</div>
+</div></body></html>

@@ -521,7 +521,8 @@ def boll_hand_labels(cfg):
 
 
 BOLL_CHECK_CONF = 0.6     # boll model answers below this confidence are counted as "bolls to check"
-BOLL_DET_CONF = 0.25      # active boll detector cut-off: best F1 on the valid pictures (rescore_all_models.py, 12 Dec 2026)
+BOLL_DET_CONF = 0.10      # active boll detector cut-off (13 Dec 2026, user: >90 % of near bolls found on every set;
+                          # was 0.25 = best F1 on valid). Near bolls found: fair-12 91 %, test 94 %, valid 99 %
 BOLL_DET_SURE = 0.5       # detector boxes between BOLL_DET_CONF and this are counted as "bolls to check"
 COUNT_FLOWERS = False     # flowers come from old SAM 3 labels that often sit on bolls (12 Dec 2026): left blank
 BOLL_MIN_PX = 90          # only NEAR-PLANT bolls are counted: longer box side >= this in the 1440 px view

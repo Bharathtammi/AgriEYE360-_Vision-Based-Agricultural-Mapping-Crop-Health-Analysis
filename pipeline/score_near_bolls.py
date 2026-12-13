@@ -13,7 +13,7 @@ import json
 import train_visit as T
 
 V = T.HOME / "data_native"
-MIN_PX, CONF = 90, 0.25
+MIN_PX, CONF = 90, 0.10      # same cut-off as agrieye.py BOLL_DET_CONF (0.25 until 13 Dec 2026)
 
 
 def side(b):

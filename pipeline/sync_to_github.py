@@ -66,6 +66,8 @@ DATASET_PARENTS = {"pov_all_labels", "boll_detector", "boll_segmentation"}      
 
 def excluded(rel):
     parts = rel.parts
+    if "labels_before_cleaning_20261213" in parts:    # labels as before the 13 Dec 2026 cleaning: kept on GitHub on purpose
+        return False
     if any(x in EXCLUDE_DIRS or x.startswith(EXCLUDE_PREFIX) for x in parts[:-1]) or rel.name in EXCLUDE_NAMES:
         return True
     if parts[0] in ("pov_all_labels", "boll_segmentation") and "previews" in parts[:-1]:              # 1 drawn preview per view (mostly copies)

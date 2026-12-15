@@ -221,3 +221,4 @@ data/agrieye_output/boll_segmentation/*/images/
 data/agrieye_output/boll_segmentation/previews/
 data/agrieye_output/pov_native/views/
 data/agrieye_output/pov_native_test/
+!data/agrieye_output/boll_detector/data_native/labels_before_cleaning_20261213/

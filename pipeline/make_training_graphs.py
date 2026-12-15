@@ -37,6 +37,20 @@ RUNS = [
 ]
 
 COLORS = ["#0072B2", "#E69F00", "#009E73", "#CC79A7"]   # Okabe-Ito: colour-blind safe
+
+# Boll retrains of 14 Dec 2026 (RTX 5060): own graph each + one comparison of all boll runs, epoch by epoch
+NATIVE = ROOT / "agrieye_output" / "boll_detector" / "data_native" / "runs"
+BOLL_LOSS = [("box", "train/box_loss", "val/box_loss"), ("class", "train/cls_loss", "val/cls_loss")]
+BOLL_MET = [("precision", "metrics/precision(B)"), ("recall", "metrics/recall(B)"),
+            ("mAP50", "metrics/mAP50(B)"), ("mAP50-95", "metrics/mAP50-95(B)")]
+BOLL_RUNS = [
+    ("y11", "y11 (in use) - YOLO11n, 80 ep, batch 4, CPU, labels before 13 Dec cleaning"),
+    ("y11_clean30", "y11_clean30 - YOLO11n, 30 ep, batch 8, GPU, cleaned labels"),
+    ("y11_clean80", "y11_clean80 - YOLO11n, 80 ep, batch 8, GPU, cleaned labels"),
+    ("y26m_clean80", "y26m_clean80 - YOLO26m, 80 ep, batch 8, GPU, cleaned labels"),
+    ("y11_oldlabels80", "y11_oldlabels80 - YOLO11n, 80 ep, batch 4, GPU, labels before cleaning (validated on old valid labels)"),
+]
+BOLL_COLORS = ["#222222", "#0072B2", "#E69F00", "#009E73", "#CC79A7"]   # y11 dark; others Okabe-Ito
 INK, MUTED, GRID = "#222222", "#666666", "#e6e6e6"
 
 
@@ -108,6 +122,38 @@ def one(stem, title, path, losses, metrics):
     return stem, title, rows, i, metrics
 
 
+def boll_compare():
+    """One graph per boll run (5_bolls_<name>.png) + all boll runs on one page (5_bolls_compare.png)."""
+    runs, lines = [], []
+    for name, title in BOLL_RUNS:
+        p = NATIVE / name / "results.csv"
+        if not p.exists():
+            continue
+        _, _, rows, i, _ = one(f"5_bolls_{name}", f"Cotton bolls - {title}", p, BOLL_LOSS, BOLL_MET)
+        runs.append((name, rows))
+        lines.append(f"bolls {name}: best epoch {int(float(rows[i]['epoch']))} - " +
+                     ", ".join(f"{lab} {float(rows[i][c]):.1%}" for lab, c in BOLL_MET))
+    panels = [("mAP50 (validation)", "metrics/mAP50(B)", True), ("Recall - share of bolls found (validation)", "metrics/recall(B)", True),
+              ("Precision - share of boxes right (validation)", "metrics/precision(B)", True), ("Box loss (validation, lower is better)", "val/box_loss", False)]
+    fig, axes = plt.subplots(2, 2, figsize=(15, 9.5))
+    for ax, (title, c, pct) in zip(axes.flat, panels):
+        for (name, rows), colr in zip(runs, BOLL_COLORS):
+            ep, y = col(rows, "epoch"), col(rows, c)
+            ax.plot(ep, y, color=colr, linewidth=2.4 if name == "y11" else 1.6, label=name)
+        style(ax, title, "score" if pct else "loss")
+        ax.xaxis.set_major_locator(matplotlib.ticker.MaxNLocator(integer=True))
+        if pct:
+            ax.set_ylim(0, 1.0); ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
+    axes.flat[0].legend(frameon=False, fontsize=9, loc="lower right")
+    fig.suptitle("Cotton boll detectors - validation scores per epoch, all runs\n"
+                 "Each run is checked on its own valid tiles during training (y11 and y11_oldlabels80: labels before "
+                 "the 13 Dec cleaning; others: cleaned),\nso the curves compare training behaviour, not final quality "
+                 "- see data_native\\near_bolls_chart.png for that.", x=0.01, ha="left", fontsize=11, color=INK)
+    fig.tight_layout(rect=(0, 0, 1, 0.93))
+    fig.savefig(OUT / "5_bolls_compare.png", dpi=150); plt.close(fig)
+    return lines
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     done = [one(*r) for r in RUNS]
@@ -120,6 +166,7 @@ def main():
     fig.suptitle("AgriEYE 360 - training stats (validation scores per epoch)", x=0.01, ha="left", fontsize=13)
     fig.tight_layout(rect=(0, 0, 1, 0.96))
     fig.savefig(OUT / "0_overview.png", dpi=150); plt.close(fig)
+    lines += [""] + boll_compare()
     (OUT / "summary.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines)); print("saved:", OUT)
 

@@ -3,27 +3,24 @@ found = share of near hand-labelled bolls the model counts; boxes right = share 
 
 == TEST fair 12
 model             found            open            closed         boxes right
-tile80_active       69%     67% (8/12)     70% (14/20)      59% (15 wrong)
-y26                 88%     83% (10/12)     90% (18/20)      64% (16 wrong)
 y11                 91%     92% (11/12)     90% (18/20)      74% (10 wrong)
-y26p2               69%     50% (6/12)     80% (16/20)      65% (12 wrong)
-y11_lightA          78%     83% (10/12)     75% (15/20)      62% (15 wrong)
-y11_more_open       78%     83% (10/12)     75% (15/20)      76% (8 wrong)
+y11_clean30         81%     83% (10/12)     80% (16/20)      65% (14 wrong)
+y11_clean80         78%     75% (9/12)     80% (16/20)      76% (8 wrong)
+y26m_clean80        75%     75% (9/12)     75% (15/20)      80% (6 wrong)
+y11_oldlabels80     72%     67% (8/12)     75% (15/20)      79% (6 wrong)
 
 == TEST all 16
 model             found            open            closed         boxes right
-tile80_active       79%     67% (8/12)     83% (29/35)      71% (15 wrong)
-y26                 91%     83% (10/12)     94% (33/35)      67% (21 wrong)
 y11                 94%     92% (11/12)     94% (33/35)      80% (11 wrong)
-y26p2               79%     50% (6/12)     89% (31/35)      74% (13 wrong)
-y11_lightA          85%     83% (10/12)     86% (30/35)      71% (16 wrong)
-y11_more_open       85%     83% (10/12)     86% (30/35)      82% (9 wrong)
+y11_clean30         87%     83% (10/12)     89% (31/35)      75% (14 wrong)
+y11_clean80         85%     75% (9/12)     89% (31/35)      82% (9 wrong)
+y26m_clean80        83%     75% (9/12)     86% (30/35)      83% (8 wrong)
+y11_oldlabels80     81%     67% (8/12)     86% (30/35)      84% (7 wrong)
 
 == VALID 28
 model             found            open            closed         boxes right
-tile80_active       92%     69% (11/16)     97% (65/67)      93% (6 wrong)
-y26                 90%     75% (12/16)     94% (63/67)      68% (35 wrong)
 y11                 99%    100% (16/16)     99% (66/67)      86% (13 wrong)
-y26p2               90%     75% (12/16)     94% (63/67)      82% (16 wrong)
-y11_lightA          87%     88% (14/16)     87% (58/67)      78% (20 wrong)
-y11_more_open       89%     88% (14/16)     90% (60/67)      69% (34 wrong)
+y11_clean30         92%     81% (13/16)     94% (63/67)      85% (13 wrong)
+y11_clean80         92%     94% (15/16)     91% (61/67)      82% (17 wrong)
+y26m_clean80        86%     75% (12/16)     88% (59/67)      95% (4 wrong)
+y11_oldlabels80     88%     75% (12/16)     91% (61/67)      86% (12 wrong)

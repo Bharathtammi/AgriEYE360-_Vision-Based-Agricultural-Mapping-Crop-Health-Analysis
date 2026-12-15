@@ -2,3 +2,9 @@ Cotton bolls - YOLO11n detector y11 (in use): best epoch 77 - precision 62.8%, r
 Leaves - leaf_seg outline model (in use): best epoch 59 - precision 69.1%, recall 62.3%, mAP50 67.2%, mAP50-95 39.6%
 Leaf disease - classifier v2 (in use, 2 classes): best epoch 9 - accuracy 89.2%
 Leaf disease - field3 (new, 3 classes, not in use): best epoch 18 - accuracy 83.7%
+
+bolls y11: best epoch 77 - precision 62.8%, recall 46.8%, mAP50 52.4%, mAP50-95 22.9%
+bolls y11_clean30: best epoch 26 - precision 51.6%, recall 61.7%, mAP50 57.6%, mAP50-95 27.4%
+bolls y11_clean80: best epoch 67 - precision 53.3%, recall 63.8%, mAP50 59.0%, mAP50-95 29.3%
+bolls y26m_clean80: best epoch 73 - precision 54.7%, recall 62.1%, mAP50 59.9%, mAP50-95 28.4%
+bolls y11_oldlabels80: best epoch 72 - precision 58.9%, recall 49.7%, mAP50 55.2%, mAP50-95 23.1%

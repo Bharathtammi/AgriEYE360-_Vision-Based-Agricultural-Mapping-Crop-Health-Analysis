@@ -25,6 +25,12 @@ import eval_roboflow_detect as E
 import rescore_boll_detector as R
 
 ROOT = Path(__file__).resolve().parent
+
+try:                                                     # GPU when there is one (RTX 5060, 14 Dec 2026), else CPU
+    import torch
+    DEVICE = 0 if torch.cuda.is_available() else "cpu"
+except ImportError:
+    DEVICE = "cpu"
 HOME = ROOT / "agrieye_output" / "boll_detector"
 
 
@@ -110,7 +116,7 @@ def predict_grid(m, f, single, n):
     for ty in S:
         for tx in S:
             r = m.predict(im.crop((tx, ty, tx + T, ty + T)), imgsz=TILE, conf=0.01, iou=0.5, max_det=1000,
-                          device="cpu", verbose=False)[0]
+                          device=DEVICE, verbose=False)[0]
             e = 2 * max(1.0, T / TILE)
             for b, sc, c in zip(r.boxes.xyxy.tolist(), r.boxes.conf.tolist(), r.boxes.cls.tolist()):
                 x1, y1, x2, y2 = b
@@ -166,7 +172,7 @@ def predict_tiled(m, f, single):
     for ty in STARTS:
         for tx in STARTS:
             r = m.predict(im.crop((tx, ty, tx + TILE, ty + TILE)), imgsz=TILE, conf=0.01, iou=0.5, max_det=1000,
-                          device="cpu", verbose=False)[0]
+                          device=DEVICE, verbose=False)[0]
             for b, sc, c in zip(r.boxes.xyxy.tolist(), r.boxes.conf.tolist(), r.boxes.cls.tolist()):
                 x1, y1, x2, y2 = b
                 if (x1 < 2 and tx > 0) or (y1 < 2 and ty > 0) or (x2 > TILE - 2 and tx + TILE < 1440) or                         (y2 > TILE - 2 and ty + TILE < 1440):
@@ -200,7 +206,7 @@ def detect(m, weights, img, conf=0.01, imgsz=1280):
         return [(c, s, tuple(b)) for c, s, b in predict_grid(m, img, False, cfg["grid"]) if s >= conf]
     if cfg.get("tile"):
         return [(c, s, tuple(b)) for c, s, b in predict_tiled(m, img, False) if s >= conf]
-    r = m.predict(str(img), imgsz=imgsz, conf=conf, iou=0.5, max_det=1000, device="cpu", verbose=False)[0]
+    r = m.predict(str(img), imgsz=imgsz, conf=conf, iou=0.5, max_det=1000, device=DEVICE, verbose=False)[0]
     return [(int(c), float(s), tuple(float(v) for v in b))
             for b, s, c in zip(r.boxes.xyxy.tolist(), r.boxes.conf.tolist(), r.boxes.cls.tolist())]
 
@@ -219,7 +225,7 @@ def predict(run, folder, imgsz, single, tile=False, grid=0):
             out[f.stem] = predict_grid(m, f, single, grid); continue
         if tile:
             out[f.stem] = predict_tiled(m, f, single); continue
-        r = m.predict(str(f), imgsz=imgsz, conf=0.01, iou=0.5, max_det=1000, device="cpu", verbose=False)[0]
+        r = m.predict(str(f), imgsz=imgsz, conf=0.01, iou=0.5, max_det=1000, device=DEVICE, verbose=False)[0]
         out[f.stem] = [(1 if single else int(c), float(s), [float(v) for v in b]) for b, s, c in
                        zip(r.boxes.xyxy.tolist(), r.boxes.conf.tolist(), r.boxes.cls.tolist())]
     cf.write_text(json.dumps(out))
@@ -327,7 +333,7 @@ def main():
           if a.weights:
               model.load(a.weights)
           model.train(
-            data=str(y), epochs=a.epochs, imgsz=a.imgsz, batch=a.batch, device="cpu", workers=2,
+            data=str(y), epochs=a.epochs, imgsz=a.imgsz, batch=a.batch, device=DEVICE, workers=2,
             patience=a.epochs, hsv_v=0.0, hsv_s=0.3, hsv_h=0.01, fliplr=0.5, degrees=10, mosaic=1.0, seed=0,
             single_cls=a.single, cls_pw=a.cls_pw, project=str(runs), name=a.name, exist_ok=True, plots=True, verbose=False)
         (out / "experiment.json").write_text(json.dumps(cfg))

@@ -70,8 +70,13 @@ def excluded(rel):
         return True
     if parts[0] in ("pov_all_labels", "boll_segmentation") and "previews" in parts[:-1]:              # 1 drawn preview per view (mostly copies)
         return True
+    if parts[0] == "pov_native_test" or parts[:2] == ("pov_native", "views"):    # full-size photo views = photo copies
+        return True
     if parts[:3] == ("boll_detector", "three_stage", "checker") and "weights" in parts:   # unused experiment model
         return True
+    if parts[:2] == ("boll_detector", "data_native") and len(parts) == 5 and parts[2] in ("train", "valid", "test") \
+            and parts[3] == "images":                       # the cleaned boll dataset: images go up too (user, 14 Dec 2026)
+        return False
     return "images" in parts[:-1] and parts[0] in DATASET_PARENTS
 
 

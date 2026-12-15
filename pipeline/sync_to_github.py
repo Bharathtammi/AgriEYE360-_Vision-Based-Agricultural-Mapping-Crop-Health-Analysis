@@ -57,17 +57,20 @@ TREES = [
     ("sample_results", "data/sample_results"),
 ]
 # inside the TREES: never copied (photo copies, training tiles, backups, unfinished runs) - keeps the repo small
-EXCLUDE_DIRS = {"pov_all", "variants", "img", "cv"}                 # any folder with this name
-EXCLUDE_PREFIX = ("data_big_before_rebuild_", "data_clean_before_", "labels_before_")
+EXCLUDE_DIRS = {"pov_all", "variants", "img", "cv", "cls_data"}   # cls_data = three_stage training crops                 # any folder with this name
+EXCLUDE_PREFIX = ("data_big_before_rebuild_", "data_clean_before_", "labels_before_",
+                  "images_before_", "ignore_before_", "before_", "streetview_before_")   # label-cleaning backups
 EXCLUDE_NAMES = {"last.pt", "sam3_with_duplicates_backup.jsonl"}
-DATASET_PARENTS = {"pov_all_labels", "boll_detector"}                         # their images/ folders = photo copies
+DATASET_PARENTS = {"pov_all_labels", "boll_detector", "boll_segmentation"}                         # their images/ folders = photo copies
 
 
 def excluded(rel):
     parts = rel.parts
     if any(x in EXCLUDE_DIRS or x.startswith(EXCLUDE_PREFIX) for x in parts[:-1]) or rel.name in EXCLUDE_NAMES:
         return True
-    if parts[0] == "pov_all_labels" and "previews" in parts[:-1]:              # 1 drawn preview per view (mostly copies)
+    if parts[0] in ("pov_all_labels", "boll_segmentation") and "previews" in parts[:-1]:              # 1 drawn preview per view (mostly copies)
+        return True
+    if parts[:3] == ("boll_detector", "three_stage", "checker") and "weights" in parts:   # unused experiment model
         return True
     return "images" in parts[:-1] and parts[0] in DATASET_PARENTS
 

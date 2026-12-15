@@ -1,4 +1,4 @@
-﻿Objects: SAM 3 labels (no trained detector yet)
+Bolls: active boll detector F:\Project and completed courses\Agri EYE 360\agrieye_output\boll_detector\boll_det\weights\best.pt (cut-off 0.1; 0.1-0.5 = to check; only near bolls >= 90 px of the 1440 view are counted)
 Leaves/health: best.pt + best.pt
 Bolls: label = your hand sorting (2970) > boll model (3067) > SAM 3's own label
   20/120 POVs
@@ -7,8 +7,20 @@ Bolls: label = your hand sorting (2970) > boll model (3067) > SAM 3's own label
   80/120 POVs
   100/120 POVs
   120/120 POVs
-Boll labels used: {'hand': 2557, 'model': 85}
+Boll labels used: {'boll detector': 484}
 
 Per-POV results: F:\Project and completed courses\Agri EYE 360\agrieye_output\results\detections.csv
 Growth table   : F:\Project and completed courses\Agri EYE 360\agrieye_output\results\growth.csv
 Growth plots   : F:\Project and completed courses\Agri EYE 360\agrieye_output\results\plots
+  40/120 POVs
+  80/120 POVs
+  120/120 POVs
+
+Annotated POVs : F:\Project and completed courses\Agri EYE 360\agrieye_output\results\povs  (station \ date \ photo_direction.jpg)
+Station sheets : F:\Project and completed courses\Agri EYE 360\agrieye_output\results\station_sheets  (one image per station: dates x N E S W)
+F:\Project and completed courses\Agri EYE 360\agrieye_output\streetview\tour_2026-07-31.json  9 scenes, 25 links, 15.9 MB
+F:\Project and completed courses\Agri EYE 360\agrieye_output\streetview\tour_2026-08-04.json  9 scenes, 27 links, 19.3 MB
+F:\Project and completed courses\Agri EYE 360\agrieye_output\streetview\tour_2026-08-06.json  6 scenes, 18 links, 13.5 MB
+F:\Project and completed courses\Agri EYE 360\agrieye_output\streetview\tour_2026-08-20.json  6 scenes, 18 links, 14.0 MB
+
+Open agrieye-field-viewer.html in a browser and choose one of these JSON files.

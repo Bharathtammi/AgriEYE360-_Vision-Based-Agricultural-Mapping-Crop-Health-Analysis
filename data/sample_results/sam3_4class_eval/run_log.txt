@@ -1,0 +1,92 @@
+50 views, 1 already done, 49 to segment
+Loading SAM 3 on cpu ...
+Ultralytics 8.4.202  Python-3.11.9 torch-2.15.0+cpu CPU (11th Gen Intel Core i5-1155G7 @ 2.50GHz)
+  1/49 P02_2026-08-20_20260820_141335_S: {'open_boll': 5, 'healthy_leaf': 26, 'diseased_leaf': 24, 'closed_boll': 2}  30 s/view, ~0.4 h left
+  2/49 P03_2026-08-20_20260820_140049_N: {'diseased_leaf': 20, 'healthy_leaf': 29, 'open_boll': 6, 'closed_boll': 9}  21 s/view, ~0.3 h left
+  3/49 P05_2026-08-04_20260804_172308_W: {'diseased_leaf': 22, 'closed_boll': 22, 'healthy_leaf': 26}  19 s/view, ~0.2 h left
+  4/49 P06_2026-08-04_20260804_171918_E: {'diseased_leaf': 19, 'healthy_leaf': 28, 'closed_boll': 12, 'open_boll': 3}  17 s/view, ~0.2 h left
+  5/49 P06_2026-08-04_20260804_171947_E: {'diseased_leaf': 25, 'healthy_leaf': 23, 'closed_boll': 13}  16 s/view, ~0.2 h left
+  6/49 P07_2026-08-04_20260804_172530_E: {'closed_boll': 18, 'healthy_leaf': 15, 'diseased_leaf': 5}  16 s/view, ~0.2 h left
+  7/49 P07_2026-08-04_20260804_172530_W: {'healthy_leaf': 26, 'closed_boll': 6, 'diseased_leaf': 31}  15 s/view, ~0.2 h left
+  8/49 P07_2026-08-04_20260804_172653_E: {'closed_boll': 18, 'diseased_leaf': 9, 'healthy_leaf': 11}  15 s/view, ~0.2 h left
+  9/49 P07_2026-08-04_20260804_172653_W: {'closed_boll': 8, 'healthy_leaf': 35, 'diseased_leaf': 23}  15 s/view, ~0.2 h left
+  10/49 P09_2026-08-04_20260804_171515_N: {'closed_boll': 22, 'diseased_leaf': 30, 'healthy_leaf': 15}  15 s/view, ~0.2 h left
+  11/49 P09_2026-08-06_20260806_123819_N: {'closed_boll': 34, 'healthy_leaf': 22, 'diseased_leaf': 28}  14 s/view, ~0.2 h left
+  12/49 P09_2026-08-20_20260820_140400_W: {'open_boll': 13, 'healthy_leaf': 14, 'diseased_leaf': 45, 'closed_boll': 14}  14 s/view, ~0.1 h left
+  13/49 P10_2026-08-06_20260806_124039_N: {'diseased_leaf': 31, 'closed_boll': 13, 'healthy_leaf': 23}  14 s/view, ~0.1 h left
+  14/49 P10_2026-08-06_20260806_124422_N: {'closed_boll': 20, 'healthy_leaf': 47, 'diseased_leaf': 6}  14 s/view, ~0.1 h left
+  15/49 P12_2026-07-31_20260731_080555_S: {'closed_boll': 32, 'diseased_leaf': 36, 'healthy_leaf': 11}  14 s/view, ~0.1 h left
+  16/49 P12_2026-08-04_20260804_171324_E: {'healthy_leaf': 28, 'closed_boll': 13, 'diseased_leaf': 22}  14 s/view, ~0.1 h left
+  17/49 P13_2026-08-20_20260820_140906_E: {'diseased_leaf': 31, 'healthy_leaf': 27, 'open_boll': 21, 'closed_boll': 19}  14 s/view, ~0.1 h left
+  18/49 P08_2026-07-31_20260731_081249_S: {'closed_boll': 36, 'diseased_leaf': 37, 'healthy_leaf': 5}  14 s/view, ~0.1 h left
+  19/49 P08_2026-07-31_20260731_081249_W: {'open_boll': 2, 'healthy_leaf': 25, 'diseased_leaf': 18, 'closed_boll': 19}  14 s/view, ~0.1 h left
+  20/49 P08_2026-07-31_20260731_081249_E: {'closed_boll': 41, 'healthy_leaf': 30, 'diseased_leaf': 9}  14 s/view, ~0.1 h left
+  21/49 P08_2026-07-31_20260731_081249_N: {'closed_boll': 36, 'diseased_leaf': 18, 'healthy_leaf': 17}  14 s/view, ~0.1 h left
+  22/49 P11_2026-07-31_20260731_081730_N: {'closed_boll': 19, 'healthy_leaf': 14, 'diseased_leaf': 18}  14 s/view, ~0.1 h left
+  23/49 P11_2026-07-31_20260731_081730_W: {'open_boll': 5, 'healthy_leaf': 27, 'diseased_leaf': 12, 'closed_boll': 14}  14 s/view, ~0.1 h left
+  24/49 P11_2026-07-31_20260731_081730_E: {'closed_boll': 31, 'healthy_leaf': 35, 'diseased_leaf': 1}  14 s/view, ~0.1 h left
+  25/49 P11_2026-07-31_20260731_081730_S: {'healthy_leaf': 33, 'closed_boll': 27, 'open_boll': 1, 'diseased_leaf': 5}  14 s/view, ~0.1 h left
+  26/49 P10_2026-08-20_20260820_140648_E: {'open_boll': 13, 'healthy_leaf': 24, 'closed_boll': 13, 'diseased_leaf': 9}  14 s/view, ~0.1 h left
+  27/49 P10_2026-08-20_20260820_140648_S: {'open_boll': 14, 'healthy_leaf': 23, 'diseased_leaf': 27, 'closed_boll': 19}  14 s/view, ~0.1 h left
+  28/49 P10_2026-08-20_20260820_140648_N: {'diseased_leaf': 32, 'open_boll': 16, 'healthy_leaf': 23, 'closed_boll': 12}  14 s/view, ~0.1 h left
+  29/49 P10_2026-08-20_20260820_140648_W: {'open_boll': 16, 'diseased_leaf': 27, 'healthy_leaf': 16, 'closed_boll': 30}  14 s/view, ~0.1 h left
+  30/49 P10_2026-08-04_20260804_171702_E: {'healthy_leaf': 22, 'diseased_leaf': 16, 'closed_boll': 13}  13 s/view, ~0.1 h left
+  31/49 P10_2026-08-04_20260804_171702_N: {'closed_boll': 35, 'diseased_leaf': 31, 'healthy_leaf': 27}  13 s/view, ~0.1 h left
+  32/49 P10_2026-08-04_20260804_171702_S: {'closed_boll': 10, 'healthy_leaf': 46, 'diseased_leaf': 11}  13 s/view, ~0.1 h left
+  33/49 P10_2026-08-04_20260804_171702_W: {'diseased_leaf': 20, 'closed_boll': 27, 'healthy_leaf': 11}  13 s/view, ~0.1 h left
+  34/49 P07_2026-08-04_20260804_172530_N: {'healthy_leaf': 27, 'closed_boll': 20, 'diseased_leaf': 10}  13 s/view, ~0.1 h left
+  35/49 P07_2026-08-04_20260804_172530_W: {'healthy_leaf': 26, 'closed_boll': 6, 'diseased_leaf': 31}  13 s/view, ~0.1 h left
+  36/49 P07_2026-08-04_20260804_172530_S: {'diseased_leaf': 37, 'closed_boll': 32, 'healthy_leaf': 11}  13 s/view, ~0.0 h left
+  37/49 P07_2026-08-04_20260804_172530_E: {'closed_boll': 18, 'healthy_leaf': 15, 'diseased_leaf': 5}  13 s/view, ~0.0 h left
+  38/49 P07_2026-08-04_20260804_172653_N: {'healthy_leaf': 29, 'closed_boll': 21, 'diseased_leaf': 8}  13 s/view, ~0.0 h left
+  39/49 P07_2026-08-04_20260804_172653_W: {'closed_boll': 8, 'healthy_leaf': 35, 'diseased_leaf': 23}  13 s/view, ~0.0 h left
+  40/49 P07_2026-08-04_20260804_172653_E: {'closed_boll': 18, 'diseased_leaf': 9, 'healthy_leaf': 11}  13 s/view, ~0.0 h left
+  41/49 P07_2026-08-04_20260804_172653_S: {'diseased_leaf': 38, 'closed_boll': 30, 'healthy_leaf': 10}  13 s/view, ~0.0 h left
+  42/49 P10_2026-08-06_20260806_124039_E: {'healthy_leaf': 41, 'closed_boll': 9, 'diseased_leaf': 3}  13 s/view, ~0.0 h left
+  43/49 P10_2026-08-06_20260806_124039_S: {'healthy_leaf': 37, 'closed_boll': 29, 'diseased_leaf': 9}  13 s/view, ~0.0 h left
+  44/49 P10_2026-08-06_20260806_124039_N: {'diseased_leaf': 31, 'closed_boll': 13, 'healthy_leaf': 23}  13 s/view, ~0.0 h left
+  45/49 P10_2026-08-06_20260806_124039_W: {'healthy_leaf': 27, 'diseased_leaf': 19, 'closed_boll': 24}  13 s/view, ~0.0 h left
+  46/49 P10_2026-08-06_20260806_124422_N: {'closed_boll': 20, 'healthy_leaf': 47, 'diseased_leaf': 6}  13 s/view, ~0.0 h left
+  47/49 P10_2026-08-06_20260806_124422_W: {'diseased_leaf': 31, 'healthy_leaf': 14, 'closed_boll': 27}  13 s/view, ~0.0 h left
+  48/49 P10_2026-08-06_20260806_124422_E: {'open_boll': 11, 'healthy_leaf': 19, 'diseased_leaf': 15, 'closed_boll': 7}  13 s/view, ~0.0 h left
+  49/49 P10_2026-08-06_20260806_124422_S: {'open_boll': 7, 'diseased_leaf': 6, 'healthy_leaf': 37, 'closed_boll': 7}  13 s/view, ~0.0 h left
+SAM 3 ALONE, 4 text prompts in one call, on hand-labelled 4-direction views (1440 px, conf 0.3)
+Prompts: {'open_boll': 'open cotton boll', 'closed_boll': 'closed cotton boll', 'healthy_leaf': 'healthy leaf', 'diseased_leaf': 'diseased leaf'}
+
+1) COTTON BOLLS: 18 test views, hand-checked boxes (open 50, closed 258). Match = box IoU >= 0.5
+
+  Finding bolls (open/closed ignored):  precision 81.2%  recall 87.0%  AP50 77.9%   (268 of 308 found, 62 extra boxes)
+  Per class (box must also have the right class):
+    open_boll    AP50  26.4%   precision 38.0%   recall 38.0%   (50 SAM 3 boxes, 50 true)
+    closed_boll  AP50  73.4%   precision 78.9%   recall 85.7%   (280 SAM 3 boxes, 258 true)
+  Open vs closed on the bolls SAM 3 did find (rows = truth, columns = SAM 3):
+                   SAM3 open SAM3 closed
+    true open             19          28
+    true closed            0         221
+    open/closed correct: 89.6%   (the trained boll classifier R1 scores 97.7% on boll crops)
+
+2) LEAVES: 32 valid views, your sorted outlines (healthy 753, diseased 185). Match = mask IoU >= 0.5
+   (SAM 3 masks that land on a leaf you rejected, or on a leaf mostly outside the view, are ignored)
+
+  Finding leaves (health ignored):  recall 61.4%  (576 of 938 labelled leaves found)
+  SAM 3 leaf masks not on any labelled leaf: 359. NOT counted as wrong: your labels only cover leaves
+  that SAM 3 outlined on the panoramas earlier, so many real leaves have no label (precision was checked
+  by hand on 9 Nov instead: 426/426 outlines were real leaves).
+  Healthy vs diseased on the leaves SAM 3 found (rows = your label, columns = SAM 3 prompt that won):
+                     SAM3 healthy  SAM3 diseased
+    true healthy              297            191
+    true diseased              34             54
+    accuracy 60.9%   diseased precision 22.0%   diseased recall 61.4%   (always saying 'healthy' would give 84.7%)
+
+  Same SAM 3 leaf masks, judged by the trained disease classifier v2 instead (320 leaves; 256 leaves v2 was trained on are left out):
+                         accuracy  dis. precision  dis. recall
+    SAM 3 prompt            60.9%            3.9%        62.5%
+    v2 classifier           88.8%           16.7%        87.5%
+
+Caveats:
+- The leaf labels started as SAM 3 outlines on the panoramas, so leaf recall here is optimistic.
+  The boll boxes were hand-checked and missed bolls were added by hand, so boll recall is fairer.
+- Small sets: 18 boll views (50 open bolls), 32 leaf views (185 diseased leaves).
+- Only one prompt wording per class was tried; other wordings may score differently.
+
+Files: F:\Project and completed courses\Agri EYE 360\sample_results\sam3_4class_eval

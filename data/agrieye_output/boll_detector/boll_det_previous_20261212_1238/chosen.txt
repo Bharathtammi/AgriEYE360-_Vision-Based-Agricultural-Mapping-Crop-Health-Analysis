@@ -1,0 +1,7 @@
+ACTIVE boll detector since 2026-11-19 = tile80 (copy of data_photo_split/runs/tile80), YOLO11n, 80 epochs, 2x2 tiles of 800 px.
+PREDICT ON TILES: 2x2 tiles of 800 px over the 1440 px view (train_visit.predict_tiled) - whole-view prediction scores worse.
+Chosen on the CLEANED test (data_clean/test, 28 pictures from 7 photos it never saw, hidden bolls ignored, bolls >= 24 px):
+                      1 class strict (IoU .5) | loose (IoU .3) | 2 classes strict (open / closed)
+  tile80 (KEPT)       64.1%                   | 78.5%          | 48.2% (29.0 / 67.4)
+  clean_w (rejected)  62.6%                   | 72.0%          | 48.1% (26.5 / 62.1)   cleaned labels + cls_pw 0.5 + open oversampling
+Previous active model (big set, its 59.7% was leaky - trained on copies of test pictures): boll_det_previous_20261119_1516

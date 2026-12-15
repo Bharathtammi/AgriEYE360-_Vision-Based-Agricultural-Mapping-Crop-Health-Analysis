@@ -211,3 +211,13 @@ sam3.pt
 *.env
 test_cotton_workflow.py
 **/roboflow_key*
+
+# AgriEYE: local backups, training crops and unused experiment models - never upload
+data/**/before_*/
+data/**/*_before_*/
+data/**/cls_data/
+data/agrieye_output/boll_detector/three_stage/checker/weights/
+data/agrieye_output/boll_segmentation/*/images/
+data/agrieye_output/boll_segmentation/previews/
+data/agrieye_output/pov_native/views/
+data/agrieye_output/pov_native_test/

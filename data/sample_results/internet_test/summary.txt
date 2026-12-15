@@ -1,0 +1,12 @@
+picture                                 model     size  open  closed
+48.webp                                 tile80     800    16       0
+48.webp                                 tile80    1280    15       1
+48.webp                                 y26        800    11       0
+48.webp                                 y26       1280    12       0
+
+picture                                 model     size  open  closed
+83.webp                                 tile80     800    23       0
+83.webp                                 tile80    1280    56       0
+83.webp                                 y26        800     3       0
+83.webp                                 y26       1280    17       0
+

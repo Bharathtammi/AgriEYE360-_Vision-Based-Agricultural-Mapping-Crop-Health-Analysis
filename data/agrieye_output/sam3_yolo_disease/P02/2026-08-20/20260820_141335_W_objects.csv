@@ -41,6 +41,6 @@ id,prompt,score,x1,y1,x2,y2,area_px,label,p_diseased,needs_check
 39,leaf,0.368,1,1266,82,1321,3958,healthy,0.086,0
 40,leaf,0.367,0,702,100,730,3569,too_small,,
 41,leaf,0.359,156,873,204,945,4393,diseased,0.608,1
-42,leaf,0.344,730,0,1044,48,7210,healthy,0.172,0
+42,leaf,0.344,730,0,1044,48,7210,not_leaf,0.172,0
 43,leaf,0.339,217,598,246,727,4609,too_small,,
 44,leaf,0.319,683,462,720,554,4671,too_small,,

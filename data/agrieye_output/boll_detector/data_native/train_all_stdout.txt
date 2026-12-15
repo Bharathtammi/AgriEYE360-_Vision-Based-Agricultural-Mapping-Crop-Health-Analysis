@@ -1,0 +1,7 @@
+2026-11-20 15:45:55  y26: already finished - skipped
+2026-11-20 15:45:55  y11: RESUMING: run --name y11 --folder data_native --epochs 80 --grid 3 --model yolo11n.pt --resume
+2026-11-20 16:15:39  y11: finished in 0.5 h
+2026-11-20 16:15:39  y26p2: starting: run --name y26p2 --folder data_native --epochs 80 --grid 3 --model yolo26n-p2.yaml --weights yolo26n.pt
+2026-11-21 07:08:33  y26p2: finished in 14.9 h
+2026-11-21 07:08:33  all 3 trained - scoring on test + valid
+2026-11-21 07:08:47  done - scores: F:\Project and completed courses\Agri EYE 360\agrieye_output\boll_detector\data_native\scores.txt

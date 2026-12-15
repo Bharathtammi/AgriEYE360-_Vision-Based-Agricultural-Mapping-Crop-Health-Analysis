@@ -1,0 +1,12 @@
+One-visit development: visit 20260804 - scored on its TEST photos (valid in brackets below)
+                      -- 2 classes (open/closed) --       ---- 1 class (boll) ----
+experiment              mAP50 >=24px    open  closed    mAP50 >=24px       P       R
+clean_w                 44.3%   48.1%   26.5%   62.1%    57.8%   62.6%   86.9%   16.3%
+
+VALID photo (used by training to pick the best epoch):
+                      -- 2 classes (open/closed) --       ---- 1 class (boll) ----
+experiment              mAP50 >=24px    open  closed    mAP50 >=24px       P       R
+clean_w                 58.1%   61.4%   47.7%   68.4%    65.4%   69.0%   91.3%   16.5%
+
+P / R at confidence 0.5, bolls >= 24 px. Test = 28 pictures, valid = 28.
+A boll counts as found at overlap (IoU) >= 0.5. Hidden/unclear bolls (ignore/ folder) count neither way.

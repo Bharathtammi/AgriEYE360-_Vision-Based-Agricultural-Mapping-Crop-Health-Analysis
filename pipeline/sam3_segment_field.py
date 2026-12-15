@@ -130,6 +130,8 @@ def summarise(dst, views, prompts, classify):
         a = agg[(r["station"], r["date"])]
         a["view_px"] += w * h
         for o in csv.DictReader(open(f, encoding="utf-8")):
+            if o.get("label") == "not_leaf":             # marked 'not a leaf' by hand (leaf review, 13 Dec 2026)
+                continue
             a[f"{o['prompt']} count"] += 1
             a[f"{o['prompt']} area"] += int(o["area_px"])
             if classify and o.get("label") in ("healthy", "diseased"):

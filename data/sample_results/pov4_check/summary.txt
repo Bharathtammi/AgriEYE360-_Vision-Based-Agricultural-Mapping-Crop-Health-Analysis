@@ -1,0 +1,12 @@
+4-view check: active boll detector (tile80), cut-off 0.25, bolls >= 24 px, cleaned labels
+
+group                      photos  bolls  found      %  open open found  extra
+FAIR (test + valid)            12    894    642    72%   122   73 (60%)    298
+train (seen, flattering)       18   1706   1490    87%   300  244 (81%)    492
+  fair, 2026-07-31              4    305    239    78%     6   6 (100%)     94
+  fair, 2026-08-04              4    285    200    70%    17   10 (59%)    100
+  fair, 2026-08-06              2    169    111    66%    24   13 (54%)     50
+  fair, 2026-08-20              2    135     92    68%    75   44 (59%)     54
+
+found = your boll has a model box overlapping >= 0.5 (either class); extra = model box on no boll of yours
+(some extra boxes are real bolls nobody labelled). Sheets: F:\Project and completed courses\Agri EYE 360\sample_results\pov4_check

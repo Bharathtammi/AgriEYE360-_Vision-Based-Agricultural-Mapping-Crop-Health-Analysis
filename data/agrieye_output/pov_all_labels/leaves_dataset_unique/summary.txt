@@ -1,0 +1,16 @@
+SAM 3 LEAF SEGMENTATION - every different picture once (copies removed)
+1752 views in leaves_dataset -> 140 different pictures (1612 repeated copies dropped)
+
+date         pictures  healthy  diseased   small  % diseased
+2026-07-21         12       43        88     172       67.2%
+2026-07-22          8      186        73      45       28.2%
+2026-07-31         36     1032       182     311       15.0%
+2026-08-04         36      966       266     252       21.6%
+2026-08-06         24      773       117     135       13.1%
+2026-08-20         24      662       235     159       26.2%
+TOTAL             140     3662       961    1074       20.8%
+
+Outlines: SAM 3 (prompt 'leaf'); healthy / diseased: disease classifier v2 (89.2 %); small = < 40 px, not judged.
+% diseased = diseased / (healthy + diseased). Views are the old 1440 px slices.
+Before training: split by 360 photo (the 4 directions of one photo, and shots of the same plant on the
+same visit, must stay in the same split) - 'file' and 'date' columns in views.csv.

@@ -1,0 +1,40 @@
+SAM 3 ALONE, 4 text prompts in one call, on hand-labelled 4-direction views (1440 px, conf 0.3)
+Prompts: {'open_boll': 'open cotton boll', 'closed_boll': 'closed cotton boll', 'healthy_leaf': 'healthy leaf', 'diseased_leaf': 'diseased leaf'}
+
+1) COTTON BOLLS: 18 test views, hand-checked boxes (open 50, closed 258). Match = box IoU >= 0.5
+
+  Finding bolls (open/closed ignored):  precision 81.2%  recall 87.0%  AP50 77.9%   (268 of 308 found, 62 extra boxes)
+  Per class (box must also have the right class):
+    open_boll    AP50  26.4%   precision 38.0%   recall 38.0%   (50 SAM 3 boxes, 50 true)
+    closed_boll  AP50  73.4%   precision 78.9%   recall 85.7%   (280 SAM 3 boxes, 258 true)
+  Open vs closed on the bolls SAM 3 did find (rows = truth, columns = SAM 3):
+                   SAM3 open SAM3 closed
+    true open             19          28
+    true closed            0         221
+    open/closed correct: 89.6%   (the trained boll classifier R1 scores 97.7% on boll crops)
+
+2) LEAVES: 32 valid views, your sorted outlines (healthy 753, diseased 185). Match = mask IoU >= 0.5
+   (SAM 3 masks that land on a leaf you rejected, or on a leaf mostly outside the view, are ignored)
+
+  Finding leaves (health ignored):  recall 61.4%  (576 of 938 labelled leaves found)
+  SAM 3 leaf masks not on any labelled leaf: 359. NOT counted as wrong: your labels only cover leaves
+  that SAM 3 outlined on the panoramas earlier, so many real leaves have no label (precision was checked
+  by hand on 9 Nov instead: 426/426 outlines were real leaves).
+  Healthy vs diseased on the leaves SAM 3 found (rows = your label, columns = SAM 3 prompt that won):
+                     SAM3 healthy  SAM3 diseased
+    true healthy              297            191
+    true diseased              34             54
+    accuracy 60.9%   diseased precision 22.0%   diseased recall 61.4%   (always saying 'healthy' would give 84.7%)
+
+  Same SAM 3 leaf masks, judged by the trained disease classifier v2 instead (320 leaves; 256 leaves v2 was trained on are left out):
+                         accuracy  dis. precision  dis. recall
+    SAM 3 prompt            60.9%            3.9%        62.5%
+    v2 classifier           88.8%           16.7%        87.5%
+
+Caveats:
+- The leaf labels started as SAM 3 outlines on the panoramas, so leaf recall here is optimistic.
+  The boll boxes were hand-checked and missed bolls were added by hand, so boll recall is fairer.
+- Small sets: 18 boll views (50 open bolls), 32 leaf views (185 diseased leaves).
+- Only one prompt wording per class was tried; other wordings may score differently.
+- The v2 comparison above has only 8 diseased leaves left (the rest were in v2's training data), so its
+  precision/recall are not reliable; use v2's own test (835 unseen leaves: 89.2% accuracy, AUC 0.944) instead.

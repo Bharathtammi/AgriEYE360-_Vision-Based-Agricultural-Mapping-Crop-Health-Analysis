@@ -1,0 +1,4 @@
+train: images
+val: images
+nc: 4
+names: ['open_boll', 'closed_boll', 'healthy_leaf', 'diseased_leaf']

@@ -525,6 +525,9 @@ BOLL_DET_CONF = 0.10      # active boll detector cut-off (13 Dec 2026, user: >90
                           # was 0.25 = best F1 on valid). Near bolls found: fair-12 91 %, test 94 %, valid 99 %
 BOLL_DET_SURE = 0.5       # detector boxes between BOLL_DET_CONF and this are counted as "bolls to check"
 COUNT_FLOWERS = False     # flowers come from old SAM 3 labels that often sit on bolls (12 Dec 2026): left blank
+LEAF_DISEASED_P = 0.6     # disease model: a leaf is diseased at p >= this (was 0.5; 13 Dec 2026 field check)
+SLIVER_DISEASED_P = 0.6   # slivers (pipeline.is_sliver) same as other leaves: the 300-leaf field review
+                          # (13 Dec 2026) showed a stricter sliver rule gains nothing and hides real disease
 BOLL_MIN_PX = 90          # only NEAR-PLANT bolls are counted: longer box side >= this in the 1440 px view
                           # (12 Dec 2026: on bolls >= 90 px the detector finds closed 93%, open 85%; far bolls are unreliable)
 
@@ -654,7 +657,7 @@ def cmd_analyze(cfg, args):
             row["flower"] = ""                        # not counted (no reliable flower detector yet)
         if have_leaf:
             leaves = P.find_leaves(img, leaf_run)
-            crops, polys, area, on_boll = [], [], 0.0, 0
+            crops, polys, area, on_boll, sliv = [], [], 0.0, 0, []
             boll_boxes = [x["box"] for x in (dets or [])]
             for box, sc, poly in leaves:
                 b = [max(0, int(box[0])), max(0, int(box[1])), min(img.width, int(box[2])), min(img.height, int(box[3]))]
@@ -663,17 +666,23 @@ def cmd_analyze(cfg, args):
                 if any(covered(b, bb) > 0.5 for bb in boll_boxes):
                     on_boll += 1          # red closed bolls get outlined as "leaves": not a leaf
                     continue
-                crops.append(P.masked_crop(img, poly, b))
-                polys.append(poly)
                 xs, ys = poly[:, 0], poly[:, 1]
                 area += 0.5 * abs(np.dot(xs, np.roll(ys, 1)) - np.dot(ys, np.roll(xs, 1)))
+                sliv.append(P.is_sliver(poly))   # leaf seen edge-on / thin piece: judged more strictly
+                crops.append(P.masked_crop(img, poly, b))
+                polys.append(poly)
             labels = P.classify(cls_model, crops) if crops else []
+            # field review 13 Dec 2026 (211 real leaves judged by hand): diseased at p >= 0.6 ->
+            # correct 'diseased' calls 42 % -> 51 %, real diseased found 59 of 64; every leaf counted
+            labels = [("diseased" if p >= (SLIVER_DISEASED_P if sl else LEAF_DISEASED_P) else "healthy", p)
+                      for (_, p), sl in zip(labels, sliv)]
             row["leaves"] = len(labels)
             row["diseased_leaves"] = sum(l == "diseased" for l, _ in labels)
             row["pct_diseased"] = round(100 * row["diseased_leaves"] / len(labels), 2) if labels else 0
             row["check_leaves"] = sum(P.needs_check(p) for _, p in labels)  # unsure: worth a look
             row["canopy_pct"] = round(100 * min(1.0, area / (img.width * img.height)), 2)
             row["dropped_on_boll"] = on_boll
+            row["sliver_leaves"] = sum(sliv)
             draw_leaf_health(img, polys, labels, P.needs_check, row,
                              leaf_dir / r["station"] / r["date"] / f"{r['photo_id']}_{d}.jpg")
         rows.append(row)
@@ -687,7 +696,7 @@ def cmd_analyze(cfg, args):
         (["far_bolls_skipped"] if bdet is not None else []) + \
         (["leaves", "diseased_leaves", "check_leaves", "pct_diseased", "canopy_pct"] if have_leaf else [])
     write_csv(cfg.results / "detections.csv", rows, ["station", "date", "photo_id", "direction"] + metrics +
-              (["dropped_on_boll"] if have_leaf else []) + ["pov"])
+              (["dropped_on_boll", "sliver_leaves"] if have_leaf else []) + ["pov"])
 
     # growth: per station per date, sum over the 4 directions, mean over repeat photos
     per_photo = defaultdict(lambda: defaultdict(float))

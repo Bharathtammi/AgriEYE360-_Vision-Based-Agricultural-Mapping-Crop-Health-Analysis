@@ -1,0 +1,34 @@
+Error analysis: agrieye_output\boll_detector\data_clean\runs\clean_w on 28 test pictures, bolls >= 24 px, confidence cut-off 0.25
+
+Hand-labelled bolls: 447
+  found, right class                 263   58.8%
+  found, WRONG class                   3    0.7%
+  found only below the cut-off        89   19.9%
+  box in the wrong place              28    6.3%
+  not found at all                    64   14.3%
+
+Model boxes that are not a (new) boll: 179
+  on nothing labelled                121
+  duplicate box                        1
+  badly placed box on a boll          57
+
+Found (any class) by size:
+  24-40 px     94 / 200    47.0%
+  40-64 px     92 / 140    65.7%
+  64+ px       80 / 107    74.8%
+
+By class (what happened to each labelled boll):
+  open      57: box in the wrong place 5, found only below the cut-off 14, found, WRONG class 1, found, right class 20, not found at all 17
+  closed   390: box in the wrong place 23, found only below the cut-off 75, found, WRONG class 2, found, right class 243, not found at all 47
+
+Found (any class) by visit:
+  2026-07-31   114 / 157   72.6%
+  2026-08-04    68 / 125   54.4%
+  2026-08-06    42 / 80    52.5%
+  2026-08-20    34 / 57    59.6%
+  20260721     8 / 28    28.6%
+
+Bolls found only below 0.25: median confidence 0.15
+
+Sheets: F:\Project and completed courses\Agri EYE 360\agrieye_output\boll_detector\data_clean\runs\clean_w\errors_missed.jpg, errors_false.jpg, errors_confused.jpg
+  yellow = hand label, cyan = model closed, pink = model open

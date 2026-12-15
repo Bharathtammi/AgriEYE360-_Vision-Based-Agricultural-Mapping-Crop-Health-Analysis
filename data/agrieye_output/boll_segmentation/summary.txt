@@ -1,0 +1,11 @@
+SAM 3 COTTON BOLL SEGMENTATION - outline for every hand-checked boll (box = SAM 3 prompt)
+140 full-size views = 35 photos x N/E/S/W, every picture once; split A (by photo) as the boll detector.
+
+split   views   open  closed  no outline  hidden
+train      96    341    2121           0     563
+valid      28     97     606           1      96
+test       16     49     302           1     151
+ALL       140    487    3029           2     810
+
+no outline = SAM 3 returned nothing for that box -> the box is written as a 4-corner outline.
+hidden = hidden / unclear bolls (marked in the label review): NOT outlined, boxes in <split>/hidden/.

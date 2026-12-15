@@ -35,4 +35,4 @@ id,prompt,score,x1,y1,x2,y2,area_px,label,p_diseased,needs_check
 33,leaf,0.333,1183,614,1304,727,5352,healthy,0.37,1
 34,leaf,0.321,1038,108,1093,284,6320,healthy,0.1,0
 35,leaf,0.312,1383,582,1440,646,2956,healthy,0.023,0
-36,leaf,0.308,131,2,181,46,2291,diseased,0.625,1
+36,leaf,0.308,131,2,181,46,2291,not_leaf,0.625,1

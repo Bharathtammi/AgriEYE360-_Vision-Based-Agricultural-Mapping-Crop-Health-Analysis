@@ -1,0 +1,1 @@
+{"epochs": 80, "imgsz": 800, "model": "yolo26n.pt", "batch": 4, "single": false, "drop_small": 0, "tile": false, "cls_pw": 0.0, "oversample_open": 0, "grid": 3, "weights": null}

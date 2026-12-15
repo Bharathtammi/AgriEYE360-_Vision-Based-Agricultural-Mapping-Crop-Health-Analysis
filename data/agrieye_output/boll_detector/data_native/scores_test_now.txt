@@ -1,0 +1,20 @@
+
+ALL test pictures (16)
+                      -- 2 classes (open/closed) --       ---- 1 class (boll) ----
+experiment              mAP50 >=24px    open  closed    mAP50 >=24px       P       R
+tile80 (active)         51.3%   53.7%   30.7%   71.9%    67.1%   69.1%   82.6%   31.4%
+YOLO26n                 50.4%   52.6%   37.1%   63.6%    61.8%   63.3%   85.5%   17.5%
+YOLO11n                 53.7%   55.9%   35.8%   71.7%    67.4%   69.2%   83.2%   36.0%
+YOLO26n-P2              49.3%   52.4%   28.3%   70.3%    65.2%   68.4%   89.0%   24.1%
+YOLO11n light A         46.4%   48.9%   23.6%   69.2%    61.7%   63.9%   86.2%   24.8%
+
+FAIR: pictures no model saw (12)
+                      -- 2 classes (open/closed) --       ---- 1 class (boll) ----
+experiment              mAP50 >=24px    open  closed    mAP50 >=24px       P       R
+tile80 (active)         46.4%   48.6%   30.8%   61.9%    57.7%   58.9%   75.3%   29.1%
+YOLO26n                 49.2%   51.1%   37.1%   61.2%    59.0%   59.6%   80.4%   18.6%
+YOLO11n                 52.8%   54.8%   35.8%   69.7%    64.1%   65.1%   77.2%   35.7%
+YOLO26n-P2              47.5%   50.3%   28.5%   66.6%    60.1%   62.2%   83.3%   22.6%
+YOLO11n light A         45.4%   47.9%   23.8%   67.0%    56.9%   58.3%   81.0%   23.6%
+
+YOLO11n = best epoch so far (training still running) - final.

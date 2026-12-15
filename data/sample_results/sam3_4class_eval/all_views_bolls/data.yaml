@@ -1,0 +1,4 @@
+train: images
+val: images
+nc: 2
+names: ['open_boll', 'closed_boll']

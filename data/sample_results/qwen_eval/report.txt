@@ -1,0 +1,33 @@
+QWEN2.5-VL-3B ZERO-SHOT on the hand-labelled TEST pictures (no training, no SAM)
+
+DETECT - ALL: 7 pictures, 3x3 pieces each. P / R / F1 (found / wrong / hand bolls)
+  IoU 0.5  Qwen     open  44.4  14.8  22.2 (4/5/27) | closed   0.0   0.0   0.0 (0/1/155) | any boll  60.0   3.3   6.2 (6/4/182)
+  IoU 0.5  YOLO11n  open  80.0  14.8  25.0 (4/1/27) | closed  93.1  34.8  50.7 (54/4/155) | any boll  92.1  31.9  47.3 (58/5/182)
+  IoU 0.3  Qwen     open  44.4  14.8  22.2 (4/5/27) | closed   0.0   0.0   0.0 (0/1/155) | any boll  90.0   4.9   9.4 (9/1/182)
+  IoU 0.3  YOLO11n  open  80.0  14.8  25.0 (4/1/27) | closed  96.6  36.1  52.6 (56/2/155) | any boll  96.8  33.0  49.2 (60/2/182)
+
+DETECT - FAIR (no model trained on these): 3 pictures, 3x3 pieces each. P / R / F1 (found / wrong / hand bolls)
+  IoU 0.5  Qwen     open  44.4  14.8  22.2 (4/5/27) | closed   0.0   0.0   0.0 (0/1/37) | any boll  60.0   9.4  16.2 (6/4/64)
+  IoU 0.5  YOLO11n  open  80.0  14.8  25.0 (4/1/27) | closed  83.3  40.5  54.5 (15/3/37) | any boll  82.6  29.7  43.7 (19/4/64)
+  IoU 0.3  Qwen     open  44.4  14.8  22.2 (4/5/27) | closed   0.0   0.0   0.0 (0/1/37) | any boll  90.0  14.1  24.3 (9/1/64)
+  IoU 0.3  YOLO11n  open  80.0  14.8  25.0 (4/1/27) | closed  88.9  43.2  58.2 (16/2/37) | any boll  90.9  31.2  46.5 (20/2/64)
+
+COUNT - whole picture, one question. hand = labelled bolls (hidden/ignore not counted)
+  picture                              hand open Qwen open hand closed Qwen closed
+  P01_2026-07-31_20260731_080101_E             0         0          23          12
+  P01_2026-07-31_20260731_080101_N             0         0          31          15
+  P01_2026-07-31_20260731_080101_S             0         0          31          15
+  P01_2026-07-31_20260731_080101_W             0         0          33          12
+  P02_2026-08-06_20260806_124634_E             2         1          15          20
+  P02_2026-08-06_20260806_124634_N            15         3          13          10
+  P02_2026-08-06_20260806_124634_S             2         0          34          15
+  P02_2026-08-06_20260806_124634_W             1         0          14          12
+  P02_2026-08-20_20260820_141335_E             5         0          14          12
+  P02_2026-08-20_20260820_141335_N            10         0           9          12
+  P02_2026-08-20_20260820_141335_S             5         0           6           1
+  P02_2026-08-20_20260820_141335_W             5         3           7           4
+  P10_2026-08-04_20260804_171702_E             2         0           7          15
+  P10_2026-08-04_20260804_171702_N             0         0          25          15
+  P10_2026-08-04_20260804_171702_S             2         0          11          12
+  P10_2026-08-04_20260804_171702_W             0         0          29          15
+  mean error per picture: open 2.6, closed 8.7 bolls (16 of 16 answers readable)

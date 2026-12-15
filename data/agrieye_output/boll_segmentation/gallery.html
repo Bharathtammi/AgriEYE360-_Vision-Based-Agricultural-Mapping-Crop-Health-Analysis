@@ -1,0 +1,149 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>AgriEYE 360 - SAM 3 cotton boll segmentation (hand-checked boxes as prompts)</title>
+<style>body{font-family:Segoe UI,Arial;background:#111;color:#eee;margin:16px}
+#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+figure{margin:0;background:#222;padding:6px;border-radius:6px}img{width:100%;border-radius:4px}
+figcaption{font-size:13px;color:#bbb;margin-top:4px}select{font-size:15px;padding:4px}</style></head><body>
+<h2>AgriEYE 360 - SAM 3 cotton boll segmentation (hand-checked boxes as prompts)</h2><p>yellow = open boll, cyan = closed boll, red box = SAM 3 gave no outline (box kept), grey box = hidden / unclear (not outlined)</p>
+<p>Date: <select id="s"><option value="">all</option><option>20260721</option><option>20260722</option><option>20260731</option><option>20260804</option><option>20260806</option><option>20260820</option></select> <span id="n"></span></p><div id="g"><figure data-date="20260731"><img loading="lazy" src="previews/20260731/P01_2026-07-31_20260731_080101_E.jpg"><figcaption>P01_2026-07-31_20260731_080101_E<br>test: open 0, closed 23</figcaption></figure>
+<figure data-date="20260731"><img loading="lazy" src="previews/20260731/P01_2026-07-31_20260731_080101_N.jpg"><figcaption>P01_2026-07-31_20260731_080101_N<br>test: open 0, closed 31</figcaption></figure>
+<figure data-date="20260731"><img loading="lazy" src="previews/20260731/P01_2026-07-31_20260731_080101_S.jpg"><figcaption>P01_2026-07-31_20260731_080101_S<br>test: open 0, closed 31</figcaption></figure>
+<figure data-date="20260731"><img loading="lazy" src="previews/20260731/P01_2026-07-31_20260731_080101_W.jpg"><figcaption>P01_2026-07-31_20260731_080101_W<br>test: open 0, closed 33</figcaption></figure>
+<figure data-date="20260804"><img loading="lazy" src="previews/20260804/P01_2026-08-04_20260804_170758_E.jpg"><figcaption>P01_2026-08-04_20260804_170758_E<br>train: open 0, closed 18</figcaption></figure>
+<figure data-date="20260804"><img loading="lazy" src="previews/20260804/P01_2026-08-04_20260804_170758_N.jpg"><figcaption>P01_2026-08-04_20260804_170758_N<br>train: open 3, closed 34</figcaption></figure>
+<figure data-date="20260804"><img loading="lazy" src="previews/20260804/P01_2026-08-04_20260804_170758_S.jpg"><figcaption>P01_2026-08-04_20260804_170758_S<br>train: open 0, closed 34</figcaption></figure>
+<figure data-date="20260804"><img loading="lazy" src="previews/20260804/P01_2026-08-04_20260804_170758_W.jpg"><figcaption>P01_2026-08-04_20260804_170758_W<br>train: open 0, closed 28</figcaption></figure>
+<figure data-date="20260806"><img loading="lazy" src="previews/20260806/P01_2026-08-06_20260806_123246_E.jpg"><figcaption>P01_2026-08-06_20260806_123246_E<br>valid: open 6, closed 28</figcaption></figure>
+<figure data-date="20260806"><img loading="lazy" src="previews/20260806/P01_2026-08-06_20260806_123246_N.jpg"><figcaption>P01_2026-08-06_20260806_123246_N<br>valid: open 3, closed 35</figcaption></figure>
+<figure data-date="20260806"><img loading="lazy" src="previews/20260806/P01_2026-08-06_20260806_123246_S.jpg"><figcaption>P01_2026-08-06_20260806_123246_S<br>valid: open 0, closed 34</figcaption></figure>
+<figure data-date="20260806"><img loading="lazy" src="previews/20260806/P01_2026-08-06_20260806_123246_W.jpg"><figcaption>P01_2026-08-06_20260806_123246_W<br>valid: open 0, closed 34</figcaption></figure>
+<figure data-date="20260731"><img loading="lazy" src="previews/20260731/P02_2026-07-31_20260731_080717_E.jpg"><figcaption>P02_2026-07-31_20260731_080717_E<br>train: open 0, closed 17</figcaption></figure>
+<figure data-date="20260731"><img loading="lazy" src="previews/20260731/P02_2026-07-31_20260731_080717_N.jpg"><figcaption>P02_2026-07-31_20260731_080717_N<br>train: open 0, closed 15</figcaption></figure>
+<figure data-date="20260731"><img loading="lazy" src="previews/20260731/P02_2026-07-31_20260731_080717_S.jpg"><figcaption>P02_2026-07-31_20260731_080717_S<br>train: open 0, closed 22</figcaption></figure>
+<figure data-date="20260731"><img loading="lazy" src="previews/20260731/P02_2026-07-31_20260731_080717_W.jpg"><figcaption>P02_2026-07-31_20260731_080717_W<br>train: open 0, closed 30</figcaption></figure>
+<figure data-date="20260804"><img loading="lazy" src="previews/20260804/P02_2026-08-04_20260804_172113_E.jpg"><figcaption>P02_2026-08-04_20260804_172113_E<br>train: open 3, closed 19</figcaption></figure>
+<figure data-date="20260804"><img loading="lazy" src="previews/20260804/P02_2026-08-04_20260804_172113_N.jpg"><figcaption>P02_2026-08-04_20260804_172113_N<br>train: open 0, closed 17</figcaption></figure>
+<figure data-date="20260804"><img loading="lazy" src="previews/20260804/P02_2026-08-04_20260804_172113_S.jpg"><figcaption>P02_2026-08-04_20260804_172113_S<br>train: open 0, closed 30</figcaption></figure>
+<figure data-date="20260804"><img loading="lazy" src="previews/20260804/P02_2026-08-04_20260804_172113_W.jpg"><figcaption>P02_2026-08-04_20260804_172113_W<br>train: open 0, closed 37</figcaption></figure>
+<figure data-date="20260806"><img loading="lazy" src="previews/20260806/P02_2026-08-06_20260806_124634_E.jpg"><figcaption>P02_2026-08-06_20260806_124634_E<br>test: open 2, closed 15</figcaption></figure>
+<figure data-date="20260806"><img loading="lazy" src="previews/20260806/P02_2026-08-06_20260806_124634_N.jpg"><figcaption>P02_2026-08-06_20260806_124634_N<br>test: open 15, closed 13</figcaption></figure>
+<figure data-date="20260806"><img loading="lazy" src="previews/20260806/P02_2026-08-06_20260806_124634_S.jpg"><figcaption>P02_2026-08-06_20260806_124634_S<br>test: open 2, closed 34</figcaption></figure>
+<figure data-date="20260806"><img loading="lazy" src="previews/20260806/P02_2026-08-06_20260806_124634_W.jpg"><figcaption>P02_2026-08-06_20260806_124634_W<br>test: open 1, closed 14</figcaption></figure>
+<figure data-date="20260820"><img loading="lazy" src="previews/20260820/P02_2026-08-20_20260820_141335_E.jpg"><figcaption>P02_2026-08-20_20260820_141335_E<br>test: open 5, closed 14</figcaption></figure>
+<figure data-date="20260820"><img loading="lazy" src="previews/20260820/P02_2026-08-20_20260820_141335_N.jpg"><figcaption>P02_2026-08-20_20260820_141335_N<br>test: open 10, closed 9</figcaption></figure>
+<figure data-date="20260820"><img loading="lazy" src="previews/20260820/P02_2026-08-20_20260820_141335_S.jpg"><figcaption>P02_2026-08-20_20260820_141335_S<br>test: open 5, closed 6</figcaption></figure>
+<figure data-date="20260820"><img loading="lazy" src="previews/20260820/P02_2026-08-20_20260820_141335_W.jpg"><figcaption>P02_2026-08-20_20260820_141335_W<br>test: open 5, closed 7</figcaption></figure>
+<figure data-date="20260731"><img loading="lazy" src="previews/20260731/P03_2026-07-31_20260731_080244_E.jpg"><figcaption>P03_2026-07-31_20260731_080244_E<br>train: open 1, closed 15</figcaption></figure>
+<figure data-date="20260731"><img loading="lazy" src="previews/20260731/P03_2026-07-31_20260731_080244_N.jpg"><figcaption>P03_2026-07-31_20260731_080244_N<br>train: open 1, closed 14</figcaption></figure>
+<figure data-date="20260731"><img loading="lazy" src="previews/20260731/P03_2026-07-31_20260731_080244_S.jpg"><figcaption>P03_2026-07-31_20260731_080244_S<br>train: open 0, closed 23</figcaption></figure>
+<figure data-date="20260731"><img loading="lazy" src="previews/20260731/P03_2026-07-31_20260731_080244_W.jpg"><figcaption>P03_2026-07-31_20260731_080244_W<br>train: open 0, closed 21</figcaption></figure>
+<figure data-date="20260804"><img loading="lazy" src="previews/20260804/P03_2026-08-04_20260804_171140_E.jpg"><figcaption>P03_2026-08-04_20260804_171140_E<br>train: open 0, closed 24</figcaption></figure>
+<figure data-date="20260804"><img loading="lazy" src="previews/20260804/P03_2026-08-04_20260804_171140_N.jpg"><figcaption>P03_2026-08-04_20260804_171140_N<br>train: open 2, closed 17</figcaption></figure>
+<figure data-date="20260804"><img loading="lazy" src="previews/20260804/P03_2026-08-04_20260804_171140_S.jpg"><figcaption>P03_2026-08-04_20260804_171140_S<br>train: open 1, closed 14</figcaption></figure>
+<figure data-date="20260804"><img loading="lazy" src="previews/20260804/P03_2026-08-04_20260804_171140_W.jpg"><figcaption>P03_2026-08-04_20260804_171140_W<br>train: open 3, closed 18</figcaption></figure>
+<figure data-date="20260820"><img loading="lazy" src="previews/20260820/P03_2026-08-20_20260820_140049_E.jpg"><figcaption>P03_2026-08-20_20260820_140049_E<br>valid: open 30, closed 11</figcaption></figure>
+<figure data-date="20260820"><img loading="lazy" src="previews/20260820/P03_2026-08-20_20260820_140049_N.jpg"><figcaption>P03_2026-08-20_20260820_140049_N<br>valid: open 11, closed 8</figcaption></figure>
+<figure data-date="20260820"><img loading="lazy" src="previews/20260820/P03_2026-08-20_20260820_140049_S.jpg"><figcaption>P03_2026-08-20_20260820_140049_S<br>valid: open 9, closed 11</figcaption></figure>
+<figure data-date="20260820"><img loading="lazy" src="previews/20260820/P03_2026-08-20_20260820_140049_W.jpg"><figcaption>P03_2026-08-20_20260820_140049_W<br>valid: open 10, closed 16</figcaption></figure>
+<figure data-date="20260731"><img loading="lazy" src="previews/20260731/P04_2026-07-31_20260731_080929_E.jpg"><figcaption>P04_2026-07-31_20260731_080929_E<br>train: open 0, closed 30</figcaption></figure>
+<figure data-date="20260731"><img loading="lazy" src="previews/20260731/P04_2026-07-31_20260731_080929_N.jpg"><figcaption>P04_2026-07-31_20260731_080929_N<br>train: open 0, closed 28</figcaption></figure>
+<figure data-date="20260731"><img loading="lazy" src="previews/20260731/P04_2026-07-31_20260731_080929_S.jpg"><figcaption>P04_2026-07-31_20260731_080929_S<br>train: open 0, closed 39</figcaption></figure>
+<figure data-date="20260731"><img loading="lazy" src="previews/20260731/P04_2026-07-31_20260731_080929_W.jpg"><figcaption>P04_2026-07-31_20260731_080929_W<br>train: open 0, closed 12</figcaption></figure>
+<figure data-date="20260806"><img loading="lazy" src="previews/20260806/P04_2026-08-06_20260806_123451_E.jpg"><figcaption>P04_2026-08-06_20260806_123451_E<br>train: open 5, closed 35</figcaption></figure>
+<figure data-date="20260806"><img loading="lazy" src="previews/20260806/P04_2026-08-06_20260806_123451_N.jpg"><figcaption>P04_2026-08-06_20260806_123451_N<br>train: open 3, closed 17</figcaption></figure>
+<figure data-date="20260806"><img loading="lazy" src="previews/20260806/P04_2026-08-06_20260806_123451_S.jpg"><figcaption>P04_2026-08-06_20260806_123451_S<br>train: open 2, closed 42</figcaption></figure>
+<figure data-date="20260806"><img loading="lazy" src="previews/20260806/P04_2026-08-06_20260806_123451_W.jpg"><figcaption>P04_2026-08-06_20260806_123451_W<br>train: open 0, closed 12</figcaption></figure>
+<figure data-date="20260804"><img loading="lazy" src="previews/20260804/P05_2026-08-04_20260804_172308_E.jpg"><figcaption>P05_2026-08-04_20260804_172308_E<br>train: open 0, closed 14</figcaption></figure>
+<figure data-date="20260804"><img loading="lazy" src="previews/20260804/P05_2026-08-04_20260804_172308_N.jpg"><figcaption>P05_2026-08-04_20260804_172308_N<br>train: open 4, closed 20</figcaption></figure>
+<figure data-date="20260804"><img loading="lazy" src="previews/20260804/P05_2026-08-04_20260804_172308_S.jpg"><figcaption>P05_2026-08-04_20260804_172308_S<br>train: open 0, closed 18</figcaption></figure>
+<figure data-date="20260804"><img loading="lazy" src="previews/20260804/P05_2026-08-04_20260804_172308_W.jpg"><figcaption>P05_2026-08-04_20260804_172308_W<br>train: open 2, closed 11</figcaption></figure>
+<figure data-date="20260731"><img loading="lazy" src="previews/20260731/P06_2026-07-31_20260731_080344_E.jpg"><figcaption>P06_2026-07-31_20260731_080344_E<br>train: open 1, closed 12</figcaption></figure>
+<figure data-date="20260731"><img loading="lazy" src="previews/20260731/P06_2026-07-31_20260731_080344_N.jpg"><figcaption>P06_2026-07-31_20260731_080344_N<br>train: open 3, closed 26</figcaption></figure>
+<figure data-date="20260731"><img loading="lazy" src="previews/20260731/P06_2026-07-31_20260731_080344_S.jpg"><figcaption>P06_2026-07-31_20260731_080344_S<br>train: open 0, closed 26</figcaption></figure>
+<figure data-date="20260731"><img loading="lazy" src="previews/20260731/P06_2026-07-31_20260731_080344_W.jpg"><figcaption>P06_2026-07-31_20260731_080344_W<br>train: open 0, closed 27</figcaption></figure>
+<figure data-date="20260804"><img loading="lazy" src="previews/20260804/P06_2026-08-04_20260804_171918_E.jpg"><figcaption>P06_2026-08-04_20260804_171918_E<br>train: open 0, closed 9</figcaption></figure>
+<figure data-date="20260804"><img loading="lazy" src="previews/20260804/P06_2026-08-04_20260804_171918_N.jpg"><figcaption>P06_2026-08-04_20260804_171918_N<br>train: open 0, closed 21</figcaption></figure>
+<figure data-date="20260804"><img loading="lazy" src="previews/20260804/P06_2026-08-04_20260804_171918_S.jpg"><figcaption>P06_2026-08-04_20260804_171918_S<br>train: open 4, closed 21</figcaption></figure>
+<figure data-date="20260804"><img loading="lazy" src="previews/20260804/P06_2026-08-04_20260804_171918_W.jpg"><figcaption>P06_2026-08-04_20260804_171918_W<br>train: open 0, closed 27</figcaption></figure>
+<figure data-date="20260820"><img loading="lazy" src="previews/20260820/P06_2026-08-20_20260820_141137_E.jpg"><figcaption>P06_2026-08-20_20260820_141137_E<br>train: open 9, closed 8</figcaption></figure>
+<figure data-date="20260820"><img loading="lazy" src="previews/20260820/P06_2026-08-20_20260820_141137_N.jpg"><figcaption>P06_2026-08-20_20260820_141137_N<br>train: open 13, closed 6</figcaption></figure>
+<figure data-date="20260820"><img loading="lazy" src="previews/20260820/P06_2026-08-20_20260820_141137_S.jpg"><figcaption>P06_2026-08-20_20260820_141137_S<br>train: open 20, closed 8</figcaption></figure>
+<figure data-date="20260820"><img loading="lazy" src="previews/20260820/P06_2026-08-20_20260820_141137_W.jpg"><figcaption>P06_2026-08-20_20260820_141137_W<br>train: open 14, closed 6</figcaption></figure>
+<figure data-date="20260804"><img loading="lazy" src="previews/20260804/P07_2026-08-04_20260804_172530_E.jpg"><figcaption>P07_2026-08-04_20260804_172530_E<br>train: open 0, closed 20</figcaption></figure>
+<figure data-date="20260804"><img loading="lazy" src="previews/20260804/P07_2026-08-04_20260804_172530_N.jpg"><figcaption>P07_2026-08-04_20260804_172530_N<br>train: open 1, closed 15</figcaption></figure>
+<figure data-date="20260804"><img loading="lazy" src="previews/20260804/P07_2026-08-04_20260804_172530_S.jpg"><figcaption>P07_2026-08-04_20260804_172530_S<br>train: open 2, closed 40</figcaption></figure>
+<figure data-date="20260804"><img loading="lazy" src="previews/20260804/P07_2026-08-04_20260804_172530_W.jpg"><figcaption>P07_2026-08-04_20260804_172530_W<br>train: open 0, closed 5</figcaption></figure>
+<figure data-date="20260731"><img loading="lazy" src="previews/20260731/P08_2026-07-31_20260731_081249_E.jpg"><figcaption>P08_2026-07-31_20260731_081249_E<br>train: open 0, closed 52</figcaption></figure>
+<figure data-date="20260731"><img loading="lazy" src="previews/20260731/P08_2026-07-31_20260731_081249_N.jpg"><figcaption>P08_2026-07-31_20260731_081249_N<br>train: open 1, closed 49</figcaption></figure>
+<figure data-date="20260731"><img loading="lazy" src="previews/20260731/P08_2026-07-31_20260731_081249_S.jpg"><figcaption>P08_2026-07-31_20260731_081249_S<br>train: open 0, closed 62</figcaption></figure>
+<figure data-date="20260731"><img loading="lazy" src="previews/20260731/P08_2026-07-31_20260731_081249_W.jpg"><figcaption>P08_2026-07-31_20260731_081249_W<br>train: open 1, closed 17</figcaption></figure>
+<figure data-date="20260731"><img loading="lazy" src="previews/20260731/P09_2026-07-31_20260731_080450_E.jpg"><figcaption>P09_2026-07-31_20260731_080450_E<br>train: open 0, closed 33</figcaption></figure>
+<figure data-date="20260731"><img loading="lazy" src="previews/20260731/P09_2026-07-31_20260731_080450_N.jpg"><figcaption>P09_2026-07-31_20260731_080450_N<br>train: open 1, closed 17</figcaption></figure>
+<figure data-date="20260731"><img loading="lazy" src="previews/20260731/P09_2026-07-31_20260731_080450_S.jpg"><figcaption>P09_2026-07-31_20260731_080450_S<br>train: open 0, closed 34</figcaption></figure>
+<figure data-date="20260731"><img loading="lazy" src="previews/20260731/P09_2026-07-31_20260731_080450_W.jpg"><figcaption>P09_2026-07-31_20260731_080450_W<br>train: open 0, closed 62</figcaption></figure>
+<figure data-date="20260804"><img loading="lazy" src="previews/20260804/P09_2026-08-04_20260804_171515_E.jpg"><figcaption>P09_2026-08-04_20260804_171515_E<br>train: open 0, closed 19</figcaption></figure>
+<figure data-date="20260804"><img loading="lazy" src="previews/20260804/P09_2026-08-04_20260804_171515_N.jpg"><figcaption>P09_2026-08-04_20260804_171515_N<br>train: open 0, closed 17</figcaption></figure>
+<figure data-date="20260804"><img loading="lazy" src="previews/20260804/P09_2026-08-04_20260804_171515_S.jpg"><figcaption>P09_2026-08-04_20260804_171515_S<br>train: open 2, closed 37</figcaption></figure>
+<figure data-date="20260804"><img loading="lazy" src="previews/20260804/P09_2026-08-04_20260804_171515_W.jpg"><figcaption>P09_2026-08-04_20260804_171515_W<br>train: open 0, closed 25</figcaption></figure>
+<figure data-date="20260806"><img loading="lazy" src="previews/20260806/P09_2026-08-06_20260806_123819_E.jpg"><figcaption>P09_2026-08-06_20260806_123819_E<br>train: open 3, closed 25</figcaption></figure>
+<figure data-date="20260806"><img loading="lazy" src="previews/20260806/P09_2026-08-06_20260806_123819_N.jpg"><figcaption>P09_2026-08-06_20260806_123819_N<br>train: open 1, closed 26</figcaption></figure>
+<figure data-date="20260806"><img loading="lazy" src="previews/20260806/P09_2026-08-06_20260806_123819_S.jpg"><figcaption>P09_2026-08-06_20260806_123819_S<br>train: open 2, closed 18</figcaption></figure>
+<figure data-date="20260806"><img loading="lazy" src="previews/20260806/P09_2026-08-06_20260806_123819_W.jpg"><figcaption>P09_2026-08-06_20260806_123819_W<br>train: open 0, closed 23</figcaption></figure>
+<figure data-date="20260820"><img loading="lazy" src="previews/20260820/P09_2026-08-20_20260820_140400_E.jpg"><figcaption>P09_2026-08-20_20260820_140400_E<br>train: open 8, closed 15</figcaption></figure>
+<figure data-date="20260820"><img loading="lazy" src="previews/20260820/P09_2026-08-20_20260820_140400_N.jpg"><figcaption>P09_2026-08-20_20260820_140400_N<br>train: open 16, closed 10</figcaption></figure>
+<figure data-date="20260820"><img loading="lazy" src="previews/20260820/P09_2026-08-20_20260820_140400_S.jpg"><figcaption>P09_2026-08-20_20260820_140400_S<br>train: open 22, closed 7</figcaption></figure>
+<figure data-date="20260820"><img loading="lazy" src="previews/20260820/P09_2026-08-20_20260820_140400_W.jpg"><figcaption>P09_2026-08-20_20260820_140400_W<br>train: open 5, closed 9</figcaption></figure>
+<figure data-date="20260804"><img loading="lazy" src="previews/20260804/P10_2026-08-04_20260804_171702_E.jpg"><figcaption>P10_2026-08-04_20260804_171702_E<br>test: open 2, closed 7</figcaption></figure>
+<figure data-date="20260804"><img loading="lazy" src="previews/20260804/P10_2026-08-04_20260804_171702_N.jpg"><figcaption>P10_2026-08-04_20260804_171702_N<br>test: open 0, closed 25</figcaption></figure>
+<figure data-date="20260804"><img loading="lazy" src="previews/20260804/P10_2026-08-04_20260804_171702_S.jpg"><figcaption>P10_2026-08-04_20260804_171702_S<br>test: open 2, closed 11</figcaption></figure>
+<figure data-date="20260804"><img loading="lazy" src="previews/20260804/P10_2026-08-04_20260804_171702_W.jpg"><figcaption>P10_2026-08-04_20260804_171702_W<br>test: open 0, closed 29, 1 box only</figcaption></figure>
+<figure data-date="20260806"><img loading="lazy" src="previews/20260806/P10_2026-08-06_20260806_124039_E.jpg"><figcaption>P10_2026-08-06_20260806_124039_E<br>train: open 0, closed 6</figcaption></figure>
+<figure data-date="20260806"><img loading="lazy" src="previews/20260806/P10_2026-08-06_20260806_124039_N.jpg"><figcaption>P10_2026-08-06_20260806_124039_N<br>train: open 0, closed 13</figcaption></figure>
+<figure data-date="20260806"><img loading="lazy" src="previews/20260806/P10_2026-08-06_20260806_124039_S.jpg"><figcaption>P10_2026-08-06_20260806_124039_S<br>train: open 0, closed 37</figcaption></figure>
+<figure data-date="20260806"><img loading="lazy" src="previews/20260806/P10_2026-08-06_20260806_124039_W.jpg"><figcaption>P10_2026-08-06_20260806_124039_W<br>train: open 0, closed 25</figcaption></figure>
+<figure data-date="20260806"><img loading="lazy" src="previews/20260806/P10_2026-08-06_20260806_124422_N.jpg"><figcaption>P10_2026-08-06_20260806_124422_N<br>valid: open 1, closed 18</figcaption></figure>
+<figure data-date="20260806"><img loading="lazy" src="previews/20260806/P10_2026-08-06_20260806_124422_W.jpg"><figcaption>P10_2026-08-06_20260806_124422_W<br>valid: open 0, closed 23</figcaption></figure>
+<figure data-date="20260806"><img loading="lazy" src="previews/20260806/P13_2026-08-06_20260806_124336_E.jpg"><figcaption>P13_2026-08-06_20260806_124336_E<br>valid: open 13, closed 46</figcaption></figure>
+<figure data-date="20260806"><img loading="lazy" src="previews/20260806/P13_2026-08-06_20260806_124336_S.jpg"><figcaption>P13_2026-08-06_20260806_124336_S<br>valid: open 11, closed 19</figcaption></figure>
+<figure data-date="20260820"><img loading="lazy" src="previews/20260820/P10_2026-08-20_20260820_140648_E.jpg"><figcaption>P10_2026-08-20_20260820_140648_E<br>train: open 8, closed 10</figcaption></figure>
+<figure data-date="20260820"><img loading="lazy" src="previews/20260820/P10_2026-08-20_20260820_140648_N.jpg"><figcaption>P10_2026-08-20_20260820_140648_N<br>train: open 18, closed 3</figcaption></figure>
+<figure data-date="20260820"><img loading="lazy" src="previews/20260820/P10_2026-08-20_20260820_140648_S.jpg"><figcaption>P10_2026-08-20_20260820_140648_S<br>train: open 28, closed 15</figcaption></figure>
+<figure data-date="20260820"><img loading="lazy" src="previews/20260820/P10_2026-08-20_20260820_140648_W.jpg"><figcaption>P10_2026-08-20_20260820_140648_W<br>train: open 32, closed 4</figcaption></figure>
+<figure data-date="20260731"><img loading="lazy" src="previews/20260731/P11_2026-07-31_20260731_081730_E.jpg"><figcaption>P11_2026-07-31_20260731_081730_E<br>train: open 0, closed 29</figcaption></figure>
+<figure data-date="20260731"><img loading="lazy" src="previews/20260731/P11_2026-07-31_20260731_081730_N.jpg"><figcaption>P11_2026-07-31_20260731_081730_N<br>train: open 0, closed 12</figcaption></figure>
+<figure data-date="20260731"><img loading="lazy" src="previews/20260731/P11_2026-07-31_20260731_081730_S.jpg"><figcaption>P11_2026-07-31_20260731_081730_S<br>train: open 0, closed 58</figcaption></figure>
+<figure data-date="20260731"><img loading="lazy" src="previews/20260731/P11_2026-07-31_20260731_081730_W.jpg"><figcaption>P11_2026-07-31_20260731_081730_W<br>train: open 2, closed 15</figcaption></figure>
+<figure data-date="20260731"><img loading="lazy" src="previews/20260731/P12_2026-07-31_20260731_080555_E.jpg"><figcaption>P12_2026-07-31_20260731_080555_E<br>valid: open 1, closed 18</figcaption></figure>
+<figure data-date="20260731"><img loading="lazy" src="previews/20260731/P12_2026-07-31_20260731_080555_N.jpg"><figcaption>P12_2026-07-31_20260731_080555_N<br>valid: open 1, closed 34</figcaption></figure>
+<figure data-date="20260731"><img loading="lazy" src="previews/20260731/P12_2026-07-31_20260731_080555_S.jpg"><figcaption>P12_2026-07-31_20260731_080555_S<br>valid: open 0, closed 27</figcaption></figure>
+<figure data-date="20260731"><img loading="lazy" src="previews/20260731/P12_2026-07-31_20260731_080555_W.jpg"><figcaption>P12_2026-07-31_20260731_080555_W<br>valid: open 0, closed 18</figcaption></figure>
+<figure data-date="20260804"><img loading="lazy" src="previews/20260804/P12_2026-08-04_20260804_171324_E.jpg"><figcaption>P12_2026-08-04_20260804_171324_E<br>valid: open 0, closed 12</figcaption></figure>
+<figure data-date="20260804"><img loading="lazy" src="previews/20260804/P12_2026-08-04_20260804_171324_N.jpg"><figcaption>P12_2026-08-04_20260804_171324_N<br>valid: open 0, closed 14</figcaption></figure>
+<figure data-date="20260804"><img loading="lazy" src="previews/20260804/P12_2026-08-04_20260804_171324_S.jpg"><figcaption>P12_2026-08-04_20260804_171324_S<br>valid: open 0, closed 24</figcaption></figure>
+<figure data-date="20260804"><img loading="lazy" src="previews/20260804/P12_2026-08-04_20260804_171324_W.jpg"><figcaption>P12_2026-08-04_20260804_171324_W<br>valid: open 0, closed 28</figcaption></figure>
+<figure data-date="20260820"><img loading="lazy" src="previews/20260820/P13_2026-08-20_20260820_140906_E.jpg"><figcaption>P13_2026-08-20_20260820_140906_E<br>train: open 18, closed 3</figcaption></figure>
+<figure data-date="20260820"><img loading="lazy" src="previews/20260820/P13_2026-08-20_20260820_140906_N.jpg"><figcaption>P13_2026-08-20_20260820_140906_N<br>train: open 15, closed 18</figcaption></figure>
+<figure data-date="20260820"><img loading="lazy" src="previews/20260820/P13_2026-08-20_20260820_140906_S.jpg"><figcaption>P13_2026-08-20_20260820_140906_S<br>train: open 36, closed 0</figcaption></figure>
+<figure data-date="20260820"><img loading="lazy" src="previews/20260820/P13_2026-08-20_20260820_140906_W.jpg"><figcaption>P13_2026-08-20_20260820_140906_W<br>train: open 22, closed 14</figcaption></figure>
+<figure data-date="20260721"><img loading="lazy" src="previews/20260721/image_20260721_181742_E.jpg"><figcaption>image_20260721_181742_E<br>valid: open 0, closed 14</figcaption></figure>
+<figure data-date="20260721"><img loading="lazy" src="previews/20260721/image_20260721_181742_N.jpg"><figcaption>image_20260721_181742_N<br>valid: open 0, closed 23</figcaption></figure>
+<figure data-date="20260721"><img loading="lazy" src="previews/20260721/image_20260721_181742_S.jpg"><figcaption>image_20260721_181742_S<br>valid: open 1, closed 24</figcaption></figure>
+<figure data-date="20260721"><img loading="lazy" src="previews/20260721/image_20260721_181742_W.jpg"><figcaption>image_20260721_181742_W<br>valid: open 0, closed 9</figcaption></figure>
+<figure data-date="20260721"><img loading="lazy" src="previews/20260721/image_20260721_183127_E.jpg"><figcaption>image_20260721_183127_E<br>train: open 0, closed 18</figcaption></figure>
+<figure data-date="20260721"><img loading="lazy" src="previews/20260721/image_20260721_183127_N.jpg"><figcaption>image_20260721_183127_N<br>train: open 0, closed 8</figcaption></figure>
+<figure data-date="20260721"><img loading="lazy" src="previews/20260721/image_20260721_183127_S.jpg"><figcaption>image_20260721_183127_S<br>train: open 0, closed 18</figcaption></figure>
+<figure data-date="20260721"><img loading="lazy" src="previews/20260721/image_20260721_183127_W.jpg"><figcaption>image_20260721_183127_W<br>train: open 0, closed 22</figcaption></figure>
+<figure data-date="20260721"><img loading="lazy" src="previews/20260721/image_20260721_183409_E.jpg"><figcaption>image_20260721_183409_E<br>train: open 0, closed 39</figcaption></figure>
+<figure data-date="20260721"><img loading="lazy" src="previews/20260721/image_20260721_183409_N.jpg"><figcaption>image_20260721_183409_N<br>train: open 0, closed 18</figcaption></figure>
+<figure data-date="20260721"><img loading="lazy" src="previews/20260721/image_20260721_183409_S.jpg"><figcaption>image_20260721_183409_S<br>train: open 0, closed 9</figcaption></figure>
+<figure data-date="20260721"><img loading="lazy" src="previews/20260721/image_20260721_183409_W.jpg"><figcaption>image_20260721_183409_W<br>train: open 0, closed 18</figcaption></figure>
+<figure data-date="20260722"><img loading="lazy" src="previews/20260722/image_20260722_154955 - Copy_E.jpg"><figcaption>image_20260722_154955 - Copy_E<br>valid: open 0, closed 7</figcaption></figure>
+<figure data-date="20260722"><img loading="lazy" src="previews/20260722/image_20260722_154955 - Copy_N.jpg"><figcaption>image_20260722_154955 - Copy_N<br>valid: open 0, closed 22, 1 box only</figcaption></figure>
+<figure data-date="20260722"><img loading="lazy" src="previews/20260722/image_20260722_154955 - Copy_S.jpg"><figcaption>image_20260722_154955 - Copy_S<br>valid: open 0, closed 17</figcaption></figure>
+<figure data-date="20260722"><img loading="lazy" src="previews/20260722/image_20260722_154955 - Copy_W.jpg"><figcaption>image_20260722_154955 - Copy_W<br>valid: open 0, closed 32</figcaption></figure>
+<figure data-date="20260722"><img loading="lazy" src="previews/20260722/unassigned_2026-07-22_20260722_153906_E.jpg"><figcaption>unassigned_2026-07-22_20260722_153906_E<br>train: open 0, closed 40</figcaption></figure>
+<figure data-date="20260722"><img loading="lazy" src="previews/20260722/unassigned_2026-07-22_20260722_153906_N.jpg"><figcaption>unassigned_2026-07-22_20260722_153906_N<br>train: open 2, closed 33</figcaption></figure>
+<figure data-date="20260722"><img loading="lazy" src="previews/20260722/unassigned_2026-07-22_20260722_153906_S.jpg"><figcaption>unassigned_2026-07-22_20260722_153906_S<br>train: open 1, closed 40</figcaption></figure>
+<figure data-date="20260722"><img loading="lazy" src="previews/20260722/unassigned_2026-07-22_20260722_153906_W.jpg"><figcaption>unassigned_2026-07-22_20260722_153906_W<br>train: open 0, closed 37</figcaption></figure></div>
+<script>const s=document.getElementById('s'),n=document.getElementById('n');
+function f(){let k=0;document.querySelectorAll('figure').forEach(e=>{const v=!s.value||e.dataset.date==s.value;e.style.display=v?'':'none';k+=v});n.textContent=k+' views'}
+s.onchange=f;f();</script></body></html>

@@ -1,0 +1,44 @@
+SAM 3 PERFORMANCE - AgriEYE 360 (no training; SAM 3 used zero-shot with text prompts)
+Written 2026-11-22 from existing results (no new runs).
+
+1. HEALTHY vs DISEASED LEAVES   (835 hand-labelled test leaves: 289 diseased, 546 healthy)
+   Source: sample_results/sam3_spot_test/report.txt, sample_results/sam3_disease_test/report.csv
+
+   method                                          AUC    accuracy  dis. recall  dis. precision
+   SAM 3 "diseased leaf" prompt (444 leaves)       0.45    43.0 %     94.8 %       42.8 %    (marks almost every leaf)
+   SAM 3 diseased-type minus "healthy leaf" (444)  0.75    63.7 %     80.2 %       55.6 %
+   SAM 3 "brown spot" area                         0.69    73.2 %     37.4 %       71.5 %
+   SAM 3 all spot prompts, area summed (best)      0.69    71.0 %     52.2 %       59.2 %
+   always say "healthy" (reference)                 -      65.4 %      0 %          -
+   Trained disease classifier v2 (ours)            0.944   89.2 %     82.7 %       85.7 %
+   -> SAM 3 alone is little better than guessing "healthy"; the trained classifier is far better.
+
+2. OPEN vs CLOSED COTTON BOLLS   (2,970 boll crops, hand-sorted: 441 open, 2,465 closed, 64 not a boll)
+   Source: agrieye_output/boll_crops (manifest.csv sam_label vs hand folders). SAM 3 label = boll prompts + colour rule;
+   SAM 3 'flower' counted as closed.
+
+                        hand: open   hand: closed   hand: not boll
+   SAM 3 says open          333           231              64
+   SAM 3 says closed        108         2,234               0
+
+   open bolls:   recall 75.5 %  (333 / 441)    precision 53.0 %  (333 / 628)  -> almost half its "open" calls are wrong
+   closed bolls: recall 90.6 %  (2,234 / 2,465) precision 95.4 %
+   accuracy (open/closed bolls)  88.3 %   - but "always closed" already gives 84.8 %
+   balanced accuracy             83.1 %
+   Roboflow ViT classifier (ours, trained), 355 test crops: accuracy 97.7 %, open recall 91.7 %, open precision 95.7 %
+
+3. WHERE SAM 3 IS GOOD   (finding / outlining objects)
+   leaf outlines: 426 checked, 423 good + 3 partial (precision 100 %, quality 99.3 %)
+   boll outlines from hand boxes: ~2 of 3 good on a 48-boll sample (open ~18/24, closed ~14/24)
+
+CONCLUSION: SAM 3 is a strong segmenter (WHERE the leaf / boll is) but a weak judge (WHAT state it is in).
+The pipeline therefore uses SAM 3 for outlines/boxes and trained classifiers for disease (89.2 %) and open/closed (97.7 %).
+
+4. CLIP ZERO-SHOT (added 2026-11-22, clip_zero_shot.py -> sample_results/clip_zero_shot/report.txt), same test pictures
+                         leaves AUC  leaves acc  dis. recall | bolls AUC  bolls acc  open recall  open precision
+   CLIP ViT-B/16           0.684       66.7 %      10.7 %   |   0.933      88.1 %      22.7 %        96.2 %
+   CLIP ViT-L/14           0.747       71.1 %      44.3 %   |   0.944      91.4 %      44.4 %        97.0 %
+   SAM 3 (best)            0.69-0.75   73.2 %      37-52 %  |    -         88.3 %      75.5 %        53.0 %
+   trained models          0.944       89.2 %      82.7 %   |    -         97.7 %      91.7 %        95.7 %
+   (acc = CLIP's own choice, no threshold tuning; best-threshold ViT-L/14 bolls 94.6 %, leaves 71.7 %)
+   -> CLIP ranks open vs closed bolls well (AUC 0.94) but is too cautious; for disease it is as weak as SAM 3.

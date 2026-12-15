@@ -1,0 +1,9 @@
+1428 views to segment (324 exact copies skipped), 1 already done, 1427 left
+Loading SAM 3 on cpu ...
+Ultralytics 8.4.202  Python-3.11.9 torch-2.15.0+cpu CPU (11th Gen Intel Core i5-1155G7 @ 2.50GHz)
+  1/1427 2026-07-21_image_20260721_181742_N: {'closed_boll': 14}  24 s/view, ~9.6 h left
+  2/1427 2026-07-21_image_20260721_181742_S: {'closed_boll': 13}  18 s/view, ~7.0 h left
+  3/1427 2026-07-21_image_20260721_181742_W: {'open_boll': 2, 'closed_boll': 2}  15 s/view, ~6.0 h left
+  4/1427 2026-07-21_image_20260721_183127_E: {'closed_boll': 7}  14 s/view, ~5.6 h left
+  5/1427 2026-07-21_image_20260721_183127_N: {'closed_boll': 3}  13 s/view, ~5.3 h left
+  6/1427 2026-07-21_image_20260721_183127_S: {'closed_boll': 6}  13 s/view, ~5.1 h left

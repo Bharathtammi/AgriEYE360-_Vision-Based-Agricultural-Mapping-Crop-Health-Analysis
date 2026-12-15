@@ -1,0 +1,20 @@
+One-visit development: visit 20260804 - scored on its TEST photos (valid in brackets below)
+                      -- 2 classes (open/closed) --       ---- 1 class (boll) ----
+experiment              mAP50 >=24px    open  closed    mAP50 >=24px       P       R
+tile80_active           51.3%   53.7%   30.7%   71.9%    67.1%   69.1%   82.6%   31.4%
+y26                     50.4%   52.6%   37.1%   63.6%    61.8%   63.3%   85.5%   17.5%
+y11                     53.7%   55.9%   35.8%   71.7%    67.4%   69.2%   83.2%   36.0%
+y26p2                   49.3%   52.4%   28.3%   70.3%    65.2%   68.4%   89.0%   24.1%
+
+VALID photo (used by training to pick the best epoch):
+                      -- 2 classes (open/closed) --       ---- 1 class (boll) ----
+experiment              mAP50 >=24px    open  closed    mAP50 >=24px       P       R
+tile80_active           78.9%   82.5%   75.3%   82.5%    82.4%   87.2%   97.3%   42.4%
+y26                     54.4%   57.5%   42.2%   66.6%    63.8%   68.2%   93.0%   22.2%
+y11                     54.1%   57.4%   38.1%   70.0%    66.4%   70.9%   86.3%   40.1%
+y26p2                   56.1%   59.2%   44.0%   68.2%    65.9%   70.5%   92.2%   27.5%
+
+P / R at confidence 0.5, bolls >= 24 px. Test = 16 pictures, valid = 28.
+A boll counts as found at overlap (IoU) >= 0.5. Hidden/unclear bolls (ignore/ folder) count neither way.
+
+Saved: F:\Project and completed courses\Agri EYE 360\agrieye_output\boll_detector\data_native\scores.txt

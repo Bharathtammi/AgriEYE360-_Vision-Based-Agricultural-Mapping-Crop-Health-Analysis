@@ -1,0 +1,1 @@
+{"epochs": 80, "imgsz": 800, "model": "yolo11n.pt", "single": false, "tile": true, "note": "ACTIVE model, trained on old 1440 px views"}

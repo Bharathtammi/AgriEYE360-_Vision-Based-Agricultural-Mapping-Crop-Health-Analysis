@@ -1,0 +1,24 @@
+LIGHTING TEST - disease classifier v2 vs hand check (blind), 120/120 leaves answered
+Plants P01, P02, P09, P10; 15 leaves per plant per visit, stratified on v2 label (up to 8 v2-diseased).
+
+                                                   4 Aug (17:07-17:26)   6 Aug (12:32-12:46)
+classifier diseased, you diseased                                   11                     4
+classifier diseased, you healthy (false alarm)                      19                    21
+classifier healthy, you diseased (miss)                              0                     0
+classifier healthy, you healthy                                     23                    24
+excluded (not a leaf / cannot tell)                                  7                    11
+
+4 Aug (17:07-17:26): false-alarm rate 19/30 = 63.3% of v2-diseased calls; miss rate 0/23 = 0.0% of v2-healthy calls
+6 Aug (12:32-12:46): false-alarm rate 21/25 = 84.0% of v2-diseased calls; miss rate 0/24 = 0.0% of v2-healthy calls
+
+Fisher exact test (two-sided), false alarms vs correct among v2-diseased calls, 4 Aug vs 6 Aug:
+  table [[19, 11], [21, 4]]  odds ratio 0.33  p = 0.130
+
+Per plant (v2D-youD / v2D-youH / v2H-youD / v2H-youH):
+  P01: 4 Aug 2/6/0/7   6 Aug 2/5/0/5
+  P02: 4 Aug 2/4/0/4   6 Aug 1/6/0/6
+  P09: 4 Aug 3/5/0/7   6 Aug 1/6/0/7
+  P10: 4 Aug 4/4/0/5   6 Aug 0/4/0/6
+
+Note: v2-diseased leaves are over-sampled (stratified), so these rates hold within each v2 label;
+they are not the classifier's overall field accuracy.

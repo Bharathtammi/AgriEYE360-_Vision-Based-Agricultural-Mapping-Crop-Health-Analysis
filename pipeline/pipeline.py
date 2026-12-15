@@ -270,6 +270,31 @@ def cmd_traincls(args):
 CHECK_BAND = (0.2, 0.8)
 
 
+SLIVER_ELONG = 2.8   # leaf outlines longer than 2.8x their width are slivers (13 Dec 2026)
+
+
+def elongation(poly):
+    """Length / width of a leaf outline (from the spread of its pixels; 1 = round)."""
+    import numpy as _np
+    from PIL import Image as _I, ImageDraw as _D
+    poly = _np.asarray(poly, dtype=float)
+    x0, y0 = poly.min(0)
+    w, h = int(poly[:, 0].max() - x0) + 2, int(poly[:, 1].max() - y0) + 2
+    m = _I.new("L", (w, h), 0)
+    _D.Draw(m).polygon([(x - x0, y - y0) for x, y in poly], fill=1)
+    ys, xs = _np.nonzero(_np.asarray(m))
+    if len(xs) < 10:
+        return 99.0
+    ev = _np.sort(_np.linalg.eigvalsh(_np.cov(_np.vstack([xs, ys]))))
+    return float(_np.sqrt(ev[1] / max(ev[0], 1e-6)))
+
+
+def is_sliver(poly):
+    """Leaf seen edge-on or a thin piece of a leaf. Still counted, but judged more strictly (agrieye.py
+    SLIVER_DISEASED_P): on the 13 Dec 2026 field check none of the 15 real diseased leaves was a sliver."""
+    return elongation(poly) >= SLIVER_ELONG
+
+
 def needs_check(p):
     return CHECK_BAND[0] <= p < CHECK_BAND[1]
 

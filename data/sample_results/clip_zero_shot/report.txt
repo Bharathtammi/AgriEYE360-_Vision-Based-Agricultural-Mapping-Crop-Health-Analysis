@@ -1,0 +1,26 @@
+CLIP ZERO-SHOT (no training) - same test pictures as the SAM 3 tests
+
+=== CLIP ViT-B/16 ===
+LEAVES (835: 289 diseased, 546 healthy)
+  AUC 0.684   accuracy 66.7 %   diseased recall 10.7 %   diseased precision 60.8 %   (CLIP's own choice)
+  best-threshold accuracy 68.1 % (recall 17.0 %, precision 65.3 %) - flatters CLIP
+BOLLS (2906 open/closed: 441 open, 2465 closed; + 64 not a boll)
+  AUC 0.933   accuracy 88.1 %   open recall 22.7 %   open precision 96.2 %   (CLIP's own choice)
+  best-threshold accuracy 92.7 % (open recall 69.8 %, precision 79.6 %) - flatters CLIP
+  'not a boll' crops called open: 0 %
+
+=== CLIP ViT-L/14 ===
+LEAVES (835: 289 diseased, 546 healthy)
+  AUC 0.747   accuracy 71.1 %   diseased recall 44.3 %   diseased precision 61.5 %   (CLIP's own choice)
+  best-threshold accuracy 71.7 % (recall 47.4 %, precision 62.0 %) - flatters CLIP
+BOLLS (2906 open/closed: 441 open, 2465 closed; + 64 not a boll)
+  AUC 0.944   accuracy 91.4 %   open recall 44.4 %   open precision 97.0 %   (CLIP's own choice)
+  best-threshold accuracy 94.6 % (open recall 75.1 %, precision 87.8 %) - flatters CLIP
+  'not a boll' crops called open: 5 %
+
+REFERENCES (same test pictures)
+  leaves: SAM 3 best AUC 0.69 / acc 73.2 %;  always 'healthy' 65.4 %;  trained classifier v2 AUC 0.944 / acc 89.2 %
+  bolls : SAM 3 + colour rule acc 88.3 %, open recall 75.5 %, open precision 53.0 %;  always 'closed' 84.8 %;
+          trained ViT (Roboflow, 355 test crops) acc 97.7 %, open recall 91.7 %, open precision 95.7 %
+
+Prompts: healthy: ['a photo of a healthy green cotton leaf', 'a healthy cotton plant leaf with no spots', 'a clean undamaged leaf', 'a close-up of a healthy leaf']; diseased: ['a photo of a diseased cotton leaf', 'a cotton leaf with brown spots', 'a leaf with disease lesions and holes', 'a close-up of a sick leaf with leaf spot disease']; closed: ['a photo of a closed green or red cotton boll', 'an unopened cotton boll', 'a closed cotton fruit pod', 'a young cotton boll that has not opened']; open: ['a photo of an open cotton boll with white fluffy cotton', 'a cotton boll bursting with white fibre', 'white cotton lint in an opened boll', 'a ripe open cotton boll']

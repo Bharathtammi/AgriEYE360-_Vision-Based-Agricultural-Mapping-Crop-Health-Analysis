@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Field leaf review</title>
+<style>body{font-family:Arial,sans-serif;margin:16px;background:#f4f4f4}h1{font-size:20px}
+.top{position:sticky;top:0;background:#f4f4f4;padding:8px 0;z-index:2}.grid{display:flex;flex-wrap:wrap;gap:12px}
+.card{background:#fff;border-radius:8px;padding:8px;width:700px;box-shadow:0 1px 3px #0003}
+.pics{display:flex;gap:8px;align-items:center}.pics img{max-width:340px;max-height:340px;background:#000}
+button{margin:2px;padding:6px 10px;border:1px solid #999;border-radius:5px;background:#fff;cursor:pointer}
+button.on{background:#2a6fdb;color:#fff;border-color:#2a6fdb}.done{opacity:.55}</style></head><body>
+<div class="top"><h1>Field leaves: is this leaf DISEASED? (the model's answer is hidden)</h1>
+<div>Left = what the disease model sees. Right = the same leaf in the picture (pink outline).<br>
+<b>1 diseased</b> (clear spots, lesions or holes) &nbsp; <b>2 healthy</b> &nbsp; <b>3 not a leaf</b> &nbsp;
+<b>4 sliver / piece</b> (leaf seen edge-on or only a thin piece) &nbsp; <b>5 can't tell</b>. Click a card, then press 1-5.</div>
+<div><button onclick="dl()"><b>Download answers</b></button> <span id="cnt"></span></div></div>
+<div class="grid" id="g"></div>
+<script>
+const N=300, KEY="leaf_review_2_v1", OPTS=[["diseased","1 diseased"],["healthy","2 healthy"],["not_leaf","3 not a leaf"],["sliver","4 sliver / piece"],["unclear","5 can't tell"]];
+let A={};try{A=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){};document.getElementById("cnt").textContent=Object.keys(A).length+" / "+N+" answered"}
+function set(i,v){A[i]=v;save();draw(i)}
+function draw(i){const c=document.getElementById("c"+i);c.querySelectorAll("button").forEach(b=>b.className=(A[i]&&b.dataset.v==A[i])?"on":"");c.className="card"+(A[i]?" done":"")}
+let cur=0;
+for(let i=0;i<N;i++){const d=document.createElement("div");d.id="c"+i;d.className="card";d.onclick=()=>cur=i;
+d.innerHTML=`<div><b>#${i+1}</b></div><div class="pics"><img loading="lazy" src="crops/${i}.png"><img loading="lazy" src="context/${i}.jpg"></div>`+
+OPTS.map(o=>`<button data-v="${o[0]}" onclick="set(${i},'${o[0]}')">${o[1]}</button>`).join("");
+document.getElementById("g").appendChild(d);draw(i)}
+document.addEventListener("keydown",e=>{const k="12345".indexOf(e.key);if(k>=0){set(cur,OPTS[k][0]);cur=Math.min(cur+1,N-1);document.getElementById("c"+cur).scrollIntoView({block:"center"})}});
+function dl(){const rows=[["id","answer"]];for(let i=0;i<N;i++)rows.push([i,A[i]||"skip"]);
+const b=new Blob([rows.map(r=>r.join(",")).join("\n")],{type:"text/csv"});const a=document.createElement("a");
+a.href=URL.createObjectURL(b);a.download="leaf_review_2_answers.csv";a.click()}
+save();
+</script></body></html>

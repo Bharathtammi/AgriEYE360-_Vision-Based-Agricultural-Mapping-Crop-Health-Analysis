@@ -1,0 +1,23 @@
+THREE-STAGE pipeline on the TEST pictures (boxes right = overlap >= 0.5 with a hand label, right class)
+
+FAIR 12 pictures
+  method                             found right     open   closed  missed  wrong  swapped
+  YOLO11n alone, cut-off 0.25         165/233  71%   24/49   141/184      66    101        2
+  5 detectors + checker >= 0.3        127/233  55%   17/49   110/184     105    232        1
+  5 detectors + checker >= 0.4        118/233  51%   15/49   103/184     115    193        0
+  5 detectors + checker >= 0.5        112/233  48%   15/49    97/184     121    160        0
+  5 detectors + checker >= 0.6        105/233  45%   15/49    90/184     128    135        0
+  5 detectors + checker >= 0.7         95/233  41%   14/49    81/184     138    114        0
+  5 detectors + checker >= 0.8         86/233  37%   12/49    74/184     147     93        0
+
+ALL 16 pictures
+  method                             found right     open   closed  missed  wrong  swapped
+  YOLO11n alone, cut-off 0.25         250/351  71%   24/49   226/302      99    144        2
+  5 detectors + checker >= 0.3        196/351  56%   17/49   179/302     154    314        1
+  5 detectors + checker >= 0.4        185/351  53%   15/49   170/302     166    266        0
+  5 detectors + checker >= 0.5        175/351  50%   15/49   160/302     176    220        0
+  5 detectors + checker >= 0.6        167/351  48%   15/49   152/302     184    187        0
+  5 detectors + checker >= 0.7        151/351  43%   14/49   137/302     200    154        0
+  5 detectors + checker >= 0.8        138/351  39%   12/49   126/302     213    124        0
+
+Stage 3: boxes the checker is unsure about (0.3-0.7) on the fair 12 pictures: 259 (= 22 per picture to check by hand)

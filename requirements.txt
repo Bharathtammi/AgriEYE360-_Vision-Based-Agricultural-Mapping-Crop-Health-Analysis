@@ -1,4 +1,7 @@
-ultralytics
+ultralytics>=8.3.237
 opencv-python
 numpy
 torch
+Pillow
+matplotlib
+# Optional hosted Roboflow inference: inference-sdk

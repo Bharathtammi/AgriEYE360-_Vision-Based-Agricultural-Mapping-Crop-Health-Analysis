@@ -1,0 +1,35 @@
+Labels = after the 17 Dec re-check. 'remove' crops left out. Only 'diseased' counts as diseased;
+colour_cast, other (yellow/dry) and not_leaf all count as not diseased.
+v2 = old model (diseased if p >= 0.5). v2ext = 16 Dec, 4 answers. v2ext2 = this run, 5 answers.
+
+== Test A - v2's own 835 test crops (the 86% test), re-checked labels
+   788 leaves: {'diseased': 150, 'healthy': 497, 'colour_cast': 60, 'not_leaf': 47, 'other': 34}
+   v2     diseased calls right 124/253 = 49% | diseased found 124/150 = 83% | wrong diseased calls by truth: {'healthy': 41, 'colour_cast': 26, 'not_leaf': 40, 'other': 22}
+   v2ext  diseased calls right 76/127 = 60% | diseased found 76/150 = 51% | wrong diseased calls by truth: {'healthy': 17, 'colour_cast': 3, 'not_leaf': 24, 'other': 7}
+   v2ext2 diseased calls right 63/109 = 58% | diseased found 63/150 = 42% | wrong diseased calls by truth: {'healthy': 9, 'colour_cast': 7, 'not_leaf': 22, 'other': 8} | all 5 answers right 572/788
+      diseased     63/150 right, called: {'diseased': 63, 'colour_cast': 13, 'healthy': 68, 'not_leaf': 6}
+      healthy      464/497 right, called: {'healthy': 464, 'colour_cast': 11, 'other': 7, 'diseased': 9, 'not_leaf': 6}
+      colour_cast  33/60 right, called: {'healthy': 15, 'colour_cast': 33, 'diseased': 7, 'not_leaf': 5}
+      not_leaf     8/47 right, called: {'healthy': 9, 'colour_cast': 5, 'diseased': 22, 'other': 3, 'not_leaf': 8}
+      other        4/34 right, called: {'healthy': 19, 'diseased': 8, 'colour_cast': 1, 'not_leaf': 2, 'other': 4}
+
+== Test B - 165 field leaves from review 2 (plant-visits never trained on)
+   155 leaves: {'diseased': 29, 'healthy': 63, 'colour_cast': 11, 'not_leaf': 50, 'other': 2}
+   v2     diseased calls right 29/98 = 30% | diseased found 29/29 = 100% | wrong diseased calls by truth: {'healthy': 28, 'colour_cast': 7, 'not_leaf': 32, 'other': 2}
+   v2ext  diseased calls right 26/45 = 58% | diseased found 26/29 = 90% | wrong diseased calls by truth: {'healthy': 12, 'colour_cast': 3, 'not_leaf': 3, 'other': 1}
+   v2ext2 diseased calls right 23/37 = 62% | diseased found 23/29 = 79% | wrong diseased calls by truth: {'healthy': 8, 'colour_cast': 1, 'not_leaf': 4, 'other': 1} | all 5 answers right 95/155
+      diseased     23/29 right, called: {'diseased': 23, 'healthy': 6}
+      healthy      53/63 right, called: {'healthy': 53, 'colour_cast': 2, 'diseased': 8}
+      colour_cast  8/11 right, called: {'colour_cast': 8, 'healthy': 2, 'diseased': 1}
+      not_leaf     10/50 right, called: {'healthy': 32, 'not_leaf': 10, 'diseased': 4, 'colour_cast': 4}
+      other        1/2 right, called: {'other': 1, 'diseased': 1}
+
+== Test C - new field labels page 1 (review 3), field3 test plant-visits
+   72 leaves: {'healthy': 40, 'colour_cast': 2, 'not_leaf': 19, 'other': 11}
+   v2     diseased calls right 0/14 = 0% | wrong diseased calls by truth: {'healthy': 1, 'colour_cast': 1, 'not_leaf': 7, 'other': 5}
+   v2ext  diseased calls right 0/3 = 0% | wrong diseased calls by truth: {'other': 3}
+   v2ext2 diseased calls right 0/1 = 0% | wrong diseased calls by truth: {'other': 1} | all 5 answers right 46/72
+      healthy      40/40 right, called: {'healthy': 40}
+      colour_cast  1/2 right, called: {'healthy': 1, 'colour_cast': 1}
+      not_leaf     4/19 right, called: {'healthy': 15, 'not_leaf': 4}
+      other        1/11 right, called: {'healthy': 7, 'other': 1, 'diseased': 1, 'colour_cast': 1, 'not_leaf': 1}

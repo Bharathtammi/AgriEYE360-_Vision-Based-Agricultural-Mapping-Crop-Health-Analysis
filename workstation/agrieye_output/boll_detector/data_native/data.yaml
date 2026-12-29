@@ -1,0 +1,6 @@
+# paths are relative to this file's folder
+train: train/images
+val: valid/images
+test: test/images
+nc: 2
+names: ['open_boll', 'closed_boll']

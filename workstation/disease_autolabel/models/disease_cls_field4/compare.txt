@@ -1,0 +1,23 @@
+FIELD TEST: 165 field leaves from plant-visits never trained on: {'diseased': 31, 'healthy': 76, 'not_leaf': 58}
+field4 'other' (dry/dead, yellow no spots) counts as a leaf that is not diseased.
+
+== v2 (active, p>=0.6)
+  'diseased' calls that are diseased : 29/86 = 34%
+  diseased leaves found              : 29/31 = 94%
+  healthy leaves called diseased     : 27/76
+  non-leaves rejected                : 0/58  (called diseased: 30)
+  predictions                        : {'diseased': 86, 'healthy': 79}
+
+== field3
+  'diseased' calls that are diseased : 28/71 = 39%
+  diseased leaves found              : 28/31 = 90%
+  healthy leaves called diseased     : 24/76
+  non-leaves rejected                : 15/58  (called diseased: 19)
+  predictions                        : {'diseased': 71, 'healthy': 73, 'not_leaf': 21}
+
+== field4 (new)
+  'diseased' calls that are diseased : 26/51 = 51%
+  diseased leaves found              : 26/31 = 84%
+  healthy leaves called diseased     : 16/76
+  non-leaves rejected                : 12/58  (called diseased: 9)
+  predictions                        : {'diseased': 51, 'healthy': 90, 'not_leaf': 17, 'other': 7}

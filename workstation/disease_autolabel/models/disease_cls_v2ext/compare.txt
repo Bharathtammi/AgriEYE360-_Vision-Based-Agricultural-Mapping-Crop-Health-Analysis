@@ -1,0 +1,17 @@
+v2 = old model (diseased if p >= 0.5, as in the 86% figure). v2ext = v2 extended to 4 answers.
+'other' = yellow no spots or dry/dead; it is never counted as diseased.
+
+== Test A - v2's own 835 test crops, labels corrected by review 1 (the 86% test)
+   835 leaves: {'diseased': 191, 'healthy': 572, 'not_leaf': 29, 'other': 43}
+   v2     diseased calls right 164/279 = 59% | diseased found 164/191 = 86% | wrong diseased calls by truth: {'healthy': 50, 'not_leaf': 26, 'other': 39}
+   v2ext  diseased calls right 104/143 = 73% | diseased found 104/191 = 54% | wrong diseased calls by truth: {'healthy': 17, 'not_leaf': 14, 'other': 8} | all 4 answers right 660/835
+
+== Test B - 165 field leaves from review 2 (plant-visits never trained on)
+   165 leaves: {'diseased': 31, 'healthy': 76, 'not_leaf': 58}
+   v2     diseased calls right 31/102 = 30% | diseased found 31/31 = 100% | wrong diseased calls by truth: {'healthy': 35, 'not_leaf': 36}
+   v2ext  diseased calls right 27/48 = 56% | diseased found 27/31 = 87% | wrong diseased calls by truth: {'healthy': 15, 'not_leaf': 6} | all 4 answers right 104/165
+
+== Test C - new field labels page 1 (review 3), field3 test plant-visits
+   74 leaves: {'healthy': 41, 'not_leaf': 20, 'other': 13}
+   v2     diseased calls right 0/14 = 0% | wrong diseased calls by truth: {'healthy': 1, 'not_leaf': 7, 'other': 6}
+   v2ext  diseased calls right 0/3 = 0% | wrong diseased calls by truth: {'other': 3} | all 4 answers right 49/74

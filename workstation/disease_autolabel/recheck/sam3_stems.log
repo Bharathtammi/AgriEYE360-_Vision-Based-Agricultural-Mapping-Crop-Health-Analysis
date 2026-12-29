@@ -1,0 +1,17 @@
+C:\AgriEYE\sam3_stems.py:4: SyntaxWarning: invalid escape sequence '\ '
+  SAM 3 ("plant stem", "leaf stalk") runs on every 1440 px view (repo povs\ originals) in 644 px tiles.
+WARNING 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+Ultralytics 8.4.202  Python-3.12.10 torch-2.11.0+cu128 CUDA:0 (NVIDIA GeForce RTX 5060 Laptop GPU, 8124MiB)
+10/120 views  35s
+20/120 views  52s
+30/120 views  68s
+40/120 views  85s
+50/120 views  102s
+60/120 views  118s
+70/120 views  135s
+80/120 views  152s
+90/120 views  168s
+100/120 views  185s
+110/120 views  202s
+120/120 views  219s
+done 120 views in 219s; outlines 5085, >=0.5 on stem: 8; re-check crops matched 836, suggested not_leaf 2

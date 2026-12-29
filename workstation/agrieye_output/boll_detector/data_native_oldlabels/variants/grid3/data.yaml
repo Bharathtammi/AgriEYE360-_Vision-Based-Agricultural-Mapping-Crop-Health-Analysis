@@ -1,0 +1,5 @@
+path: C:/AgriEYE/agrieye_output/boll_detector/data_native_oldlabels/variants/grid3
+train: train/images
+val: valid/images
+nc: 2
+names: ['open_boll', 'closed_boll']

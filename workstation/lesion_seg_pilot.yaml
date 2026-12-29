@@ -1,0 +1,16 @@
+# Proposed settings only. Supply data.yaml after reviewed train and val exports.
+task: segment
+mode: train
+model: C:/AgriEYE/__pycache__/yolo11n-seg.pt
+project: C:/AgriEYE/disease_autolabel/experiments
+name: lesion_seg_pilot
+exist_ok: false
+imgsz: 640
+epochs: 100
+patience: 15
+batch: 4
+device: 0
+workers: 2
+seed: 0
+mask_ratio: 2
+mosaic: 0.0

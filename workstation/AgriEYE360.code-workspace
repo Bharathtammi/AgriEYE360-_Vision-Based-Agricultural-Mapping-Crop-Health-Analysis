@@ -1,0 +1,156 @@
+{
+	// AgriEYE 360 workspace (15 Dec 2026). Open: double-click this file, or File > Open Workspace from File...
+	// Workflow map: WORKFLOW.md (Ctrl+K V for the preview). Run steps: Terminal > Run Task...
+	"folders": [
+		{ "name": "AgriEYE (work: scripts, docs)", "path": "." },
+		{ "name": "Pipeline scripts (GitHub repo)", "path": "repo/pipeline" },
+		{ "name": "Boll detector (data, runs, scores)", "path": "agrieye_output/boll_detector" },
+		{ "name": "Training graphs", "path": "agrieye_output/training_graphs" },
+		{ "name": "Leaf + disease models", "path": "disease_autolabel" },
+		{ "name": "GitHub repo (all)", "path": "repo" }
+	],
+	"settings": {
+		"python.defaultInterpreterPath": "C:\\AgriEYE\\.venv\\Scripts\\python.exe",
+		"python.terminal.activateEnvironment": true,
+		"terminal.integrated.defaultProfile.windows": "Command Prompt",
+		"terminal.integrated.cwd": "C:\\AgriEYE",
+		"files.exclude": {
+			"**/__pycache__": true,
+			"**/.venv": true,
+			"**/*.whl": true,
+			"**/.git": true
+		},
+		"search.exclude": {
+			"**/.venv": true,
+			"**/variants": true,
+			"**/*.jsonl": true
+		},
+		"files.watcherExclude": {
+			"**/.venv/**": true,
+			"**/variants/**": true,
+			"**/runs/**/weights/**": true,
+			"**/repo/data/**": true
+		},
+		"workbench.startupEditor": "none",
+		"markdown.preview.breaks": false
+	},
+	"extensions": {
+		"recommendations": [
+			"ms-python.python",
+			"bierner.markdown-mermaid",
+			"mechatroner.rainbow-csv",
+			"tomoki1207.pdf"
+		]
+	},
+	"tasks": {
+		"version": "2.0.0",
+		"options": { "cwd": "C:\\AgriEYE" },
+		"tasks": [
+			{
+				"label": "Open workflow map",
+				"type": "process",
+				"command": "${execPath}",
+				"args": ["--reuse-window", "C:\\AgriEYE\\WORKFLOW.md"],
+				"presentation": { "reveal": "never" },
+				"problemMatcher": []
+			},
+			{
+				"label": "Check: python processes running (before training)",
+				"type": "process",
+				"command": "tasklist",
+				"args": ["/FI", "IMAGENAME eq python.exe"],
+				"problemMatcher": []
+			},
+			{
+				"label": "Check: GPU (nvidia-smi)",
+				"type": "process",
+				"command": "nvidia-smi",
+				"problemMatcher": []
+			},
+			{
+				"label": "Bolls: train a model",
+				"detail": "train_visit.py run on data_native (3x3 grid, 800 px). Plug the laptop in first.",
+				"type": "process",
+				"command": "C:\\AgriEYE\\.venv\\Scripts\\python.exe",
+				"args": ["C:\\AgriEYE\\train_visit.py", "run", "--folder", "${input:folder}", "--name", "${input:runName}",
+					"--epochs", "${input:epochs}", "--grid", "3", "--model", "${input:model}", "--batch", "${input:batch}"],
+				"problemMatcher": []
+			},
+			{
+				"label": "Bolls: resume training",
+				"detail": "Continue an interrupted run (same name and options as before).",
+				"type": "process",
+				"command": "C:\\AgriEYE\\.venv\\Scripts\\python.exe",
+				"args": ["C:\\AgriEYE\\train_visit.py", "run", "--folder", "${input:folder}", "--name", "${input:runName}",
+					"--epochs", "${input:epochs}", "--grid", "3", "--model", "${input:model}", "--batch", "${input:batch}", "--resume"],
+				"problemMatcher": []
+			},
+			{
+				"label": "Bolls: score all models",
+				"detail": "Strict mAP / P / R on test + valid -> data_native\\scores.txt",
+				"type": "process",
+				"command": "C:\\AgriEYE\\.venv\\Scripts\\python.exe",
+				"args": ["C:\\AgriEYE\\train_visit.py", "score", "--folder", "data_native"],
+				"problemMatcher": []
+			},
+			{
+				"label": "Bolls: near-boll scores",
+				"detail": "Pipeline counting rule -> data_native\\scores_near_bolls.txt",
+				"type": "process",
+				"command": "C:\\AgriEYE\\.venv\\Scripts\\python.exe",
+				"args": ["C:\\AgriEYE\\score_near_bolls.py"],
+				"problemMatcher": []
+			},
+			{
+				"label": "Charts: near-boll chart",
+				"detail": "data_native\\near_bolls_chart.png (numbers are typed in plot_near_bolls.py)",
+				"type": "process",
+				"command": "C:\\AgriEYE\\.venv\\Scripts\\python.exe",
+				"args": ["C:\\AgriEYE\\plot_near_bolls.py"],
+				"problemMatcher": []
+			},
+			{
+				"label": "Charts: training graphs (per epoch)",
+				"detail": "agrieye_output\\training_graphs\\",
+				"type": "process",
+				"command": "C:\\AgriEYE\\.venv\\Scripts\\python.exe",
+				"args": ["C:\\AgriEYE\\make_training_graphs.py"],
+				"problemMatcher": []
+			},
+			{
+				"label": "Bolls: score + charts (all in order)",
+				"dependsOrder": "sequence",
+				"dependsOn": ["Bolls: score all models", "Bolls: near-boll scores", "Charts: near-boll chart", "Charts: training graphs (per epoch)"],
+				"problemMatcher": []
+			},
+			{
+				"label": "Disease: train field3 classifier",
+				"type": "process",
+				"command": "C:\\AgriEYE\\.venv\\Scripts\\python.exe",
+				"args": ["C:\\AgriEYE\\train_disease_field3.py"],
+				"problemMatcher": []
+			},
+			{
+				"label": "GitHub: pull latest",
+				"type": "process",
+				"command": "git",
+				"args": ["-C", "C:\\AgriEYE\\repo", "pull", "--ff-only"],
+				"problemMatcher": []
+			},
+			{
+				"label": "GitHub: show what changed",
+				"type": "process",
+				"command": "git",
+				"args": ["-C", "C:\\AgriEYE\\repo", "status", "--short"],
+				"problemMatcher": []
+			}
+		],
+		"inputs": [
+			{ "id": "folder", "type": "pickString", "description": "Dataset folder", "options": ["data_native", "data_native_oldlabels"], "default": "data_native" },
+			{ "id": "runName", "type": "promptString", "description": "Run name (new folder in runs\\)", "default": "y11_new80" },
+			{ "id": "model", "type": "pickString", "description": "Model", "options": ["yolo11n.pt", "yolo11s.pt", "yolo11m.pt", "yolo26n.pt", "yolo26m.pt"], "default": "yolo11n.pt" },
+			{ "id": "epochs", "type": "promptString", "description": "Epochs", "default": "80" },
+			{ "id": "batch", "type": "pickString", "description": "Batch size", "options": ["4", "8", "16"], "default": "4" }
+		]
+	}
+}

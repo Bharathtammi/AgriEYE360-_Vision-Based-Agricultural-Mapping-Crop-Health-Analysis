@@ -1,0 +1,4 @@
+v2ext with diseased cut-off 0.4 (chosen on val leaves, not on the tests)
+A_old835: diseased calls right 105/141 = 74% | found 105/191 = 55% | wrong calls by truth {'healthy': 15, 'not_leaf': 14, 'other': 7}
+B_field165: diseased calls right 26/45 = 58% | found 26/31 = 84% | wrong calls by truth {'healthy': 14, 'not_leaf': 5}
+C_page1: diseased calls right 0/3 = 0% | wrong calls by truth {'other': 3}

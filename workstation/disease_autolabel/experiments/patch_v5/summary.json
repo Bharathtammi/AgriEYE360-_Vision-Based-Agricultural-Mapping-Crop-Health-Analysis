@@ -1,0 +1,67 @@
+{
+  "saved": {
+    "baseline": {
+      "fp": 7,
+      "tn": 90,
+      "tp": 15,
+      "fn": 10,
+      "mild": 0
+    },
+    "any_vote": {
+      "fp": 31,
+      "tn": 66,
+      "tp": 20,
+      "fn": 5,
+      "mild": 1
+    },
+    "rescue": {
+      "fp": 14,
+      "tn": 83,
+      "tp": 18,
+      "fn": 7,
+      "mild": 0
+    }
+  },
+  "native": {
+    "baseline": {
+      "fn": 7,
+      "tp": 1,
+      "tn": 21,
+      "mild": 0
+    },
+    "any_vote": {
+      "tp": 5,
+      "fn": 3,
+      "tn": 19,
+      "fp": 2,
+      "mild": 2
+    },
+    "rescue": {
+      "tp": 5,
+      "fn": 3,
+      "tn": 21,
+      "mild": 2
+    }
+  },
+  "matched_saved": {
+    "baseline": {
+      "fn": 7,
+      "tp": 1,
+      "tn": 21,
+      "mild": 0
+    },
+    "any_vote": {
+      "fn": 4,
+      "tp": 4,
+      "tn": 20,
+      "fp": 1,
+      "mild": 1
+    },
+    "rescue": {
+      "fn": 5,
+      "tp": 3,
+      "tn": 21,
+      "mild": 0
+    }
+  }
+}

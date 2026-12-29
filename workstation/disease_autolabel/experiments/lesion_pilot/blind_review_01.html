@@ -1,0 +1,149 @@
+<!doctype html><meta charset=utf-8><title>AgriEYE | Lesion review</title>
+<style>body{background:#102a26;color:#faf7eb;font:16px system-ui;max-width:960px;margin:2em auto}button{background:#d8f499;color:#14362b;border:none;padding:10px 14px;border-radius:6px;font-weight:bold;margin:3px}canvas{display:block;margin:12px auto;cursor:crosshair;max-width:100%;max-height:55vh}p{line-height:1.5}strong{color:#d8f499}</style>
+<h2>AgriEYE360 &nbsp; / &nbsp; Blind review &middot; saved answers loaded</h2>
+<p>Mark each spot separately. Use Polygon for irregular boundaries. Save only after tracing all lesions. Mark clear leaves explicitly. Skip ambiguous crops. Export before closing.</p>
+<label>Jump to crop <select id="jump" onchange="move(Number(this.value)-i);this.value=i"><option value="0">5</option><option value="1">14</option><option value="2">40</option><option value="3">60</option><option value="4">82</option><option value="5">83</option><option value="6">89</option><option value="7">116</option><option value="8">121</option><option value="9">126</option><option value="10">134</option><option value="11">137</option><option value="12">139</option><option value="13">174</option><option value="14">179</option><option value="15">184</option><option value="16">189</option><option value="17">192</option><option value="18">209</option><option value="19">214</option><option value="20">219</option><option value="21">225</option><option value="22">229</option><option value="23">278</option><option value="24">284</option></select></label> <strong id="info"></strong><br>
+<button id="guide" disabled onclick="showHeat=!showHeat;draw()">Show heatmap</button>
+<button onclick="nextPending()">Next unreviewed</button>
+<span id="note"></span>
+<div style="padding:6px;background:#183c36">
+<label>Tool <select id="tool" style="padding:8px;font-size:16px"><option value="oval">Oval spot</option><option value="points">Polygon</option><option value="edit">Move points</option><option value="pan">Pan</option></select></label>
+<label>Zoom <select id="zoom" style="padding:8px;font-size:16px" onchange="resizeView()"><option value="1">Fit</option><option value="2">2x</option><option value="4">4x</option><option value="6">6x</option></select></label>
+<button onclick="clearCurrent()">Clear current outline</button>
+<div>Oval spot: drag from one corner of a spot to the opposite corner. Release to close. Polygon: click as close as needed, then Close outline. Scroll or use Pan when zoomed.</div></div>
+<div id="viewport" style="overflow:auto;max-height:55vh;background:black"><canvas id="cv" style="max-width:none;max-height:none;margin:0 auto"></canvas></div>
+<div id="draftbar" hidden>
+<span id="draftinfo"></span>
+<button onclick="reviewDraft('accept')">Accept outline</button>
+<button onclick="reviewDraft('edit')">Edit points</button>
+<button onclick="reviewDraft('reject')">Reject</button>
+<button onclick="reviewDraft('clear')">Dismiss remaining</button>
+<br>Pink is a suggestion. Check against the original. When editing, drag points and click Close outline.
+</div>
+<button onclick="undo()">Undo point / outline</button><button onclick="closePoly()">Close outline</button>
+<button onclick="save('positive')">Save lesions</button><button onclick="save('negative')">No lesions</button><button onclick="save('skip')">Skip</button>
+<p><button onclick="move(-1)">Previous</button><button onclick="move(1)">Next</button>
+<button onclick="downloadFile()">Export reviews</button> Restore <input type=file accept=".json" onchange="restore(this)"></p>
+<p>Reference only. The pink line marks the leaf boundary. Draw lesions on the canvas above. Export includes earlier training responses.</p>
+<img id="context" alt="Field context" style="max-width:40%"><img id="native" alt="Higher-resolution crop" style="max-width:58%;max-height:440px"><script>
+const rows=[{"uid": "5", "split": "val", "sha256": "19508bd709f70c29a44a557d80404b4dac6bc66742473a187e1530220d043344", "coverage": 0, "drafts": [], "native": true}, {"uid": "14", "split": "val", "sha256": "821eb245d8fe148f99e592a4ebaa9a9e70025c2f729297fdd74ea581f22bb049", "coverage": 0, "drafts": [], "native": true}, {"uid": "40", "split": "val", "sha256": "93b7a5a7d0f138cee01d4c7caa4f08da83cd0d65cfd3e843a80df18e849d4101", "coverage": 0, "drafts": [], "native": true}, {"uid": "60", "split": "val", "sha256": "9d5446cbfdb665468ac745675caeea036acf6226dd21e02b7ec947b4b0f9f574", "coverage": 0, "drafts": [], "native": true}, {"uid": "82", "split": "val", "sha256": "c5a7eeb36c0ed36b771dfa4a6805df1aa1367b5a6cc1d2675df819779f75298f", "coverage": 0, "drafts": [], "native": true}, {"uid": "83", "split": "val", "sha256": "6833d17a8adc7431c7f732d986ea513cf55a74d2231d95018352724115653afe", "coverage": 0, "drafts": [], "native": true}, {"uid": "89", "split": "val", "sha256": "f1fd0912f4da7028731ef9baf0862e369fdba30106b0977094d1abd69ace9762", "coverage": 0, "drafts": [], "native": true}, {"uid": "116", "split": "val", "sha256": "bf6061a36cec58657db31662b03387f7afa166145b189e27cd29bc55fba29ef4", "coverage": 0, "drafts": [], "native": true}, {"uid": "121", "split": "val", "sha256": "4257b47d362de6794bd974d873a0ff70ea23976be3a7a8266689a220562247f1", "coverage": 0, "drafts": [], "native": true}, {"uid": "126", "split": "val", "sha256": "3d5161910f8b523fafcd00489c584baf42bf13422d9617efdbba964317ccfd88", "coverage": 0, "drafts": [], "native": true}, {"uid": "134", "split": "val", "sha256": "563762d481ed12cb4d6786fc088622eb0b28a0e1b3a14ac18550e5c1c5b9298d", "coverage": 0, "drafts": [], "native": true}, {"uid": "137", "split": "val", "sha256": "e5b164a31d114b3976668d495578a7839109185f6179352b6fcb806cc868656b", "coverage": 0, "drafts": [], "native": true}, {"uid": "139", "split": "val", "sha256": "f2de9566291d48cf7e9f96723618590316f8f70e55aa8ba34756cd1a61a9b5a4", "coverage": 0, "drafts": [], "native": true}, {"uid": "174", "split": "val", "sha256": "4437dd29ad4dc6371efc77393b8804f5e6d72092a6102337bc70539b0f6e6475", "coverage": 0, "drafts": [], "native": true}, {"uid": "179", "split": "val", "sha256": "48f1b00b4cb855dac66bde34c7c579fb9c754b0d57e11804cf38ad883877bdde", "coverage": 0, "drafts": [], "native": true}, {"uid": "184", "split": "val", "sha256": "4a2d618d824787a41a1b76bdba16c80aa3b186bc4e9159b6af722a446862b8ad", "coverage": 0, "drafts": [], "native": false}, {"uid": "189", "split": "val", "sha256": "239a2aaa1689698546a3fa017c67dd79827fc0ea6ec7789a375a4177066542b0", "coverage": 0, "drafts": [], "native": true}, {"uid": "192", "split": "val", "sha256": "1119659ba6b121a03c46ed617d07aa47ca739670184cb5f085ca1be4fb24800e", "coverage": 0, "drafts": [], "native": true}, {"uid": "209", "split": "val", "sha256": "9b909028196c874376441e480b4f3b7f043316b570dbc19f709930f191d90691", "coverage": 0, "drafts": [], "native": true}, {"uid": "214", "split": "val", "sha256": "96a47899b526ae56c7f63c9bd6cb7945f1065e2f3cb59a8b6f42c61f6bd8e0e2", "coverage": 0, "drafts": [], "native": true}, {"uid": "219", "split": "val", "sha256": "11332c5b9773ab6327a5528bc0f80399adabfc0105f2d16b40652dc16a331180", "coverage": 0, "drafts": [], "native": true}, {"uid": "225", "split": "val", "sha256": "b824faa9471699722b1bbbbc46e44a7ead403b416b4aed1cee2443fdafe0460a", "coverage": 0, "drafts": [], "native": true}, {"uid": "229", "split": "val", "sha256": "1102a524aa19bc1231bf63b149c053be2abf3b87f4e1f6316def7d65c0e10f30", "coverage": 0, "drafts": [], "native": true}, {"uid": "278", "split": "val", "sha256": "45c77e6af3e38c82be11e28a6d913157032ffc6e1b627756b3b99ca0b087d4c8", "coverage": 0, "drafts": [], "native": true}, {"uid": "284", "split": "val", "sha256": "475d7217e99282991eebc39340192906930248cfdcdfb56d78132140e1a0bf1d", "coverage": 0, "drafts": [], "native": true}], cv=document.querySelector('canvas'), ctx=cv.getContext('2d'), info=document.querySelector('#info');
+let i=0, answers={"14": {"hash": "821eb245d8fe148f99e592a4ebaa9a9e70025c2f729297fdd74ea581f22bb049", "state": "negative", "polys": []}, "40": {"hash": "93b7a5a7d0f138cee01d4c7caa4f08da83cd0d65cfd3e843a80df18e849d4101", "state": "negative", "polys": []}, "41": {"hash": "a9dbd36e0ad5298326fa6f298af770592c83a8cc787613201b3ec29dad46a0e3", "state": "skip", "polys": []}, "60": {"hash": "9d5446cbfdb665468ac745675caeea036acf6226dd21e02b7ec947b4b0f9f574", "state": "negative", "polys": []}, "82": {"hash": "c5a7eeb36c0ed36b771dfa4a6805df1aa1367b5a6cc1d2675df819779f75298f", "state": "negative", "polys": []}, "83": {"hash": "6833d17a8adc7431c7f732d986ea513cf55a74d2231d95018352724115653afe", "state": "negative", "polys": []}, "89": {"hash": "f1fd0912f4da7028731ef9baf0862e369fdba30106b0977094d1abd69ace9762", "state": "negative", "polys": []}, "116": {"hash": "bf6061a36cec58657db31662b03387f7afa166145b189e27cd29bc55fba29ef4", "state": "negative", "polys": []}, "121": {"hash": "4257b47d362de6794bd974d873a0ff70ea23976be3a7a8266689a220562247f1", "state": "negative", "polys": []}, "126": {"hash": "3d5161910f8b523fafcd00489c584baf42bf13422d9617efdbba964317ccfd88", "state": "negative", "polys": []}, "134": {"hash": "563762d481ed12cb4d6786fc088622eb0b28a0e1b3a14ac18550e5c1c5b9298d", "state": "negative", "polys": []}, "137": {"hash": "e5b164a31d114b3976668d495578a7839109185f6179352b6fcb806cc868656b", "state": "negative", "polys": []}, "139": {"hash": "f2de9566291d48cf7e9f96723618590316f8f70e55aa8ba34756cd1a61a9b5a4", "state": "negative", "polys": []}, "151": {"hash": "7a67ff59d836d8fe4a005a48a55c66e6588e7af567fbcc05243154474f308944", "state": "skip", "polys": []}, "174": {"hash": "4437dd29ad4dc6371efc77393b8804f5e6d72092a6102337bc70539b0f6e6475", "state": "negative", "polys": []}, "179": {"hash": "48f1b00b4cb855dac66bde34c7c579fb9c754b0d57e11804cf38ad883877bdde", "state": "negative", "polys": []}, "184": {"hash": "4a2d618d824787a41a1b76bdba16c80aa3b186bc4e9159b6af722a446862b8ad", "state": "negative", "polys": []}, "189": {"hash": "239a2aaa1689698546a3fa017c67dd79827fc0ea6ec7789a375a4177066542b0", "state": "negative", "polys": []}, "192": {"hash": "1119659ba6b121a03c46ed617d07aa47ca739670184cb5f085ca1be4fb24800e", "state": "negative", "polys": []}, "202": {"hash": "4cf5381f281a678eabd1923ec477b311b91f8f3cf996d5a2c829a5d9dbb4d6c9", "state": "negative", "polys": []}, "205": {"hash": "3f3adf0b512e0dc9d3026f6d0a4422a13c621ac567bd1aff2912fef722bb178d", "state": "negative", "polys": []}, "209": {"hash": "9b909028196c874376441e480b4f3b7f043316b570dbc19f709930f191d90691", "state": "negative", "polys": []}, "214": {"hash": "96a47899b526ae56c7f63c9bd6cb7945f1065e2f3cb59a8b6f42c61f6bd8e0e2", "state": "negative", "polys": []}, "219": {"hash": "11332c5b9773ab6327a5528bc0f80399adabfc0105f2d16b40652dc16a331180", "state": "negative", "polys": []}, "225": {"hash": "b824faa9471699722b1bbbbc46e44a7ead403b416b4aed1cee2443fdafe0460a", "state": "negative", "polys": []}, "226": {"hash": "9230c8e3e9da0b947df21b35920710f91e0529dcb7ad32b17e805d8a7161e35e", "state": "negative", "polys": []}, "229": {"hash": "1102a524aa19bc1231bf63b149c053be2abf3b87f4e1f6316def7d65c0e10f30", "state": "negative", "polys": []}, "233": {"hash": "3f24f348026445cbea3481c19774815c40455f8dc6ead3fac928ad36cf2c3b82", "state": "negative", "polys": []}, "257": {"hash": "63ac5747eabe5064167c04a94e537b9e97695ef690712d059b11e60d6011e96e", "state": "negative", "polys": []}, "278": {"hash": "45c77e6af3e38c82be11e28a6d913157032ffc6e1b627756b3b99ca0b087d4c8", "state": "negative", "polys": []}}, poly=[], polys=[], img, dirty=false, key='agrieye-blind-review-01';
+try{answers=JSON.parse(localStorage.getItem(key)||JSON.stringify(answers))}catch{}
+const guide=document.querySelector('#guide'),note=document.querySelector('#note');
+let heat,showHeat=false;
+let drafts=[],drag=-1;
+const bar=document.querySelector('#draftbar');
+function reviewDraft(action){
+ if(poly.length)return alert('Close or undo your current outline first.');
+ if(!drafts.length)return;
+ const p=drafts.shift();
+ if(action==='clear')drafts=[];
+ if(action==='accept')polys.push(p);
+ if(action==='edit'){poly=p;tool.value='edit'}
+ showHeat=false;dirty=true;draw()
+}
+function nextPending(){
+ for(let n=1;n<=rows.length;n++){
+   const j=(i+n)%rows.length;
+   if(!answers[rows[j].uid])return move(j-i)
+ }
+ alert('All crops visited. Export your reviews.')
+}
+function draw(){
+ const r=rows[i];
+ info.textContent=(i+1)+' / '+rows.length+'    |    Crop '+r.uid+'    |    '+(dirty?'Unsaved':answers[r.uid]?.state||'Unreviewed')+'    |    '+polys.length+' outlines';
+ if(!img.naturalWidth)return;
+ info.textContent+=' | '+('Blind validation')+' | '+rows.filter(r=>answers[r.uid]).length+' visited';
+ bar.hidden=!drafts.length;
+ document.querySelector('#draftinfo').textContent=drafts.length+' drafts left';
+ guide.textContent=showHeat?'Show original':'Show heatmap';
+ ctx.drawImage(showHeat&&heat?.naturalWidth?heat:img,0,0,cv.width,cv.height);
+ for(const p of [...polys,poly,preview,...drafts.slice(0,1)]){
+ ctx.strokeStyle=p===drafts[0]?'#ff46b8':p===poly?'#ffcc42':'#22efff';ctx.lineWidth=2;ctx.beginPath();
+ for(const [x,y] of p){ctx.lineTo(x*cv.width,y*cv.height);ctx.fillStyle=ctx.strokeStyle;if(p===poly)ctx.fillRect(x*cv.width-1,y*cv.height-1,2,2)}
+ if(p!==poly)ctx.closePath();ctx.stroke()}
+}
+function move(n){
+ if(dirty&&!confirm('Discard unsaved outlines?'))return;
+ i=Math.max(0,Math.min(rows.length-1,i+n));dirty=false;poly=[];polys=structuredClone(answers[rows[i].uid]?.polys||[]);
+ img=new Image();img.onload=()=>{zoom.value="1";resizeView();viewport.scrollTop=viewport.scrollLeft=0};
+ showHeat=false;heat=null;guide.disabled=true;
+ const r=rows[i];
+ document.querySelector('#jump').value=i;
+ document.querySelector('#context').src='../../field_labels/context/'+r.uid+'.jpg';
+ const ref=document.querySelector('#native');ref.hidden=!r.native;
+ if(r.native)ref.src='../visibility_v1/r3_'+r.uid+'_0.png';
+ drafts=answers[r.uid]?[]:structuredClone(r.drafts);drag=-1;
+ note.textContent=r.split==='val'?'Blind validation. No model suggestions.':'No reliable interior patches.';
+ if(r.split==='train'&&r.coverage){
+   const tile=new Image();heat=tile;
+   tile.onload=()=>{if(heat===tile){guide.disabled=false;note.textContent=Math.round(r.coverage*100)+'% of leaf scored. Blue to red = low to high confidence. Trace visible spots only.'}};
+   tile.onerror=()=>{if(heat===tile)note.textContent='Heatmap unavailable.'};
+   tile.src='guidance/'+r.uid+'.png'
+ }
+ img.src='../../field_labels/crops/'+r.uid+'.png'
+}
+cv.style.touchAction='none';
+function point(e){const b=cv.getBoundingClientRect();return [(e.clientX-b.left)/b.width,(e.clientY-b.top)/b.height].map(v=>Math.max(0,Math.min(1,v)))}
+const tool=document.querySelector('#tool'), zoom=document.querySelector('#zoom'),viewport=document.querySelector('#viewport');
+let anchor=null,pan=null,preview=[],active=null;
+function resizeView(){
+ if(!img.naturalWidth)return;
+ const k=Math.min(900/img.width,viewport.clientWidth/img.width,innerHeight*.53/img.height)*Number(zoom.value);
+ cv.width=Math.max(1,Math.round(img.width*k));cv.height=Math.max(1,Math.round(img.height*k));draw()
+}
+function clearCurrent(){if(poly.length){poly=[];dirty=true;draw()}}
+function oval(a,b){
+ const cx=(a[0]+b[0])/2,cy=(a[1]+b[1])/2;
+ return Array.from({length:24},(_,k)=>[cx+Math.abs(a[0]-b[0])/2*Math.cos(k*Math.PI/12),cy+Math.abs(a[1]-b[1])/2*Math.sin(k*Math.PI/12)].map(v=>Math.min(1,Math.max(0,v))))
+}
+cv.onpointerdown=e=>{
+ if(!img.naturalWidth||e.button!==0||active!==null)return;
+ const p=point(e),b=cv.getBoundingClientRect();
+ drag=-1;
+ if(tool.value==='pan')pan=[e.clientX+viewport.scrollLeft,e.clientY+viewport.scrollTop];
+ else if(tool.value==='oval'){
+   if(poly.length)return alert('Close or clear the current polygon first.');
+   anchor=p;
+ }else if(tool.value==='edit'){
+   let distance=12;
+   poly.forEach(([x,y],k)=>{const d=Math.hypot((p[0]-x)*b.width,(p[1]-y)*b.height);if(d<distance){drag=k;distance=d}});
+   if(drag<0)return;
+ }else{
+   if(poly.some(([x,y])=>x===p[0]&&y===p[1]))return;
+   poly.push(p);dirty=true;
+ }
+ active=e.pointerId;cv.setPointerCapture(active);draw()
+};
+cv.onpointermove=e=>{
+ if(e.pointerId!==active)return;
+ if(pan){viewport.scrollLeft=pan[0]-e.clientX;viewport.scrollTop=pan[1]-e.clientY;return}
+ if(anchor)preview=oval(anchor,point(e));
+ if(drag>=0){poly[drag]=point(e);dirty=true}
+ draw()
+};
+function finish(e){
+ if(e.pointerId!==active)return;
+ if(anchor&&e.type==='pointerup'){
+   const p=point(e);
+   if(Math.abs(p[0]-anchor[0])*cv.width>=1&&Math.abs(p[1]-anchor[1])*cv.height>=1){
+     polys.push(oval(anchor,p));dirty=true;
+   }
+ }
+ active=null;drag=-1;anchor=pan=null;preview=[];draw()
+}
+cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=finish;
+function undo(){if(poly.length)poly.pop();else if(polys.length){if(tool.value==="oval")polys.pop();else{poly=polys.pop();tool.value="edit"}}dirty=true;draw()}
+function closePoly(){if(poly.length<3)return alert('Use at least three points.');polys.push(poly);poly=[];dirty=true;draw()}
+function save(state){
+ if(drafts.length&&state!=='skip')return alert('Review or dismiss the remaining suggestions first.');
+ if(!img.naturalWidth)return alert('Wait for the crop to load.');
+ if(poly.length||((state==='positive')!==Boolean(polys.length)))return alert('Close all outlines for a positive crop, or undo them for a negative or skipped crop.');
+ let r=rows[i];answers[r.uid]={hash:r.sha256,state,polys};dirty=false;
+ try{localStorage.setItem(key,JSON.stringify(answers))}catch{alert('Local saving unavailable. Export reviews to keep them.')}
+ if(i===rows.length-1){alert('End of validation batch. Export reviews to keep a copy.');move(0)}else move(1)
+}
+function downloadFile(){if(dirty)return alert('Save or discard current edits first.');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(answers)],{type:'application/json'}));a.download='lesion_reviews_revised.json';a.click()}
+async function restore(el){let data=JSON.parse(await el.files[0].text());if(Object.keys(data).some(k=>!rows.some(r=>r.uid===k&&r.sha256===data[k].hash)&&answers[k]?.hash!==data[k].hash))return alert('Different dataset');if(confirm('Replace current session with this export?')){answers=data;dirty=false;try{localStorage.setItem(key,JSON.stringify(answers))}catch{alert('Local saving unavailable. Keep your export.')}move(0)}}
+move(0)
+</script>

@@ -1,0 +1,4 @@
+path: C:/AgriEYE/disease_autolabel/experiments/lesion_pilot_snapshot03
+train: images/train
+val: images/val
+names: [lesion]

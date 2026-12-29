@@ -1,0 +1,15 @@
+FIELD TEST: 165 field leaves from plant-visits never trained on: {'diseased': 31, 'healthy': 76, 'not_leaf': 58}
+
+== v2 (now, p>=0.6)
+  'diseased' calls that are diseased : 29/86 = 34%
+  diseased leaves found              : 29/31 = 94%
+  non-leaves rejected                : 0/58  (called diseased: 30)
+  real leaves kept as leaves         : 107/107
+  all 3 answers right                : 78/165
+
+== field3 (new)
+  'diseased' calls that are diseased : 28/71 = 39%
+  diseased leaves found              : 28/31 = 90%
+  non-leaves rejected                : 15/58  (called diseased: 19)
+  real leaves kept as leaves         : 101/107
+  all 3 answers right                : 89/165

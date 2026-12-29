@@ -1,0 +1,65 @@
+AgriEYE 360 - RTX 5060 bundle
+=============================
+
+Copy this whole to_5060 folder's CONTENTS into C:\AgriEYE on the RTX 5060 device,
+so that you get C:\AgriEYE\train_visit.py, C:\AgriEYE\wheels\, C:\AgriEYE\agrieye_output\ ...
+
+Run every command in cmd, one line at a time.
+
+
+1. Python environment (Python 3.12, 64-bit)
+-------------------------------------------
+py -3.12 -m venv C:\AgriEYE\.venv
+
+C:\AgriEYE\.venv\Scripts\python.exe -c "import sys, platform; print(sys.version, platform.architecture()[0])"
+   -> must show 3.12.x and 64bit
+
+
+2. Install PyTorch (GPU) + Ultralytics from the wheels folder - no internet needed
+---------------------------------------------------------------------------------
+C:\AgriEYE\.venv\Scripts\python.exe -m pip --isolated install --no-index --find-links C:\AgriEYE\wheels torch torchvision
+
+C:\AgriEYE\.venv\Scripts\python.exe -m pip --isolated install --no-index --find-links C:\AgriEYE\wheels ultralytics==8.4.202 requests
+
+
+3. Check the GPU
+----------------
+C:\AgriEYE\.venv\Scripts\python.exe -c "import torch; print(torch.__version__, torch.cuda.is_available(), torch.cuda.get_device_name(0))"
+   -> must print  2.x.x+cu128 True NVIDIA GeForce RTX 5060
+
+C:\AgriEYE\.venv\Scripts\yolo.exe checks
+
+
+4. Check the data copied completely
+-----------------------------------
+dir /b "C:\AgriEYE\agrieye_output\boll_detector\data_native\train\images" | find /c /v ""
+   -> 112
+dir /b "C:\AgriEYE\disease_autolabel\dataset_cls_field3\train\diseased" | find /c /v ""
+   -> 1186
+dir /b "C:\AgriEYE\disease_autolabel\field3_test\diseased" | find /c /v ""
+   -> 31
+
+
+5. Test that the scripts run (no training)
+------------------------------------------
+cd /d C:\AgriEYE
+C:\AgriEYE\.venv\Scripts\python.exe train_disease_field3.py compare
+   -> v2  'diseased' calls that are diseased : 29/86 = 34%
+   -> field3 'diseased' calls that are diseased : 28/71 = 39%
+
+
+What is in this bundle
+----------------------
+agrieye_output\boll_detector\data_native\   boll images + CLEANED labels (13 Dec 2026), train / valid / test
+agrieye_output\boll_detector\boll_det\      y11 boll detector in use (weights\best.pt)
+disease_autolabel\dataset_cls_field3\       leaf disease training set (diseased / healthy / not_leaf)
+disease_autolabel\field3_test\              165 field-judged test leaves
+disease_autolabel\models\                   leaf_seg, disease_cls (v2, in use), disease_cls_field3 (new)
+agrieye_output\training_graphs\             training graphs
+*.py                                        training / scoring scripts (paths are relative to this folder)
+yolo11n.pt, yolo26n.pt, __pycache__\*.pt    starting weights
+wheels\                                     PyTorch cu128 + Ultralytics 8.4.202 install files for Python 3.12
+HANDOVER.md                                 project state, open decisions and working rules
+
+Training scripts still say device="cpu"; they are changed to device=0 (GPU) only
+after the change is explained and the user says "train" for that run.
